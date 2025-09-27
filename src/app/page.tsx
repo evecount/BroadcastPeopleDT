@@ -1,11 +1,11 @@
 import { films } from '@/lib/data';
-import { FilmCard } from '@/components/films/film-card';
 import { CuratedCollection } from '@/components/curated-collections/curated-collection';
 import { Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
+import { FilmGrid } from '@/components/films/film-grid';
 
 export default function Home() {
-  const featuredFilms = films.slice(0, 8);
+  const featuredFilms = films.slice(0, 9);
 
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -30,11 +30,7 @@ export default function Home() {
 
       <section className="mb-20">
         <h2 className="text-3xl font-bold mb-6 font-headline">Featured Films</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {featuredFilms.map((film) => (
-            <FilmCard key={film.id} film={film} />
-          ))}
-        </div>
+        <FilmGrid films={featuredFilms} />
       </section>
 
       <section>
