@@ -3,7 +3,15 @@
 import { Badge } from '@/components/ui/badge';
 
 export function SearchSuggestions() {
-  const searchSuggestions = ['Feel Good', 'Thriller', 'Documentary', 'Classic', 'Rom-Com'];
+  const searchSuggestions = [
+    'Feel Good',
+    'Thriller',
+    'Documentary',
+    'Classic',
+    'Rom-Com',
+    'Social Impact',
+    'Racial Equality',
+  ];
 
   const handleSuggestionClick = (suggestion: string) => {
     const input = document.querySelector('input[type="search"]') as HTMLInputElement;
