@@ -2,6 +2,46 @@
 /**
  * @fileOverview A flow for crawling filmmaker data from a given website.
  *
+ * @internal
+ * @description
+ * This file contains the core logic for one of the platform's key "secret sauce" features:
+ * the automated discovery and ingestion of filmmaker data from external websites. This process
+ * is foundational to building our unique and valuable dataset, which can be conceptualized
+ * as the training data for a future machine learning model.
+ *
+ * ### Mechanism
+ * 1.  **URL Input**: The process begins when a user submits a URL through the `DiscoverFilmmakers` component.
+ * 2.  **Content Fetching**: The `fetchWebsiteContent` tool is invoked. Although it currently uses placeholder
+ *     content for development, in a production environment, this tool would perform a full web scrape
+ *     of the provided URL to retrieve its HTML content.
+ * 3.  **AI-Powered Extraction**: The retrieved content is then passed to the `crawlFilmmakerDataPrompt`.
+ *     This prompt instructs a powerful language model (LLM) to act as a data extraction expert.
+ *     The LLM analyzes the content, identifies entities that match the `FilmmakerSchema` (name, bio, location),
+ *     and formats them into a structured JSON object.
+ * 4.  **Regional Focus & Filtering**: A crucial instruction in the prompt is to filter for filmmakers
+ *     based in the Asia-Pacific (APAC) region, ignoring those explicitly located elsewhere. This
+ *     enriches our dataset with a specific, valuable focus.
+ * 5.  **Database Persistence**: The extracted and structured filmmaker data is then passed to the
+ *     `addFilmmakers` function from our Firestore service. This function checks for duplicates
+ *     to avoid redundant entries and then saves the new filmmakers to the `filmmakers` collection
+ *     in Firestore, creating a persistent and growing directory.
+ *
+ * ### Strategic Importance
+ * - **Bootstrapping the Dataset**: This crawling mechanism is the primary catalyst for establishing
+ *   the initial, foundational dataset of our platform. While user submissions are the long-term
+ *   growth engine, crawling allows us to build a comprehensive directory from day one.
+ * - **Foundation for Machine Learning**: Each successful crawl and data entry enriches a structured
+ *   database that is far more valuable than the individual data points. This curated dataset
+ *   is the "learning model" you mentioned—it's the basis for future AI-driven features like
+ *   intelligent talent-to-project matching, collaboration recommendations, and industry trend analysis.
+ *
+ * This entire process is designed to be semi-automated and "agentic," turning unstructured web
+ * content into a highly structured, valuable asset that powers the core of the Broadcast People platform.
+ *
+ * ---
+ *
+ * @public
+ * @interface
  * - crawlFilmmakerData - A function that handles crawling and extracting filmmaker data.
  * - CrawlFilmmakerDataInput - The input type for the crawlFilmmakerData function.
  * - CrawlFilmmakerDataOutput - The return type for the crawlFilmmakerData function.
