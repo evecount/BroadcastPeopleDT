@@ -89,7 +89,7 @@ const prompt = ai.definePrompt({
   tools: [fetchWebsiteContent],
   prompt: `You are a data extraction expert. Your task is to analyze the provided website content and extract information about filmmakers and production houses.
 
-  The country of focus is Singapore. Only extract filmmakers based there. If a filmmaker is based elsewhere (e.g., New York, USA), do not include them. If no filmmakers are found, return an empty array.
+  The country of focus is Singapore. Only extract filmmakers based there. If a filmmaker's location is explicitly stated as being outside of Singapore (e.g., "New York, USA", "London, UK"), you must exclude them from the results. If no filmmakers are found, return an empty array.
 
   Focus on identifying their name, a brief biography or description, and their location.
 
