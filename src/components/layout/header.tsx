@@ -36,7 +36,7 @@ export function Header() {
             </Button>
             <Button asChild variant="accent">
               <Link href="/submit">
-                <PlusSquare className="mr-2 h-4 w-4" /> Submit Film
+                <Film className="mr-2 h-4 w-4" /> Submit Film
               </Link>
             </Button>
           </nav>
