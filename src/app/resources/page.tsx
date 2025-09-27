@@ -27,6 +27,17 @@ const articles = [
   // Distribution & Marketing
   { title: 'Navigating the Film Festival Circuit', stage: 'Distribution' },
   { title: 'Marketing Your Film: Finding Your Audience', stage: 'Distribution' },
+  // Key Roles
+  { title: 'What is a Director?', stage: 'Key Roles' },
+  { title: 'What is a Producer?', stage: 'Key Roles' },
+  { title: 'What is a Director of Photography?', stage: 'Key Roles' },
+  { title: 'What is a Production Designer?', stage: 'Key Roles' },
+  { title: 'What is an Editor?', stage: 'Key Roles' },
+  { title: 'What is a Screenwriter?', stage: 'Key Roles' },
+  { title: 'What is a First Assistant Director (1st AD)?', stage: 'Key Roles' },
+  { title: 'What is a Gaffer?', stage: 'Key Roles' },
+  { title: 'What is a Key Grip?', stage: 'Key Roles' },
+  { title: 'What is a Production Assistant (PA)?', stage: 'Key Roles' },
 ];
 
 
