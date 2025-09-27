@@ -49,6 +49,24 @@
       "imageHint": "graffiti wall"
     },
     {
+      "id": "film-9-poster",
+      "description": "Poster for Forever Fever",
+      "imageUrl": "https://images.unsplash.com/photo-1574868205696-29a0a5523115?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkaXNjbyUyMGNvdXBsZXxlbnwwfHx8fDE3NTkxMjE3NTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "disco couple"
+    },
+    {
+      "id": "film-10-poster",
+      "description": "Poster for Parasite",
+      "imageUrl": "https://images.unsplash.com/photo-1505330622279-bf7d7fc918f4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtb2Rlcm4lMjBob3VzZXxlbnwwfHx8fDE3NTkxMjE3OTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern house"
+    },
+    {
+      "id": "film-11-poster",
+      "description": "Poster for Ilo Ilo",
+      "imageUrl": "https://images.unsplash.com/photo-1543269865-cbf427effbad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzbWlsaW5nJTIwZmFtaWx5fGVufDB8fHx8MTc1OTEyMTg0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "smiling family"
+    },
+    {
       "id": "filmmaker-1-avatar",
       "description": "Avatar for Ava Chen",
       "imageUrl": "https://images.unsplash.com/photo-1590123047601-acaf8048f278?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d29tYW4lMjBmaWxtbWFrZXJ8ZW58MHx8fHwxNzU5MDExNzUwfDA&ixlib=rb-4.1.0&q=80&w=1080",
@@ -65,6 +83,42 @@
       "description": "Avatar for Sofia Benali",
       "imageUrl": "https://images.unsplash.com/photo-1631882453346-e819e1b5f9bd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3b21hbiUyMGFydGlzdHxlbnwwfHx8fDE3NTg5NjE4Nzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman artist"
+    },
+    {
+      "id": "filmmaker-4-avatar",
+      "description": "Avatar for Tan Ah Loke",
+      "imageUrl": "https://images.unsplash.com/photo-1534308143481-c55f00be8bd7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYW4lMjBzbWlsaW5nfGVufDB8fHx8MTc1OTEyMjA4N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man smiling"
+    },
+    {
+      "id": "filmmaker-5-avatar",
+      "description": "Avatar for Bong Joon-ho",
+      "imageUrl": "https://images.unsplash.com/photo-1560250097-0b93528c311a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtaWRkbGUlMjBhZ2VkJTIwa29yZWFuJTIwbWFufGVufDB8fHx8MTc1OTEyMjEyNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "korean man"
+    },
+    {
+      "id": "filmmaker-6-avatar",
+      "description": "Avatar for Hayao Miyazaki",
+      "imageUrl": "https://images.unsplash.com/photo-1594021464478-a02568686a34?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYW4lMjBnbGFzc2VzfGVufDB8fHx8MTc1OTEyMjE5MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man glasses"
+    },
+    {
+      "id": "filmmaker-7-avatar",
+      "description": "Avatar for Zhang Yimou",
+      "imageUrl": "https://images.unsplash.com/photo-1611699949983-c284b3f4d1a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYW4lMjBjaGluZXNlJTIwZGlyZWN0b3J8ZW58MHx8fHwxNzU5MTIyMjQyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chinese director"
+    },
+    {
+      "id": "filmmaker-8-avatar",
+      "description": "Avatar for Satyajit Ray",
+      "imageUrl": "https://images.unsplash.com/photo-1568602471322-7826e166e_80?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBtYW58ZW58MHx8fHwxNzU5MTIyMzEwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "indian man"
+    },
+    {
+      "id": "filmmaker-9-avatar",
+      "description": "Avatar for Anthony Chen",
+      "imageUrl": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzaW5nYXBvcmVhbiUyMG1hbnxlbnwwfHx8fDE3NTkxMjIzNDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "singaporean man"
     }
   ]
 }

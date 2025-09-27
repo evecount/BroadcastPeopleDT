@@ -30,6 +30,48 @@ export const filmmakers: Filmmaker[] = [
     bio: 'A Chicago-based experimental filmmaker who challenges conventional narrative structures. Sofias films are a vibrant collage of sound, image, and emotion.',
     location: 'Chicago, IL',
     ...getImage('filmmaker-3-avatar'),
+  },
+  {
+    id: 'filmmaker-4',
+    name: 'Tan Ah Loke',
+    bio: 'Tan Ah Loke is a director from Singapore, known for his poignant dramas.',
+    location: 'Singapore',
+    ...getImage('filmmaker-4-avatar'),
+  },
+  {
+    id: 'filmmaker-5',
+    name: 'Bong Joon-ho',
+    bio: 'Bong Joon-ho is a South Korean film director, producer and screenwriter. He rose to international prominence for his film Parasite (2019), which won the Academy Awards for Best Picture, Best Director, and Best Original Screenplay.',
+    location: 'Seoul, South Korea',
+    ...getImage('filmmaker-5-avatar'),
+  },
+  {
+    id: 'filmmaker-6',
+    name: 'Hayao Miyazaki',
+    bio: 'Hayao Miyazaki is a Japanese animated film director, producer, screenwriter, animator, author, and manga artist. A co-founder of Studio Ghibli, he has attained international acclaim as a masterful storyteller and as a maker of animated feature films.',
+    location: 'Tokyo, Japan',
+    ...getImage('filmmaker-6-avatar'),
+  },
+  {
+    id: 'filmmaker-7',
+    name: 'Zhang Yimou',
+    bio: 'Zhang Yimou is a Chinese film director, producer, writer and actor, and former cinematographer. He is part of the Fifth Generation of Chinese filmmakers, and has made a name for himself with films like "Hero" and "House of Flying Daggers".',
+    location: 'Beijing, China',
+    ...getImage('filmmaker-7-avatar'),
+  },
+  {
+    id: 'filmmaker-8',
+    name: 'Satyajit Ray',
+    bio: 'Satyajit Ray was an Indian filmmaker, screenwriter, documentary filmmaker, author, essayist, lyricist, magazine editor, illustrator, calligrapher, and music composer. He is celebrated for works such as "The Apu Trilogy".',
+    location: 'Kolkata, India',
+    ...getImage('filmmaker-8-avatar'),
+  },
+  {
+    id: 'filmmaker-9',
+    name: 'Anthony Chen',
+    bio: "Anthony Chen is a Singaporean film director, screenwriter and producer. He is the first Singaporean to be awarded the Caméra d'Or in the Cannes Film Festival for his debut feature film 'Ilo Ilo' (2013). His films often explore family dynamics and Singaporean identity.",
+    location: 'Singapore',
+    ...getImage('filmmaker-9-avatar'),
   }
 ];
 
@@ -113,7 +155,37 @@ export const films: Film[] = [
     year: 2023,
     ...getImage('film-8-poster'),
     videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ'
-  }
+  },
+  {
+    id: 'film-9',
+    title: 'Forever Fever',
+    synopsis: 'A classic Singaporean film about a man obsessed with John Travolta who enters a dance competition.',
+    filmmakerId: 'filmmaker-4',
+    genre: 'Comedy',
+    year: 1998,
+    ...getImage('film-9-poster'),
+    videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ'
+  },
+  {
+    id: 'film-10',
+    title: 'Parasite',
+    synopsis: 'Greed and class discrimination threaten the newly formed symbiotic relationship between the wealthy Park family and the destitute Kim clan.',
+    filmmakerId: 'filmmaker-5',
+    genre: 'Thriller',
+    year: 2019,
+    ...getImage('film-10-poster'),
+    videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ'
+  },
+   {
+    id: 'film-11',
+    title: 'Ilo Ilo',
+    synopsis: 'A story of the relationship between a family of three and their newly-arrived Filipino maid, Teresa, who has come to Singapore in search of a better life.',
+    filmmakerId: 'filmmaker-9',
+    genre: 'Drama',
+    year: 2013,
+    ...getImage('film-11-poster'),
+    videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ'
+  },
 ];
 
 export const screenings: Screening[] = [
