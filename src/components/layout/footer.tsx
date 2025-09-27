@@ -16,6 +16,7 @@ export function Footer() {
             <Link href="/filmmakers" className="hover:text-primary transition-colors">Directory</Link>
             <Link href="/screenings" className="hover:text-primary transition-colors">Screenings</Link>
             <Link href="/partners" className="hover:text-primary transition-colors">Partners</Link>
+            <Link href="/resources" className="hover:text-primary transition-colors">Resources</Link>
             <Link href="/submit" className="hover:text-primary transition-colors">Submit Film</Link>
           </div>
           <div className="text-sm text-center md:text-right">

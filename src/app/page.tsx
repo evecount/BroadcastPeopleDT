@@ -2,13 +2,11 @@
 
 import { films } from '@/lib/data';
 import { CuratedCollection } from '@/components/curated-collections/curated-collection';
-import { Search } from 'lucide-react';
-import { Input } from '@/components/ui/input';
 import { FilmGrid } from '@/components/films/film-grid';
 import { DiscoverFilmmakers } from '@/components/filmmakers/discover-filmmakers';
 import { Separator } from '@/components/ui/separator';
-import { SearchSuggestions } from '@/components/search/search-suggestions';
 import { SubmitRfp } from '@/components/submit/submit-rfp';
+import { SearchBar } from '@/components/search/search-bar';
 
 export default function Home() {
   const featuredFilms = films.slice(0, 9);
@@ -22,17 +20,7 @@ export default function Home() {
         <p className="max-w-2xl mx-auto text-lg text-muted-foreground">
           Discover incredible films from creators in your community and beyond. Broadcast People is an informational, non-commercial, curated directory.
         </p>
-        <div className="mt-8 max-w-md mx-auto">
-          <div className="relative">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-            <Input
-              type="search"
-              placeholder="Search by film, genre, or filmmaker..."
-              className="pl-10 h-12 text-base rounded-full shadow-sm"
-            />
-          </div>
-          <SearchSuggestions />
-        </div>
+        <SearchBar />
       </section>
 
       <section className="mb-20">
