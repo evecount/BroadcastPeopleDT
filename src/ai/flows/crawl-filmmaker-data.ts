@@ -9,6 +9,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import { addFilmmakers } from '@/lib/firebase/firestore';
 
 // Based on the existing Filmmaker type in src/lib/types.ts
 const FilmmakerSchema = z.object({
@@ -117,10 +118,13 @@ const crawlFilmmakerDataFlow = ai.defineFlow(
   async (input) => {
     const textContent = await fetchWebsiteContent(input);
     const {output} = await prompt({textContent});
-    if (!output) {
-      // Handle cases where the model doesn't return valid JSON
+    if (!output || !output.filmmakers || output.filmmakers.length === 0) {
       return { filmmakers: [] };
     }
+    
+    // Save the new filmmakers to Firestore
+    await addFilmmakers(output.filmmakers);
+
     return output;
   }
 );
