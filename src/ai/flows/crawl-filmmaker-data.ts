@@ -39,7 +39,7 @@ const fetchWebsiteContent = ai.defineTool(
     },
     async ({url}) => {
       // In a real implementation, you would fetch the content of the URL.
-      // For now, we will return placeholder content.
+      // For now, we will return richer placeholder content.
       console.log(`Crawling ${url}... (placeholder)`);
       return `
         <html>
@@ -60,6 +60,21 @@ const fetchWebsiteContent = ai.defineTool(
               <p>Jack Neo is a prolific Singaporean filmmaker, actor, and comedian. He is known for his commercially successful films that often touch upon social issues in Singapore with a comedic touch, such as 'I Not Stupid' and the 'Ah Boys to Men' series.</p>
               <p>Location: Singapore</p>
             </div>
+            <div>
+              <h2>Director: Glen Goei</h2>
+              <p>Glen Goei is an acclaimed Singaporean filmmaker and theatre director. His film 'Forever Fever' (1998) was a local and international success, and was the first Singaporean film to be picked up by Miramax. He continues to be a prominent figure in the arts.</p>
+              <p>Location: Singapore</p>
+            </div>
+            <div>
+              <h2>Filmmaker: Kirsten Tan</h2>
+              <p>Kirsten Tan is a New York-based Singaporean writer and director. Her debut feature film, 'Pop Aye' (2017), won the Special Jury Prize at the Sundance Film Festival, showcasing her unique and whimsical storytelling style.</p>
+              <p>Location: New York, USA</p>
+            </div>
+             <div>
+              <h2>Filmmaker: Anthony Chen</h2>
+              <p>Anthony Chen is a Singaporean film director, screenwriter and producer. He is the first Singaporean to be awarded the Caméra d'Or in the Cannes Film Festival for his debut feature film 'Ilo Ilo' (2013). His films often explore family dynamics and Singaporean identity.</p>
+              <p>Location: Singapore</p>
+            </div>
           </body>
         </html>
       `;
@@ -74,7 +89,7 @@ const prompt = ai.definePrompt({
   tools: [fetchWebsiteContent],
   prompt: `You are a data extraction expert. Your task is to analyze the provided website content and extract information about filmmakers and production houses.
 
-  The country of focus is Singapore. Only extract filmmakers based there. If no filmmakers are found, return an empty array.
+  The country of focus is Singapore. Only extract filmmakers based there. If a filmmaker is based elsewhere (e.g., New York, USA), do not include them. If no filmmakers are found, return an empty array.
 
   Focus on identifying their name, a brief biography or description, and their location.
 
