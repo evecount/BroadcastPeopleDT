@@ -10,7 +10,7 @@ export function SearchSuggestions() {
     'Classic',
     'Rom-Com',
     'Social Impact',
-    'Racial Equality',
+    'Community Stories',
   ];
 
   const handleSuggestionClick = (suggestion: string) => {
