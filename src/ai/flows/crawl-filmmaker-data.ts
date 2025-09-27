@@ -66,6 +66,16 @@ const fetchWebsiteContent = ai.defineTool(
               <p>Location: Tokyo, Japan</p>
             </div>
             <div>
+                <h2>Director: Zhang Yimou</h2>
+                <p>Zhang Yimou is a Chinese film director, producer, writer and actor, and former cinematographer. He is part of the Fifth Generation of Chinese filmmakers, and has made a name for himself with films like 'Hero' and 'House of Flying Daggers'.</p>
+                <p>Location: Beijing, China</p>
+            </div>
+            <div>
+                <h2>Filmmaker: Satyajit Ray</h2>
+                <p>Satyajit Ray was an Indian filmmaker, screenwriter, documentary filmmaker, author, essayist, lyricist, magazine editor, illustrator, calligrapher, and music composer. He is celebrated for works such as 'The Apu Trilogy'.</p>
+                <p>Location: Kolkata, India</p>
+            </div>
+            <div>
               <h2>Filmmaker: Kirsten Tan</h2>
               <p>Kirsten Tan is a New York-based Singaporean writer and director. Her debut feature film, 'Pop Aye' (2017), won the Special Jury Prize at the Sundance Film Festival, showcasing her unique and whimsical storytelling style.</p>
               <p>Location: New York, USA</p>
