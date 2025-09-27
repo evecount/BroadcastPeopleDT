@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Clapperboard, Film, Calendar, PlusSquare, Search, Users } from 'lucide-react';
+import { Clapperboard, Film, Calendar, PlusSquare, Search, Users, Handshake } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export function Header() {
@@ -27,6 +27,11 @@ export function Header() {
             <Button variant="ghost" asChild>
               <Link href="/screenings">
                 <Calendar className="mr-2 h-4 w-4" /> Screenings
+              </Link>
+            </Button>
+             <Button variant="ghost" asChild>
+              <Link href="/partners">
+                <Handshake className="mr-2 h-4 w-4" /> Partners
               </Link>
             </Button>
             <Button asChild variant="accent">
