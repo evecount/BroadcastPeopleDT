@@ -5,10 +5,11 @@ import { Input } from '@/components/ui/input';
 import { FilmGrid } from '@/components/films/film-grid';
 import { DiscoverFilmmakers } from '@/components/filmmakers/discover-filmmakers';
 import { Separator } from '@/components/ui/separator';
+import { SearchSuggestions } from '@/components/search/search-suggestions';
 
 export default function Home() {
   const featuredFilms = films.slice(0, 9);
-
+  
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
       <section className="text-center mb-16">
@@ -27,6 +28,7 @@ export default function Home() {
               className="pl-10 h-12 text-base rounded-full shadow-sm"
             />
           </div>
+          <SearchSuggestions />
         </div>
       </section>
 
