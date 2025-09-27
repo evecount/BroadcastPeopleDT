@@ -1,3 +1,4 @@
+
 import { filmmakers } from '@/lib/data';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -12,7 +13,7 @@ export default function FilmmakersPage() {
           Filmmaker Directory
         </h1>
         <p className="max-w-3xl mx-auto text-lg text-muted-foreground">
-          Discover a diverse range of filmmakers and production houses from across the Asia-Pacific region.
+          Discover a diverse range of filmmakers and production houses from across the Asia-Pacific region. This is a non-commercial directory for informational purposes.
         </p>
       </div>
 

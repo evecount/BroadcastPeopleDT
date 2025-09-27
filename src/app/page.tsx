@@ -1,3 +1,4 @@
+
 import { films } from '@/lib/data';
 import { CuratedCollection } from '@/components/curated-collections/curated-collection';
 import { Search } from 'lucide-react';
@@ -17,7 +18,7 @@ export default function Home() {
           The Spotlight on Local Cinema
         </h1>
         <p className="max-w-2xl mx-auto text-lg text-muted-foreground">
-          Discover incredible films from creators in your community and beyond.
+          Discover incredible films from creators in your community and beyond. Broadcast People is an informational, non-commercial, curated directory.
         </p>
         <div className="mt-8 max-w-md mx-auto">
           <div className="relative">

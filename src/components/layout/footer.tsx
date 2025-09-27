@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import { Clapperboard } from 'lucide-react';
 
@@ -16,8 +17,9 @@ export function Footer() {
             <Link href="/screenings" className="hover:text-primary transition-colors">Screenings</Link>
             <Link href="/submit" className="hover:text-primary transition-colors">Submit Film</Link>
           </div>
-          <div className="text-sm">
-            &copy; {new Date().getFullYear()} Broadcast People. All rights reserved.
+          <div className="text-sm text-center md:text-right">
+            <p>&copy; {new Date().getFullYear()} Broadcast People. All rights reserved.</p>
+            <p className="text-xs mt-1">All content is for informational and promotional purposes only.</p>
           </div>
         </div>
       </div>
