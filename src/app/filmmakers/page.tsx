@@ -1,10 +1,10 @@
 
-import { filmmakers } from '@/lib/data';
+import { filmmakers, films } from '@/lib/data';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Card, CardContent } from '@/components/ui/card';
-import { MapPin } from 'lucide-react';
-import { films } from '@/lib/data';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { MapPin, Film } from 'lucide-react';
 
 export default function FilmmakersPage() {
   return (
@@ -18,33 +18,47 @@ export default function FilmmakersPage() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8">
+      <div className="space-y-8">
         {filmmakers.map((filmmaker) => {
-          const firstFilm = films.find(f => f.filmmakerId === filmmaker.id) ?? films[0];
+          const filmmakerFilms = films.filter(f => f.filmmakerId === filmmaker.id);
           return (
-            <Link key={filmmaker.id} href={`/filmmakers/${filmmaker.id}`} className="group">
-              <Card className="h-full overflow-hidden transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1.5 border-transparent hover:border-primary">
-                <div className="relative aspect-[2/3]">
-                  <Image
-                    src={firstFilm.imageUrl}
-                    alt={`Work by ${filmmaker.name}`}
-                    fill
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
-                    sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                    data-ai-hint={firstFilm.imageHint}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-                </div>
-                <CardContent className="p-4 absolute bottom-0 w-full">
-                  <h3 className="font-bold text-lg text-white font-headline group-hover:text-primary transition-colors">{filmmaker.name}</h3>
-                  <div className="flex items-center gap-1.5 text-sm text-slate-300 mt-1">
-                    <MapPin className="w-4 h-4" />
-                    <span>{filmmaker.location}</span>
+            <Link key={filmmaker.id} href={`/filmmakers/${filmmaker.id}`} className="block group">
+               <Card className="hover:shadow-lg transition-shadow duration-300 hover:border-primary/50">
+                <CardHeader className="grid md:grid-cols-[120px_1fr] gap-6 items-start">
+                  <div className="relative w-[120px] h-[120px] rounded-full overflow-hidden shadow-md shrink-0">
+                    <Image
+                      src={filmmaker.imageUrl}
+                      alt={`Portrait of ${filmmaker.name}`}
+                      fill
+                      className="object-cover"
+                      sizes="120px"
+                      data-ai-hint={filmmaker.imageHint}
+                    />
                   </div>
-                </CardContent>
+                  <div>
+                    <CardTitle className="text-2xl font-bold font-headline group-hover:text-primary transition-colors">{filmmaker.name}</CardTitle>
+                    <CardDescription className="flex items-center gap-2 mt-1 text-base">
+                      <MapPin className="w-4 h-4" /> {filmmaker.location}
+                    </CardDescription>
+                    <p className="mt-3 text-muted-foreground line-clamp-3">{filmmaker.bio}</p>
+                  </div>
+                </CardHeader>
+                {filmmakerFilms.length > 0 && (
+                  <CardContent>
+                    <div className="flex items-center gap-2 mb-3">
+                        <Film className="w-5 h-5 text-muted-foreground" />
+                        <h4 className="font-semibold text-muted-foreground">Featured Work</h4>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {filmmakerFilms.map(film => (
+                        <Badge key={film.id} variant="secondary">{film.title}</Badge>
+                      ))}
+                    </div>
+                  </CardContent>
+                )}
               </Card>
             </Link>
-          )
+          );
         })}
       </div>
     </div>
