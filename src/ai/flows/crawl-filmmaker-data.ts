@@ -44,7 +44,7 @@ const fetchWebsiteContent = ai.defineTool(
       return `
         <html>
           <body>
-            <h1>Singapore Film Directory</h1>
+            <h1>APAC Film Directory</h1>
             <div>
               <h2>Filmmaker: Tan Ah Loke</h2>
               <p>Tan Ah Loke is a director from Singapore, known for his poignant dramas.</p>
@@ -55,15 +55,15 @@ const fetchWebsiteContent = ai.defineTool(
               <p>Merlion Pictures is an indie production house focusing on local stories.</p>
               <p>Location: Singapore</p>
             </div>
-             <div>
-              <h2>Filmmaker: Jack Neo</h2>
-              <p>Jack Neo is a prolific Singaporean filmmaker, actor, and comedian. He is known for his commercially successful films that often touch upon social issues in Singapore with a comedic touch, such as 'I Not Stupid' and the 'Ah Boys to Men' series.</p>
-              <p>Location: Singapore</p>
+            <div>
+              <h2>Director: Bong Joon-ho</h2>
+              <p>Bong Joon-ho is a South Korean film director, producer and screenwriter. He rose to international prominence for his film Parasite (2019), which won the Academy Awards for Best Picture, Best Director, and Best Original Screenplay.</p>
+              <p>Location: Seoul, South Korea</p>
             </div>
             <div>
-              <h2>Director: Glen Goei</h2>
-              <p>Glen Goei is an acclaimed Singaporean filmmaker and theatre director. His film 'Forever Fever' (1998) was a local and international success, and was the first Singaporean film to be picked up by Miramax. He continues to be a prominent figure in the arts.</p>
-              <p>Location: Singapore</p>
+              <h2>Filmmaker: Hayao Miyazaki</h2>
+              <p>Hayao Miyazaki is a Japanese animated film director, producer, screenwriter, animator, author, and manga artist. A co-founder of Studio Ghibli, he has attained international acclaim as a masterful storyteller and as a maker of animated feature films.</p>
+              <p>Location: Tokyo, Japan</p>
             </div>
             <div>
               <h2>Filmmaker: Kirsten Tan</h2>
@@ -89,7 +89,7 @@ const prompt = ai.definePrompt({
   tools: [fetchWebsiteContent],
   prompt: `You are a data extraction expert. Your task is to analyze the provided website content and extract information about filmmakers and production houses.
 
-  The country of focus is Singapore. Only extract filmmakers based there. If a filmmaker's location is explicitly stated as being outside of Singapore (e.g., "New York, USA", "London, UK"), you must exclude them from the results. If no filmmakers are found, return an empty array.
+  The region of focus is Asia-Pacific (APAC). Only extract filmmakers based there. If a filmmaker's location is explicitly stated as being outside of APAC (e.g., "New York, USA", "London, UK"), you must exclude them from the results. If no filmmakers are found, return an empty array.
 
   Focus on identifying their name, a brief biography or description, and their location.
 
