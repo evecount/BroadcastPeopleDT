@@ -19,6 +19,16 @@ export type Filmmaker = {
   imageHint: string;
 };
 
+export type Agency = {
+  id: string;
+  name: string;
+  bio: string;
+  location: string;
+  specialty: string;
+  imageUrl: string;
+  imageHint: string;
+};
+
 export type Screening = {
   id: string;
   filmId: string;

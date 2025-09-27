@@ -13,7 +13,8 @@ export function Footer() {
           </div>
           <div className="flex space-x-6 text-sm">
             <Link href="/" className="hover:text-primary transition-colors">Discover</Link>
-            <Link href="/filmmakers" className="hover:text-primary transition-colors">Directory</Link>
+            <Link href="/filmmakers" className="hover:text-primary transition-colors">Filmmakers</Link>
+            <Link href="/agencies" className="hover:text-primary transition-colors">Agencies</Link>
             <Link href="/screenings" className="hover:text-primary transition-colors">Screenings</Link>
             <Link href="/partners" className="hover:text-primary transition-colors">Partners</Link>
             <Link href="/resources" className="hover:text-primary transition-colors">Resources</Link>

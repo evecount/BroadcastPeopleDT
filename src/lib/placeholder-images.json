@@ -119,6 +119,30 @@
       "description": "Avatar for Anthony Chen",
       "imageUrl": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzaW5nYXBvcmVhbiUyMG1hbnxlbnwwfHx8fDE3NTkxMjIzNDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "singaporean man"
+    },
+    {
+      "id": "agency-1-logo",
+      "description": "Logo for Starlight PR",
+      "imageUrl": "https://images.unsplash.com/photo-1554774853-d50f9c681ae2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxhZ2VuY3klMjBsb2dvfGVufDB8fHx8MTc1OTAxNDMyMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "agency logo"
+    },
+    {
+      "id": "agency-2-logo",
+      "description": "Logo for Reel Impact Marketing",
+      "imageUrl": "https://images.unsplash.com/photo-1566514883437-bcd724a32a40?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhZ2VuY3klMjBsb2dvfGVufDB8fHx8MTc1OTAxNDMyMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "agency logo"
+    },
+    {
+      "id": "agency-3-logo",
+      "description": "Logo for Cine-Ad Creative",
+      "imageUrl": "https://images.unsplash.com/photo-1644462786531-c7e6e006183c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxhZ2VuY3klMjBsb2dvfGVufDB8fHx8MTc1OTAxNDMyMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "agency logo"
+    },
+    {
+      "id": "agency-4-logo",
+      "description": "Logo for Indie Buzz",
+      "imageUrl": "https://images.unsplash.com/photo-1637489981573-e45e9297cb21?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YWdlbmN5JTIwbG9nb3xlbnwwfHx8fDE3NTkwMTQzMjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "agency logo"
     }
   ]
 }

@@ -1,4 +1,4 @@
-import type { Film, Filmmaker, Screening, Comment } from './types';
+import type { Film, Filmmaker, Screening, Comment, Agency } from './types';
 import { PlaceHolderImages } from './placeholder-images';
 
 const getImage = (id: string) => {
@@ -237,4 +237,39 @@ export const comments: Comment[] = [
         text: 'Heartbreaking and important. This film should be required viewing. It really puts a human face on the climate crisis.',
         timestamp: '2024-05-12T10:05:00.000Z'
     }
+];
+
+export const agencies: Agency[] = [
+  {
+    id: 'agency-1',
+    name: 'Starlight PR',
+    bio: 'A leading public relations firm specializing in promoting independent films and securing festival placements. We get your story seen.',
+    location: 'Los Angeles, CA',
+    specialty: 'Public Relations',
+    ...getImage('agency-1-logo'),
+  },
+  {
+    id: 'agency-2',
+    name: 'Reel Impact Marketing',
+    bio: 'We design and execute data-driven marketing campaigns to connect films with their target audience. From social media to grassroots outreach.',
+    location: 'New York, NY',
+    specialty: 'Marketing',
+    ...getImage('agency-2-logo'),
+  },
+  {
+    id: 'agency-3',
+    name: 'Cine-Ad Creative',
+    bio: 'Specialists in creating stunning trailers, posters, and key art that capture the essence of a film and entice audiences.',
+    location: 'London, UK',
+    specialty: 'Advertising',
+    ...getImage('agency-3-logo'),
+  },
+   {
+    id: 'agency-4',
+    name: 'Indie Buzz',
+    bio: 'We help independent filmmakers navigate the complex world of distribution and PR, with a focus on digital strategy and community building.',
+    location: 'Austin, TX',
+    specialty: 'PR & Marketing',
+    ...getImage('agency-4-logo'),
+  },
 ];
