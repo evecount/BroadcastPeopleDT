@@ -16,6 +16,8 @@ const FilmmakerSchema = z.object({
   bio: z.string().describe('A biography or description of the filmmaker.'),
   location: z.string().describe('The location of the filmmaker, preferably City, Country.'),
 });
+export type Filmmaker = z.infer<typeof FilmmakerSchema>;
+
 
 const CrawlFilmmakerDataInputSchema = z.object({
   url: z.string().url().describe('The URL of the website to crawl for filmmaker data.'),
@@ -53,6 +55,11 @@ const fetchWebsiteContent = ai.defineTool(
               <p>Merlion Pictures is an indie production house focusing on local stories.</p>
               <p>Location: Singapore</p>
             </div>
+             <div>
+              <h2>Filmmaker: Jack Neo</h2>
+              <p>Jack Neo is a prolific Singaporean filmmaker, actor, and comedian. He is known for his commercially successful films that often touch upon social issues in Singapore with a comedic touch, such as 'I Not Stupid' and the 'Ah Boys to Men' series.</p>
+              <p>Location: Singapore</p>
+            </div>
           </body>
         </html>
       `;
@@ -67,7 +74,7 @@ const prompt = ai.definePrompt({
   tools: [fetchWebsiteContent],
   prompt: `You are a data extraction expert. Your task is to analyze the provided website content and extract information about filmmakers and production houses.
 
-  The country of focus is Singapore. Only extract filmmakers based there.
+  The country of focus is Singapore. Only extract filmmakers based there. If no filmmakers are found, return an empty array.
 
   Focus on identifying their name, a brief biography or description, and their location.
 
@@ -85,7 +92,11 @@ const crawlFilmmakerDataFlow = ai.defineFlow(
   async (input) => {
     const textContent = await fetchWebsiteContent(input);
     const {output} = await prompt({textContent});
-    return output!;
+    if (!output) {
+      // Handle cases where the model doesn't return valid JSON
+      return { filmmakers: [] };
+    }
+    return output;
   }
 );
 

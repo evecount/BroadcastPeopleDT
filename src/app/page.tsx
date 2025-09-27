@@ -3,6 +3,8 @@ import { CuratedCollection } from '@/components/curated-collections/curated-coll
 import { Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { FilmGrid } from '@/components/films/film-grid';
+import { DiscoverFilmmakers } from '@/components/filmmakers/discover-filmmakers';
+import { Separator } from '@/components/ui/separator';
 
 export default function Home() {
   const featuredFilms = films.slice(0, 9);
@@ -32,6 +34,14 @@ export default function Home() {
         <h2 className="text-3xl font-bold mb-6 font-headline">Featured Films</h2>
         <FilmGrid films={featuredFilms} />
       </section>
+
+      <Separator className="my-20" />
+
+      <section className="mb-20">
+        <DiscoverFilmmakers />
+      </section>
+
+      <Separator className="my-20" />
 
       <section>
         <CuratedCollection />
