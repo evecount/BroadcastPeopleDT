@@ -5,7 +5,6 @@ import { CuratedCollection } from '@/components/curated-collections/curated-coll
 import { FilmGrid } from '@/components/films/film-grid';
 import { DiscoverFilmmakers } from '@/components/filmmakers/discover-filmmakers';
 import { Separator } from '@/components/ui/separator';
-import { SubmitRfp } from '@/components/submit/submit-rfp';
 import { SearchBar } from '@/components/search/search-bar';
 
 export default function Home() {
@@ -26,12 +25,6 @@ export default function Home() {
       <section className="mb-20">
         <h2 className="text-3xl font-bold mb-6 font-headline">Featured Films</h2>
         <FilmGrid films={featuredFilms} />
-      </section>
-
-      <Separator className="my-20" />
-
-      <section className="mb-20">
-        <SubmitRfp />
       </section>
 
       <Separator className="my-20" />
