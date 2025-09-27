@@ -54,7 +54,7 @@ export default function ScreeningsPage() {
                 </div>
               </CardContent>
               <CardFooter>
-                <Button asChild className="w-full" variant="accent">
+                <Button asChild className="w-full">
                   <a href={screening.ticketsUrl} target="_blank" rel="noopener noreferrer">
                     <Ticket className="mr-2 h-4 w-4" />
                     Get Tickets
