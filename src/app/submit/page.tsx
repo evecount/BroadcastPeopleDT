@@ -55,8 +55,10 @@ export default function SubmitPage() {
       <div className="max-w-2xl mx-auto">
         <Card>
           <CardHeader>
-            <CardTitle className="text-3xl font-bold font-headline">Submit Your Film</CardTitle>
-            <CardDescription>Share your work with the Broadcast People community. Fill out the form below to get started.</CardDescription>
+            <CardTitle className="text-3xl font-bold font-headline">Submit Your Project</CardTitle>
+            <CardDescription>
+              Whether you are submitting a finished film for directory consideration or an RFP for a commercial project, you've come to the right place. We connect talented creators with opportunities.
+            </CardDescription>
           </CardHeader>
           <CardContent>
             <Form {...form}>
@@ -66,8 +68,8 @@ export default function SubmitPage() {
                   name="filmmakerName"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Your Name</FormLabel>
-                      <FormControl><Input placeholder="Jane Doe" {...field} /></FormControl>
+                      <FormLabel>Your Name / Company Name</FormLabel>
+                      <FormControl><Input placeholder="Jane Doe / Acme Inc." {...field} /></FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -88,8 +90,8 @@ export default function SubmitPage() {
                   name="filmTitle"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Film Title</FormLabel>
-                      <FormControl><Input placeholder="My Awesome Film" {...field} /></FormControl>
+                      <FormLabel>Project Title</FormLabel>
+                      <FormControl><Input placeholder="My Awesome Film / Q4 Brand Campaign" {...field} /></FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -99,9 +101,9 @@ export default function SubmitPage() {
                   name="filmUrl"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Film URL</FormLabel>
+                      <FormLabel>Project/Reference URL</FormLabel>
                       <FormControl><Input type="url" placeholder="https://vimeo.com/123456789" {...field} /></FormControl>
-                      <FormDescription>Link to your film on a platform like YouTube or Vimeo.</FormDescription>
+                      <FormDescription>Link to a completed film, creative brief, or relevant materials.</FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -111,8 +113,8 @@ export default function SubmitPage() {
                   name="synopsis"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Synopsis</FormLabel>
-                      <FormControl><Textarea placeholder="A short description of your film..." {...field} rows={5} /></FormControl>
+                      <FormLabel>Synopsis / Brief Description</FormLabel>
+                      <FormControl><Textarea placeholder="A short description of your project or creative needs..." {...field} rows={5} /></FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -122,14 +124,14 @@ export default function SubmitPage() {
                   name="genre"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Genre</FormLabel>
-                      <FormControl><Input placeholder="e.g., Drama, Comedy, Documentary" {...field} /></FormControl>
+                      <FormLabel>Genre / Project Type</FormLabel>
+                      <FormControl><Input placeholder="e.g., Documentary, Branded Content, Music Video" {...field} /></FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
                 <Button type="submit" disabled={isSubmitting} className="w-full" size="lg" variant="accent">
-                  {isSubmitting ? <Loader2 className="animate-spin" /> : 'Submit Film for Review'}
+                  {isSubmitting ? <Loader2 className="animate-spin" /> : 'Submit Project for Review'}
                 </Button>
               </form>
             </Form>
