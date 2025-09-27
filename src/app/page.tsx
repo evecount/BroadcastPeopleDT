@@ -47,7 +47,7 @@ export default function Home() {
       </section>
 
       <Separator className="my-20" />
-
+      
       <section className="mb-20">
         <DiscoverFilmmakers />
       </section>
