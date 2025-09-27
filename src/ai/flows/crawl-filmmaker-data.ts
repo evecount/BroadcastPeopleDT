@@ -88,6 +88,12 @@
  *
  * ---
  *
+ * @authors
+ * - Gwendalynn Lim Wan Ting (Elara)
+ * - Gemini, AI Collaborator
+ *
+ * ---
+ *
  * @public
  * @interface
  * - crawlFilmmakerData - A function that handles crawling and extracting filmmaker data.
