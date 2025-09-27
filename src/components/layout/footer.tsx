@@ -8,7 +8,7 @@ export function Footer() {
         <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
           <div className="flex items-center space-x-2">
             <Clapperboard className="w-6 h-6 text-primary" />
-            <span className="font-bold text-lg font-headline text-foreground">LocalLens</span>
+            <span className="font-bold text-lg font-headline text-foreground">Broadcast People</span>
           </div>
           <div className="flex space-x-6 text-sm">
             <Link href="/" className="hover:text-primary transition-colors">Discover</Link>
@@ -17,7 +17,7 @@ export function Footer() {
             <Link href="/submit" className="hover:text-primary transition-colors">Submit Film</Link>
           </div>
           <div className="text-sm">
-            &copy; {new Date().getFullYear()} LocalLens. All rights reserved.
+            &copy; {new Date().getFullYear()} Broadcast People. All rights reserved.
           </div>
         </div>
       </div>

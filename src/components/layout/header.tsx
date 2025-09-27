@@ -10,7 +10,7 @@ export function Header() {
           <div className="flex items-center space-x-4">
             <Link href="/" className="flex items-center space-x-2 text-2xl font-bold text-primary">
               <Clapperboard className="w-8 h-8" />
-              <span className="font-headline">LocalLens</span>
+              <span className="font-headline">Broadcast People</span>
             </Link>
           </div>
           <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">

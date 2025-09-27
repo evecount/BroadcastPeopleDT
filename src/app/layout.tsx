@@ -6,7 +6,7 @@ import { Footer } from '@/components/layout/footer';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'LocalLens',
+  title: 'Broadcast People',
   description: 'Discover and support local filmmakers.',
 };
 

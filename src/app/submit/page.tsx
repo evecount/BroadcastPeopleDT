@@ -56,7 +56,7 @@ export default function SubmitPage() {
         <Card>
           <CardHeader>
             <CardTitle className="text-3xl font-bold font-headline">Submit Your Film</CardTitle>
-            <CardDescription>Share your work with the LocalLens community. Fill out the form below to get started.</CardDescription>
+            <CardDescription>Share your work with the Broadcast People community. Fill out the form below to get started.</CardDescription>
           </CardHeader>
           <CardContent>
             <Form {...form}>
