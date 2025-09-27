@@ -11,6 +11,7 @@ export function SearchSuggestions() {
     'Rom-Com',
     'Social Impact',
     'Community Stories',
+    'Culture',
   ];
 
   const handleSuggestionClick = (suggestion: string) => {
