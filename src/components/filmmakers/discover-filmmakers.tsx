@@ -60,9 +60,9 @@ export function DiscoverFilmmakers() {
         <div className="mx-auto bg-secondary text-secondary-foreground rounded-full w-14 h-14 flex items-center justify-center mb-4 shadow-lg">
           <Telescope className="w-7 h-7" />
         </div>
-        <CardTitle className="text-3xl font-bold font-headline">Help Grow Our Directory</CardTitle>
+        <CardTitle className="text-3xl font-bold font-headline">Discover New Filmmakers</CardTitle>
         <CardDescription className="text-lg text-muted-foreground max-w-3xl mx-auto">
-          This is a self-perpetuating, AI-powered system. Submit a URL (like a film festival or collective), and our agent will automatically find filmmakers and add them to our directory.
+          Help grow our directory by submitting a URL (e.g. a film festival or collective) and we'll automatically add any new filmmakers found.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -82,7 +82,7 @@ export function DiscoverFilmmakers() {
                 )}
               />
               <Button type="submit" disabled={isLoading} size="lg">
-                {isLoading ? <Loader2 className="animate-spin" /> : <> <Search className="mr-2 h-4 w-4" /> Discover & Add</>}
+                {isLoading ? <Loader2 className="animate-spin" /> : <> <Search className="mr-2 h-4 w-4" /> Crawl & Add</>}
               </Button>
             </form>
           </Form>
@@ -91,7 +91,7 @@ export function DiscoverFilmmakers() {
         {isLoading && (
           <div className="mt-8 text-center animate-fade-in">
             <Loader2 className="mx-auto h-8 w-8 animate-spin text-primary" />
-            <p className="mt-4 text-muted-foreground">Our AI agent is on the job... searching for filmmakers...</p>
+            <p className="mt-4 text-muted-foreground">Searching for filmmakers...</p>
           </div>
         )}
 
@@ -119,7 +119,7 @@ export function DiscoverFilmmakers() {
                 </div>
             ) : (
                 <p className="text-center text-muted-foreground py-4">
-                    Our agent couldn't find any filmmakers on that page. Try a different URL that has a public directory or list.
+                    We couldn't find any filmmakers on that page. Try a different URL that has a public directory or list.
                 </p>
             )}
           </div>
