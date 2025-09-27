@@ -9,7 +9,55 @@
  * is foundational to building our unique and valuable dataset, which can be conceptualized
  * as the training data for a future machine learning model.
  *
- * ### Mechanism
+ * ---
+ *
+ * ### The Formula for Creating a Proprietary ML Dataset
+ *
+ * The process we are following is a repeatable blueprint for creating valuable, proprietary machine
+ * learning datasets from the ground up. It's a powerful strategy that turns a user-facing
+ * application into a data-generating engine.
+ *
+ * 1.  **Identify a Domain with Scattered, Unstructured Data:**
+ *     The first step is to find a niche where valuable information is fragmented across many sources
+ *     and lacks a central, structured hub. For us, this is the world of independent filmmakers, whose
+ *     portfolios, contact details, and project histories are spread across personal sites, festival
+ *     programs, and social media.
+ *
+ * 2.  **Create a "Honeypot" Application:**
+ *     Build a compelling application that provides immediate, tangible value to a specific user group.
+ *     This application serves as the "honeypot," attracting users and giving them a powerful incentive
+ *     to provide their data. Our app, Broadcast People, provides a beautiful directory for discovery,
+ *     which incentivizes filmmakers to submit their work to be featured.
+ *
+ * 3.  **Define Your "Golden Record" through Schemas:**
+ *     Before collecting data, rigorously define what an ideal, structured data point looks like using
+ *     schemas (e.g., our Zod schemas for Filmmaker, Film, RFP). This "Golden Record" becomes the
+ *     canonical structure for every entry in the dataset.
+ *
+ * 4.  **Implement Multiple Data Ingestion Channels:**
+ *     Create various pathways for data to enter the system, all of which must conform to the "Golden
+ *     Record" schema before being saved.
+ *     -   **a) User-Driven Submissions (The Primary Engine):** The highest-quality data comes directly
+ *         from users. Our submission forms (Film, RFP, Screening) are the primary engine of our data
+ *         strategy, providing self-reported, accurate information.
+ *     -   **b) AI-Powered Ingestion (The Catalyst):** To kickstart the process and fill gaps, use AI
+ *         agents. This `crawlFilmmakerData` flow is our automated catalyst. It takes unstructured
+ *         data (from a URL) and uses an LLM to transform it into our predefined structured schema,
+ *         building the foundational dataset before network effects take over.
+ *
+ * 5.  **Build a Structured, Grounded Database:**
+ *     All data, regardless of its source, is cleaned, structured according to the schemas, and saved
+ *     to a central database (Firestore). This database *is* the machine learning dataset—a structured,
+ *     relational asset where every data point is grounded in a real-world submission or a verified source.
+ *
+ * By following this model, the application and the dataset grow together, creating a powerful,
+ * defensible moat. The platform becomes more valuable with every submission, and the dataset becomes an
+ * unparalleled source of truth for the niche, ready to power future AI recommendation engines.
+ *
+ * ---
+ *
+ * ### Crawl Mechanism
+ *
  * 1.  **URL Input**: The process begins when a user submits a URL through the `DiscoverFilmmakers` component.
  * 2.  **Content Fetching**: The `fetchWebsiteContent` tool is invoked. Although it currently uses placeholder
  *     content for development, in a production environment, this tool would perform a full web scrape
