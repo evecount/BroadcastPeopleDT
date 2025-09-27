@@ -6,6 +6,7 @@ import { FilmGrid } from '@/components/films/film-grid';
 import { DiscoverFilmmakers } from '@/components/filmmakers/discover-filmmakers';
 import { Separator } from '@/components/ui/separator';
 import { SearchBar } from '@/components/search/search-bar';
+import { SubmitFlow } from '@/components/submit/submit-flow';
 
 export default function Home() {
   const featuredFilms = films.slice(0, 9);
@@ -28,7 +29,13 @@ export default function Home() {
       </section>
 
       <Separator className="my-20" />
+
+      <section className="mb-20">
+        <SubmitFlow />
+      </section>
       
+      <Separator className="my-20" />
+
       <section className="mb-20">
         <DiscoverFilmmakers />
       </section>
