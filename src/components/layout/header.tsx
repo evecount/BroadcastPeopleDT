@@ -1,0 +1,38 @@
+import Link from 'next/link';
+import { Clapperboard, Film, Calendar, PlusSquare, Search } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+
+export function Header() {
+  return (
+    <header className="bg-card/80 border-b backdrop-blur-sm sticky top-0 z-50">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16">
+          <div className="flex items-center space-x-4">
+            <Link href="/" className="flex items-center space-x-2 text-2xl font-bold text-primary">
+              <Clapperboard className="w-8 h-8" />
+              <span className="font-headline">LocalLens</span>
+            </Link>
+          </div>
+          <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
+            <Button variant="ghost" asChild>
+              <Link href="/">
+                <Search className="mr-2 h-4 w-4" /> Discover
+              </Link>
+            </Button>
+            <Button variant="ghost" asChild>
+              <Link href="/screenings">
+                <Calendar className="mr-2 h-4 w-4" /> Screenings
+              </Link>
+            </Button>
+            <Button asChild variant="accent">
+              <Link href="/submit">
+                <PlusSquare className="mr-2 h-4 w-4" /> Submit Film
+              </Link>
+            </Button>
+          </nav>
+          {/* A mobile menu could be added here using a Sheet component */}
+        </div>
+      </div>
+    </header>
+  );
+}

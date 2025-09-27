@@ -1,3 +1,70 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "film-1-poster",
+      "description": "Poster for Echoes of the Bay",
+      "imageUrl": "https://images.unsplash.com/photo-1667004569384-df0b431fea87?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzb3VuZCUyMHdhdmVzJTIwY2l0eXxlbnwwfHx8fDE3NTkwMTE3NTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sound waves city"
+    },
+    {
+      "id": "film-2-poster",
+      "description": "Poster for The Last Harvest",
+      "imageUrl": "https://images.unsplash.com/photo-1604930718077-1d51a4d76a98?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxkcnklMjBmaWVsZCUyMGJhcm58ZW58MHx8fHwxNzU5MDExNzUwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dry field barn"
+    },
+    {
+      "id": "film-3-poster",
+      "description": "Poster for City in Fragments",
+      "imageUrl": "https://images.unsplash.com/photo-1737666636054-6315f13de215?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGNpdHklMjBjb2xsYWdlfGVufDB8fHx8MTc1OTAxMTc1MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract city collage"
+    },
+    {
+      "id": "film-4-poster",
+      "description": "Poster for Golden Gate Glow",
+      "imageUrl": "https://images.unsplash.com/photo-1614619008136-f5154df7f328?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxicmlkZ2UlMjBmb2d8ZW58MHx8fHwxNzU5MDExNzUwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bridge fog"
+    },
+    {
+      "id": "film-5-poster",
+      "description": "Poster for Keep Austin Weird",
+      "imageUrl": "https://images.unsplash.com/photo-1615648091777-276a4267fde1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdHJlZXQlMjBtdXNpY2lhbnxlbnwwfHx8fDE3NTg5NTg4ODJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "street musician"
+    },
+    {
+      "id": "film-6-poster",
+      "description": "Poster for Windy City Blues",
+      "imageUrl": "https://images.unsplash.com/photo-1509026485-58a5043c2c46?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzYXhvcGhvbmUlMjBzbW9rZXxlbnwwfHx8fDE3NTkwMTE3NTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "saxophone smoke"
+    },
+    {
+      "id": "film-7-poster",
+      "description": "Poster for Cable Car Rhapsody",
+      "imageUrl": "https://images.unsplash.com/photo-1699463701384-d7f8f49efdcd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjb3VwbGUlMjBjaXR5fGVufDB8fHx8MTc1OTAwMTU3N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "couple city"
+    },
+    {
+      "id": "film-8-poster",
+      "description": "Poster for Concrete Canvas",
+      "imageUrl": "https://images.unsplash.com/photo-1487452066049-a710f7296400?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxncmFmZml0aSUyMHdhbGx8ZW58MHx8fHwxNzU4OTUyMjQ5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "graffiti wall"
+    },
+    {
+      "id": "filmmaker-1-avatar",
+      "description": "Avatar for Ava Chen",
+      "imageUrl": "https://images.unsplash.com/photo-1590123047601-acaf8048f278?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d29tYW4lMjBmaWxtbWFrZXJ8ZW58MHx8fHwxNzU5MDExNzUwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman filmmaker"
+    },
+    {
+      "id": "filmmaker-2-avatar",
+      "description": "Avatar for Leo Rodriguez",
+      "imageUrl": "https://images.unsplash.com/photo-1599968196395-13a5237c5fd3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtYW4lMjBkb2N1bWVudGFyeXxlbnwwfHx8fDE3NTkwMTE3NTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man documentary"
+    },
+    {
+      "id": "filmmaker-3-avatar",
+      "description": "Avatar for Sofia Benali",
+      "imageUrl": "https://images.unsplash.com/photo-1631882453346-e819e1b5f9bd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3b21hbiUyMGFydGlzdHxlbnwwfHx8fDE3NTg5NjE4Nzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman artist"
+    }
+  ]
 }
