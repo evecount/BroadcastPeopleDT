@@ -11,7 +11,7 @@ import { addFilmmakers } from '@/lib/firebase/firestore';
 const UrlCheckSchema = z.object({
   url: z.string().min(1, "URL is required").transform((val) => {
     if (!val.startsWith('http')) {
-      return `https://${val}`;
+      return `https://` + val;
     }
     return val;
   }),

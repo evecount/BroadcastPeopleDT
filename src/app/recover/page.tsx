@@ -18,7 +18,12 @@ import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 
 const formSchema = z.object({
-  url: z.string().min(1, { message: 'Please enter a URL.' }),
+  url: z.string().min(1, { message: 'Please enter a URL.' }).transform((val) => {
+    if (!val.startsWith('http')) {
+      return `https://` + val;
+    }
+    return val;
+  }),
 });
 
 export default function RecoveryPage() {
@@ -148,5 +153,3 @@ export default function RecoveryPage() {
      </div>
   );
 }
-
-    
