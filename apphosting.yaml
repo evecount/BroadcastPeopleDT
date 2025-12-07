@@ -8,9 +8,8 @@ runConfig:
   # Pin environment variables to the backend.
   # This is a security best practice.
   secrets:
-    - secret: GOOGLE_CUSTOM_SEARCH_API_KEY
-    - secret: GOOGLE_CUSTOM_SEARCH_ENGINE_ID
     - secret: GOOGLE_API_KEY
+    - secret: GOOGLE_CUSTOM_SEARCH_ENGINE_ID
 
 # Serve static assets from a particular directory.
 # staticAssets:
