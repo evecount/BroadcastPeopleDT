@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { crawlFilmmakersAction } from '@/app/actions';
+import { extractProfileAction } from '@/app/actions';
 import type { Creator } from '@/lib/schemas/creator';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -16,6 +16,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 const formSchema = z.object({
   url: z.string().min(1, { message: 'Please enter a URL.' }).transform((val) => {
@@ -30,6 +31,7 @@ export default function RecoveryPage() {
   const [creator, setCreator] = useState<Creator | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+  const router = useRouter();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -43,19 +45,23 @@ export default function RecoveryPage() {
     setCreator(null);
     try {
       // We explicitly call this in 'LEGACY' mode. This is the "Time Machine".
-      const result = await crawlFilmmakersAction({ url: values.url, mode: 'LEGACY' });
-      if (result) {
+      const result = await extractProfileAction({ url: values.url }, 'LEGACY');
+      if (result.success && result.data) {
         toast({
             title: 'Legacy Recovered!',
-            description: `We've resurrected the profile for ${result.identity.displayName}.`,
+            description: `We've resurrected the profile for ${result.data.identity.displayName}.`,
         });
+        // Store result and redirect to the review page
+        localStorage.setItem('onboarding_draft', JSON.stringify(result.data));
+        router.push('/onboarding/review');
+      } else {
+        throw new Error(result.error || "We couldn't find a recoverable snapshot for this URL in the archives, or the AI had trouble reading it.");
       }
-      setCreator(result);
     } catch (error: any) {
       toast({
         variant: 'destructive',
         title: 'Recovery Failed',
-        description: error.message || "We couldn't find a recoverable snapshot for this URL in the archives, or the AI had trouble reading it.",
+        description: error.message,
       });
     } finally {
       setIsLoading(false);
@@ -104,48 +110,6 @@ export default function RecoveryPage() {
             <div className="mt-8 text-center animate-fade-in">
                 <Loader2 className="mx-auto h-8 w-8 animate-spin text-amber-500" />
                 <p className="mt-4 text-muted-foreground">Searching the archives... this may take a moment.</p>
-            </div>
-            )}
-
-            {creator && (
-            <div className="mt-8 max-w-3xl mx-auto animate-fade-in">
-                <Separator className="my-6 bg-zinc-800" />
-                <h3 className="text-2xl font-bold mb-4 font-headline text-center">
-                    Recovery Complete: 1 Profile Resurrected
-                </h3>
-                    <Card className="bg-zinc-900/50 border-zinc-800">
-                        <CardHeader>
-                            <CardTitle>{creator.identity.displayName}</CardTitle>
-                            <CardDescription className="flex items-center gap-2 pt-1">
-                                <MapPin className="w-4 h-4" /> {creator.identity.location}
-                            </CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <p className="mb-4 italic text-zinc-400">{creator.identity.bio}</p>
-                            <div className="space-y-4">
-                            <div>
-                                <h4 className="font-semibold text-sm text-zinc-500">Recovered Stack:</h4>
-                                <div className="flex flex-wrap gap-1 mt-1">
-                                    {creator.stack.hardware?.map(t => <Badge key={t} variant="secondary">{t}</Badge>)}
-                                    {creator.stack.software?.map(t => <Badge key={t} variant="secondary">{t}</Badge>)}
-                                    {creator.stack.aiModels?.map(t => <Badge key={t} variant="secondary">{t}</Badge>)}
-                                </div>
-                            </div>
-                            {creator.portfolioLinks && creator.portfolioLinks.length > 0 && (
-                                <div>
-                                    <h4 className="font-semibold text-sm text-zinc-500">Recovered Links:</h4>
-                                    <div className="flex flex-col gap-1 mt-1">
-                                        {creator.portfolioLinks?.map(link => (
-                                            <Link href={link} key={link} target="_blank" rel="noopener noreferrer" className="text-sm text-amber-500 hover:underline truncate">
-                                                {link}
-                                            </Link>
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
-                            </div>
-                        </CardContent>
-                    </Card>
             </div>
             )}
         </CardContent>
