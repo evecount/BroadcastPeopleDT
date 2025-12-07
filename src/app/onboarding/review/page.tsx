@@ -36,6 +36,7 @@ export default function ReviewPage() {
         if (!parsedData.stack.software) parsedData.stack.software = [];
         if (!parsedData.stack.aiModels) parsedData.stack.aiModels = [];
         if (!parsedData.portfolio) parsedData.portfolio = [];
+        if (!parsedData.professional) parsedData.professional = {};
         setData(parsedData);
       } catch (e) {
         console.error("Corrupt draft data", e);
@@ -76,15 +77,17 @@ export default function ReviewPage() {
   };
 
   const addTag = (subField: 'hardware' | 'software' | 'aiModels') => {
-    const newVal = prompt(`Add new ${subField.slice(0, -1)}:`);
+    const fieldName = subField.replace(/([A-Z])/g, ' $1').toLowerCase();
+    const newVal = prompt(`Add new ${fieldName.slice(0, -1)}:`);
     if (!newVal || !data) return;
 
-    const currentArray = data.stack[subField] || [];
+    const currentStack = data.stack || {};
+    const currentArray = currentStack[subField] || [];
     
     setData({
       ...data,
       stack: {
-        ...data.stack,
+        ...currentStack,
         [subField]: [...currentArray, newVal]
       }
     });
