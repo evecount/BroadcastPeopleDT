@@ -1,0 +1,87 @@
+import { z } from "zod";
+
+// 1. THE CHARACTERS (Role Categories)
+// We group roles so the UI can have nice filters (e.g. "Show me only Audio people")
+export const RoleCategoryEnum = z.enum([
+  "VIDEO",          // Camera, Lighting, Grip
+  "AUDIO",          // Sound Mixers, Boom Ops
+  "POST_PRODUCTION",// Editors, Colorists
+  "ANIMATION_VFX",  // 3D, Motion Graphics, Compositors
+  "INTERACTIVE_TECH"// The "New Gen": AI, Virtual Prod, Code
+]);
+
+// 2. THE STATUS (The "Traffic Light" System)
+// This solves the "Can you do this for free?" awkwardness before it starts.
+export const WorkStatusEnum = z.enum([
+  "COMMERCIAL_ONLY",  // "I am a pro, pay me rates."
+  "OPEN_TO_COLLAB",   // "I want to make cool stuff, money is secondary."
+  "HYBRID",           // "I do both."
+  "UNAVAILABLE"       // "Booked solid."
+]);
+
+// 3. THE STACK (The Search Engine)
+// This is the most valuable part of your database.
+// It allows queries like: "Find me an Editor who uses Premiere AND After Effects"
+const StackSchema = z.object({
+  hardware: z.array(z.string()).default([]), 
+  // e.g., ["Sony FX6", "Mac Studio", "Wacom Intuos"]
+  
+  software: z.array(z.string()).default([]), 
+  // e.g., ["DaVinci Resolve", "Blender", "Unreal Engine 5"]
+  
+  aiModels: z.array(z.string()).default([]), 
+  // e.g., ["Midjourney v6", "Runway Gen-3", "Claude 3.5"]
+});
+
+// 4. THE PORTFOLIO ITEM (Proof of Work)
+const PortfolioItemSchema = z.object({
+  id: z.string().uuid(),
+  title: z.string().min(1, "Title is required"),
+  thumbnailUrl: z.string().url(),
+  linkUrl: z.string().url(), // Vimeo, YouTube, GitHub, ArtStation
+  
+  // Critical: What exactly did you do?
+  // "I didn't just 'make' it, I did the Prompt Engineering and the Color Grade"
+  rolesPerformed: z.array(z.string()), 
+  
+  // Verification System
+  verifiedByOwner: z.boolean().default(false),
+});
+
+// --- MASTER USER SCHEMA ---
+export const CreatorSchema = z.object({
+  uid: z.string(), // Matches Firebase Auth ID
+  
+  identity: z.object({
+    displayName: z.string().min(2),
+    handle: z.string().min(2).regex(/^[a-z0-9_]+$/, "Handle must be lowercase/numbers only"),
+    bio: z.string().max(280).optional(), // Keep it short, like Twitter
+    location: z.string().default("Global"),
+    avatarUrl: z.string().url().optional(),
+  }),
+
+  // The "Magnet" - What defines them professionally
+  professional: z.object({
+    primaryRole: z.string(), // e.g., "Director of Photography"
+    secondaryRoles: z.array(z.string()), // e.g., ["Drone Pilot", "Editor"]
+    category: RoleCategoryEnum, 
+    yearsExperience: z.number().min(0).optional(),
+    workStatus: WorkStatusEnum,
+  }),
+
+  // The Searchable "Stack"
+  stack: StackSchema,
+
+  // The "Beacon" - What they are looking for RIGHT NOW
+  intent: z.object({
+    isActive: z.boolean().default(true),
+    message: z.string().max(100).optional(), 
+    // e.g., "Building a horror short. Need Unreal Engine expert."
+    lookingForRoles: z.array(z.string()).optional(),
+  }),
+
+  // The Evidence
+  portfolio: z.array(PortfolioItemSchema).default([]),
+});
+
+export type Creator = z.infer<typeof CreatorSchema>;

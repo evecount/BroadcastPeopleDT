@@ -1,26 +1,25 @@
 # Broadcast People: Project Overview & Component Library
 
-## 1. Executive Summary
+## 1. Executive Summary: The Intent-Based Network
 
-Broadcast People is a sophisticated web platform designed as a directory for discovering and connecting with filmmakers, primarily in the Asia-Pacific region. While its public-facing identity is that of a curated, non-commercial directory for local cinema, its core strategic purpose is to function as an automated, agentic system for generating a valuable, proprietary machine learning dataset.
+**Broadcast People** is pivoting from a passive "Film Directory" to an active **"Creator Signal Tower."**
 
-### The Strategic Formula
+The traditional industry is opaque: it connects people based on *who they worked for* (credits). We are building the first network that connects people based on **what they use** (Tools/Stack) and **what they are building now** (Intent).
 
-The project follows a specific formula for creating a unique dataset from the ground up:
+### The Core Philosophy
 
-1.  **Identify a Niche:** Target a domain where valuable data is scattered and unstructured (independent filmmakers' portfolios, projects, and contact information).
-2.  **Create a "Honeypot" Application:** Build a compelling platform that provides immediate value to the target community (a beautiful discovery directory), incentivizing them to submit their data.
-3.  **Define a "Golden Record":** Use rigorous schemas (Zod) to define the ideal structure for data points like `Filmmaker`, `Film`, and `RFP`.
-4.  **Multi-Channel Ingestion:**
-    *   **User Submissions:** The primary engine is direct user input via submission forms, providing high-quality, self-reported data.
-    *   **AI-Powered Crawling:** A catalyst to bootstrap the dataset by using AI agents to crawl external URLs (e.g., film festival sites), extract relevant filmmaker data, and structure it according to the predefined schemas.
-5.  **Build a Structured Database:** All ingested data is cleaned, structured, and saved to Firestore, creating a grounded, relational dataset that serves as the foundation for future machine learning models.
+We are redefining "Broadcast." It is no longer about TV stations; it is about the **act of transmission**. Whether you are a prompt engineer, a Foley artist, or a colorist, you are "Broadcasting" your creative signal. Our platform helps others tune in.
 
-The ultimate goal is to leverage this dataset to power an AI recommendation engine capable of intelligently matching creative talent to projects, free from external manipulation and grounded in factual, curated data.
+### The "Signal" vs. The "Resume"
 
-**Authors:**
-- Gwendalynn Lim Wan Ting (Elara)
-- Gemini, AI Collaborator
+  * **Old Way (Resume):** "I worked at Netflix in 2021." (Backward-looking, often irrelevant).
+  * **Our Way (Signal):** "I am building a Sci-Fi short using *Unreal Engine 5* and *Runway Gen-3*. I need a Sound Designer." (Forward-looking, actionable).
+
+### The 3 Pillars of Data
+
+1.  **The Stack (Searchable Competency):** We index the *exact tools* creators use (e.g., "Sony FX6," "Davinci Resolve," "Midjourney v6"). This allows producers to search for specific technical capabilities, not just vague job titles.
+2.  **The Intent (The Beacon):** A real-time status indicator. Are you `Open to Collab`, `Commercial Only`, or `Broadcasting a Project`?
+3.  **The Proof (Verified Credits):** We value *output* over *credentials*. A link to a 10-second video you made is worth more than a degree.
 
 ---
 
