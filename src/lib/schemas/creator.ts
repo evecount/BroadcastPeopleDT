@@ -79,7 +79,7 @@ export const CreatorSchema = z.object({
   // The "Beacon" - What they are looking for RIGHT NOW
   intent: z.object({
     isActive: z.boolean().default(true),
-    message: z.string().max(100).optional(), 
+    message: z.string().max(280).optional(), 
     // e.g., "Building a horror short. Need Unreal Engine expert."
     lookingForRoles: z.array(z.string()).optional(),
   }).optional(),
