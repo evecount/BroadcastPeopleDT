@@ -69,6 +69,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 import { Creator, CreatorSchema } from '@/lib/schemas/creator';
+import { google } from 'googleapis';
 
 const UNIVERSAL_PROMPT = `
 You are an expert Talent Scout analyzing a professional profile.
@@ -116,6 +117,49 @@ const CrawlFilmmakerDataInputSchema = z.object({
 export type CrawlFilmmakerDataInput = z.infer<typeof CrawlFilmmakerDataInputSchema>;
 
 export type CrawlFilmmakerDataOutput = Creator;
+
+
+const searchTheWeb = ai.defineTool(
+    {
+      name: 'searchTheWeb',
+      description: 'Performs a web search to find information about a person or entity, focusing on professional credits, portfolios, and background. Use this when a direct URL is unavailable or fails.',
+      inputSchema: z.object({ query: z.string() }),
+      outputSchema: z.array(z.object({
+          title: z.string(),
+          link: z.string(),
+          snippet: z.string(),
+      })),
+    },
+    async ({ query }) => {
+        const customsearch = google.customsearch('v1');
+        const apiKey = process.env.GOOGLE_CUSTOM_SEARCH_API_KEY;
+        const cx = process.env.GOOGLE_CUSTOM_SEARCH_ENGINE_ID;
+
+        if (!apiKey || !cx) {
+            console.error("Missing Google Custom Search API Key or Engine ID in .env");
+            throw new Error("Server configuration missing for web search.");
+        }
+
+        try {
+            const res = await customsearch.cse.list({
+                auth: apiKey,
+                cx: cx,
+                q: `${query} portfolio credits biography "about"`, // Refine search query
+            });
+
+            const items = res.data.items?.map(item => ({
+                title: item.title || '',
+                link: item.link || '',
+                snippet: item.snippet || '',
+            })) || [];
+            
+            return items.slice(0, 5); // Return top 5 results
+        } catch (e) {
+            console.error("Google Custom Search API error:", e);
+            throw new Error("Failed to perform web search.");
+        }
+    }
+);
 
 
 const fetchWebsiteContent = ai.defineTool(
@@ -213,20 +257,19 @@ const crawlFilmmakerDataFlow = ai.defineFlow(
             const groundTruth = require('@/lib/data/test-cases/Stephen-Hawking.json');
             return CreatorSchema.parse(groundTruth);
         } else {
-            // In a real app, this would call a web search tool.
-            // For now, we throw an error if no specific test case is matched.
-            console.error(`[DETECTIVE MODE] No specific forensic case found for query: "${searchQuery}". A real search would happen here.`);
-            throw new Error(`AI Detective Mode: No specific forensic case found for query: "${searchQuery}".`);
+            console.log(`[DETECTIVE MODE] Using web search tool for query: "${searchQuery}"`);
+            const searchResults = await searchTheWeb({ query: searchQuery! });
+            pageContent = `Web search results for "${searchQuery}":\n` + JSON.stringify(searchResults, null, 2);
         }
     }
 
-    // FINAL STEP: AI Analysis (only runs if initial scrape was successful)
+    // FINAL STEP: AI Analysis
     const {output} = await ai.generate({
       prompt: `
         ${UNIVERSAL_PROMPT}
         
         ---
-        Here is the raw website content to analyze:
+        Here is the raw context to analyze:
         ${pageContent}
       `,
       output: {
@@ -235,7 +278,7 @@ const crawlFilmmakerDataFlow = ai.defineFlow(
     });
 
     if (!output) {
-      throw new Error("AI failed to extract structured data from the website content.");
+      throw new Error("AI failed to extract structured data from the provided context.");
     }
     
     return output;
