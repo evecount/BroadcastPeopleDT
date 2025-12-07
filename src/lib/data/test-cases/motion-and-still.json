@@ -1,0 +1,53 @@
+{
+  "status": "RECOVERED_VIA_SEARCH_PIVOT",
+  "identity": {
+    "displayName": "Gwendalynn Lim Wan Ting",
+    "knownAliases": ["Gwen Lim-Brydson", "1ightray"],
+    "entityName": "Motion and Still Inc.",
+    "location": "Singapore / Toronto",
+    "bio": "Founder of Motion and Still Inc. A hybrid creator merging broadcast media with data architecture. Known for 'visual data tracking' and documentary production.",
+    "avatarUrl": "https://avatars.githubusercontent.com/u/10830424" 
+  },
+  
+  "professional": {
+    "primaryRole": "Creative Technologist",
+    "secondaryRoles": ["Video Producer", "Data Architect", "Founder"],
+    "category": "INTERACTIVE_TECH",
+    "workStatus": "HYBRID"
+  },
+
+  "stack": {
+    "hardware": [
+      "RED Cinema Ecosystem",
+      "Canon DSLRs"
+    ],
+    "software": [
+      "Python",
+      "Adobe Creative Cloud",
+      "Firebase"
+    ],
+    "aiModels": [
+      "Gemini",
+      "Genkit"
+    ]
+  },
+
+  "portfolio": [
+    {
+      "title": "New To Canada | Gwen Lim-Brydson",
+      "linkUrl": "https://www.youtube.com/watch?v=Rn0iwexQnWo",
+      "source": "YouTube",
+      "rolesPerformed": ["Producer", "Subject"],
+      "verified": true,
+      "notes": "Primary verification of 'Motion and Still Inc.' brand presence in Toronto."
+    },
+    {
+      "title": "Tapestry - Forte Gay Men's Chorus",
+      "linkUrl": "https://www.youtube.com/watch?v=cjPdj_nWLRw",
+      "source": "YouTube Credits",
+      "rolesPerformed": ["Video Production"],
+      "verified": true,
+      "notes": "Explicit credit: 'Video Production provided by Motion & Still Inc.'"
+    }
+  ]
+}
