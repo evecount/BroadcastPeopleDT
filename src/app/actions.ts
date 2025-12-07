@@ -1,23 +1,21 @@
+
 'use server';
 
-import { crawlFilmmakersAction as originalCrawlFilmmakersAction, checkWaybackAction as originalCheckWaybackAction } from './actions.1';
-
-import { crawlFilmmakerData, CrawlFilmmakerDataInput, CrawlFilmmakerDataOutput } from '@/ai/flows/crawl-filmmaker-data';
+import { crawlFilmmakerData, CrawlFilmmakerDataInput } from '@/ai/flows/crawl-filmmaker-data';
 import { getWaybackSnapshot } from '@/lib/utils/wayback';
 import { z } from 'zod';
 import type { Creator } from '@/lib/schemas/creator';
+import { addFilmmakers } from '@/lib/firebase/firestore';
 
-// Input validation schema
-const UrlSchema = z.object({
+// Input validation schema for checking a URL
+const UrlCheckSchema = z.object({
   url: z.string().min(1, "URL is required").transform((val) => {
-    // Auto-fix common user errors: add https if missing
     if (!val.startsWith('http')) {
-      return `https://'${val}`;
+      return `https://${val}`;
     }
     return val;
   }),
 });
-
 
 /**
  * Server Action: Checks the Wayback Machine for a valid snapshot.
@@ -25,13 +23,9 @@ const UrlSchema = z.object({
  */
 export async function checkWaybackAction(input: { url: string }) {
   try {
-    // 1. Validate the URL
-    const { url } = UrlSchema.parse(input);
-
-    // 2. Call the Utility
+    const { url } = UrlCheckSchema.parse(input);
     const archiveUrl = await getWaybackSnapshot(url);
 
-    // 3. Return result to Client
     if (archiveUrl) {
       return { 
         success: true, 
@@ -44,45 +38,34 @@ export async function checkWaybackAction(input: { url: string }) {
         error: "No snapshot found in the archives." 
       };
     }
-
   } catch (error) {
     console.error("Wayback Action Error:", error);
-    if (error instanceof z.ZodError) {
-        return {
-            success: false,
-            error: error.errors.map(e => e.message).join(', ')
-        }
-    }
+    const errorMessage = error instanceof z.ZodError ? error.errors.map(e => e.message).join(', ') : "Invalid URL format or API error.";
     return { 
       success: false, 
-      error: "Invalid URL format or API error." 
+      error: errorMessage 
     };
   }
 }
 
 /**
- * Server Action: AI Extraction
- * Triggered when the user clicks "Extract Credits & Skills"
+ * Server Action: AI Extraction for both Live and Legacy sites.
+ * Triggered from the onboarding page.
  */
 export async function extractProfileAction(inputUrl: string, mode: 'LIVE' | 'LEGACY'): Promise<{ success: boolean; data?: Creator; error?: string; }> {
   try {
-    // 1. Validation (Basic check)
     if (!inputUrl) throw new Error("URL is required");
 
     console.log(`🚀 Starting AI Extraction. Mode: ${mode}, URL: ${inputUrl}`);
 
-    // 2. Run the Genkit Flow
-    // We call the wrapper function that executes the AI agent we defined earlier
     const extractedData = await crawlFilmmakerData({
       url: inputUrl,
       mode: mode, 
     });
 
-    // 3. Return the clean JSON to the Client
-    // The frontend will receive this and populate the "Review Profile" form
     return { 
       success: true, 
-      data: extractedData as Creator 
+      data: extractedData
     };
 
   } catch (error) {
@@ -95,10 +78,42 @@ export async function extractProfileAction(inputUrl: string, mode: 'LIVE' | 'LEG
   }
 }
 
+/**
+ * Server Action: Saves the finalized creator profile to Firestore.
+ * This should be called from the "Review" page.
+ * NOTE: This assumes you have Firebase Auth set up to get a UID. For now, we'll proceed without it.
+ */
+export async function createCreatorAction(creatorData: Creator): Promise<{ success: boolean; creatorId?: string; error?: string; }> {
+    try {
+        console.log("📝 Attempting to save creator profile to Firestore...");
+        
+        // In a real app, you would get the user's UID from their session.
+        // For now, we're passing the whole object to a function that can handle it.
+        await addFilmmakers([creatorData]);
 
+        console.log(`✅ Successfully saved profile for: ${creatorData.identity.displayName}`);
+        
+        // This is a simplified response. In a real app, you might return the document ID.
+        return {
+            success: true,
+        };
+
+    } catch (error) {
+        console.error("❌ Firestore Save Failed:", error);
+        const errorMessage = error instanceof Error ? error.message : "An unknown error occurred while saving the profile.";
+        return {
+            success: false,
+            error: errorMessage
+        };
+    }
+}
+
+/**
+ * Deprecated crawl action, use extractProfileAction instead.
+ */
 export async function crawlFilmmakersAction(
   input: CrawlFilmmakerDataInput
-): Promise<CrawlFilmmakerDataOutput> {
+): Promise<Creator> {
   const validation = z.object({
     url: z.string().url('Please enter a valid URL.'),
     mode: z.enum(['LIVE', 'LEGACY']).default('LIVE'),
@@ -116,3 +131,5 @@ export async function crawlFilmmakersAction(
     throw new Error("Failed to crawl the website. The AI model might have had trouble extracting the data.");
   }
 }
+
+    
