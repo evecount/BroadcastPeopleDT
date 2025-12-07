@@ -6,7 +6,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { crawlFilmmakersAction } from '@/app/actions';
-import type { Filmmaker } from '@/ai/flows/crawl-filmmaker-data';
+import type { Creator } from '@/lib/schemas/creator';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -14,13 +14,14 @@ import { Form, FormControl, FormField, FormItem, FormMessage } from '@/component
 import { Telescope, Loader2, MapPin, Search } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Separator } from '@/components/ui/separator';
+import { Badge } from '../ui/badge';
 
 const formSchema = z.object({
   url: z.string().url({ message: 'Please enter a valid URL.' }),
 });
 
 export function DiscoverFilmmakers() {
-  const [filmmakers, setFilmmakers] = useState<Filmmaker[] | null>(null);
+  const [creator, setCreator] = useState<Creator | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
@@ -33,16 +34,16 @@ export function DiscoverFilmmakers() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
-    setFilmmakers(null);
+    setCreator(null);
     try {
       const result = await crawlFilmmakersAction({ url: values.url });
-      if (result.filmmakers.length > 0) {
+      if (result) {
         toast({
             title: 'Discovery Complete!',
-            description: `Found and added ${result.filmmakers.length} new filmmaker(s) to the directory.`,
+            description: `Found and added ${result.identity.displayName} to the directory.`,
         });
       }
-      setFilmmakers(result.filmmakers);
+      setCreator(result);
     } catch (error) {
       toast({
         variant: 'destructive',
@@ -95,33 +96,39 @@ export function DiscoverFilmmakers() {
           </div>
         )}
 
-        {filmmakers && (
+        {creator && (
           <div className="mt-8 max-w-3xl mx-auto animate-fade-in">
              <Separator className="my-6" />
              <h3 className="text-2xl font-bold mb-4 font-headline text-center">
-                Discovery Report: Found {filmmakers.length} Filmmaker{filmmakers.length !== 1 ? 's' : ''}
+                Discovery Report: Found 1 Creator
              </h3>
-            {filmmakers.length > 0 ? (
-                <div className="space-y-4">
-                {filmmakers.map((filmmaker, index) => (
-                    <Card key={index} className="bg-card/80">
-                        <CardHeader>
-                            <CardTitle>{filmmaker.name}</CardTitle>
-                            <CardDescription className="flex items-center gap-2 pt-1">
-                                <MapPin className="w-4 h-4" /> {filmmaker.location}
-                            </CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <p>{filmmaker.bio}</p>
-                        </CardContent>
-                    </Card>
-                ))}
-                </div>
-            ) : (
-                <p className="text-center text-muted-foreground py-4">
-                    We couldn't find any filmmakers on that page. Try a different URL that has a public directory or list.
-                </p>
-            )}
+                <Card className="bg-card/80">
+                    <CardHeader>
+                        <CardTitle>{creator.identity.displayName}</CardTitle>
+                        <CardDescription className="flex items-center gap-2 pt-1">
+                            <MapPin className="w-4 h-4" /> {creator.identity.location}
+                        </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="mb-4">{creator.identity.bio}</p>
+                        <div className="space-y-3">
+                          <div>
+                            <h4 className="font-semibold text-sm">Stack:</h4>
+                            <div className="flex flex-wrap gap-1 mt-1">
+                                {creator.stack.hardware?.map(t => <Badge key={t} variant="secondary">{t}</Badge>)}
+                                {creator.stack.software?.map(t => <Badge key={t} variant="secondary">{t}</Badge>)}
+                                {creator.stack.aiModels?.map(t => <Badge key={t} variant="secondary">{t}</Badge>)}
+                            </div>
+                          </div>
+                           <div>
+                            <h4 className="font-semibold text-sm">Status:</h4>
+                            <div className="flex flex-wrap gap-1 mt-1">
+                                <Badge variant="outline">{creator.professional.workStatus}</Badge>
+                            </div>
+                          </div>
+                        </div>
+                    </CardContent>
+                </Card>
           </div>
         )}
       </CardContent>

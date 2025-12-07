@@ -1,31 +1,37 @@
 // src/lib/firebase/firestore.ts
 import { getFirestore, collection, addDoc, serverTimestamp, query, where, getDocs } from 'firebase/firestore';
 import { app } from './firebase';
-import type { Filmmaker } from '@/ai/flows/crawl-filmmaker-data';
+import type { Creator } from '@/lib/schemas/creator';
 import type { FilmSubmission, ScreeningSubmission, RfpSubmission } from './types';
 
 const db = getFirestore(app);
 
-export async function addFilmmakers(filmmakers: Filmmaker[]): Promise<void> {
-    const filmmakersCollection = collection(db, 'filmmakers');
+// This function now accepts an array of Creator objects.
+export async function addFilmmakers(creators: Partial<Creator>[]): Promise<void> {
+    const creatorsCollection = collection(db, 'creators');
   
-    for (const filmmaker of filmmakers) {
+    for (const creator of creators) {
+      if (!creator.identity?.displayName) {
+        console.warn('Skipping creator with no display name.');
+        continue;
+      }
+      
       // Check for duplicates based on name to avoid re-adding
-      const q = query(filmmakersCollection, where("name", "==", filmmaker.name));
+      const q = query(creatorsCollection, where("identity.displayName", "==", creator.identity.displayName));
       const querySnapshot = await getDocs(q);
       
       if (querySnapshot.empty) {
         try {
-          await addDoc(filmmakersCollection, {
-            ...filmmaker,
+          await addDoc(creatorsCollection, {
+            ...creator,
             createdAt: serverTimestamp(),
           });
-          console.log(`Added filmmaker: ${filmmaker.name}`);
+          console.log(`Added creator: ${creator.identity.displayName}`);
         } catch (error) {
-          console.error(`Error adding filmmaker ${filmmaker.name}:`, error);
+          console.error(`Error adding creator ${creator.identity.displayName}:`, error);
         }
       } else {
-        console.log(`Filmmaker already exists: ${filmmaker.name}`);
+        console.log(`Creator already exists: ${creator.identity.displayName}`);
       }
     }
   }

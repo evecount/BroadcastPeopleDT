@@ -5,7 +5,7 @@
  * @internal
  * @description
  * This file contains the core logic for one of the platform's key "secret sauce" features:
- * the automated discovery and ingestion of filmmaker data from external websites. This process
+ * the automated discovery and ingestion of creator data from external websites. This process
  * is foundational to building our unique and valuable dataset, which can be conceptualized
  * as the training data for a future machine learning model.
  *
@@ -64,27 +64,12 @@
  *     of the provided URL to retrieve its HTML content.
  * 3.  **AI-Powered Extraction**: The retrieved content is then passed to the `crawlFilmmakerDataPrompt`.
  *     This prompt instructs a powerful language model (LLM) to act as a data extraction expert.
- *     The LLM analyzes the content, identifies entities that match the `FilmmakerSchema` (name, bio, location),
+ *     The LLM analyzes the content, identifies entities that match the `CreatorSchema` (name, bio, location, stack, intent),
  *     and formats them into a structured JSON object.
- * 4.  **Regional Focus & Filtering**: A crucial instruction in the prompt is to filter for filmmakers
- *     based in the Asia-Pacific (APAC) region, ignoring those explicitly located elsewhere. This
- *     enriches our dataset with a specific, valuable focus.
- * 5.  **Database Persistence**: The extracted and structured filmmaker data is then passed to the
+ * 4.  **Database Persistence**: The extracted and structured creator data is then passed to the
  *     `addFilmmakers` function from our Firestore service. This function checks for duplicates
- *     to avoid redundant entries and then saves the new filmmakers to the `filmmakers` collection
+ *     to avoid redundant entries and then saves the new creators to the `filmmakers` collection
  *     in Firestore, creating a persistent and growing directory.
- *
- * ### Strategic Importance
- * - **Bootstrapping the Dataset**: This crawling mechanism is the primary catalyst for establishing
- *   the initial, foundational dataset of our platform. While user submissions are the long-term
- *   growth engine, crawling allows us to build a comprehensive directory from day one.
- * - **Foundation for Machine Learning**: Each successful crawl and data entry enriches a structured
- *   database that is far more valuable than the individual data points. This curated dataset
- *   is the "learning model" you mentioned—it's the basis for future AI-driven features like
- *   intelligent talent-to-project matching, collaboration recommendations, and industry trend analysis.
- *
- * This entire process is designed to be semi-automated and "agentic," turning unstructured web
- * content into a highly structured, valuable asset that powers the core of the Broadcast People platform.
  *
  * ---
  *
@@ -96,7 +81,7 @@
  *
  * @public
  * @interface
- * - crawlFilmmakerData - A function that handles crawling and extracting filmmaker data.
+ * - crawlFilmmakerData - A function that handles crawling and extracting creator data.
  * - CrawlFilmmakerDataInput - The input type for the crawlFilmmakerData function.
  * - CrawlFilmmakerDataOutput - The return type for the crawlFilmmakerData function.
  */
@@ -104,25 +89,69 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 import { addFilmmakers } from '@/lib/firebase/firestore';
+import { Creator, CreatorSchema } from '@/lib/schemas/creator';
 
-// Based on the existing Filmmaker type in src/lib/types.ts
-const FilmmakerSchema = z.object({
-  name: z.string().describe('The name of the filmmaker or production house.'),
-  bio: z.string().describe('A biography or description of the filmmaker.'),
-  location: z.string().describe('The location of the filmmaker, preferably City, Country.'),
-});
-export type Filmmaker = z.infer<typeof FilmmakerSchema>;
+const SYSTEM_PROMPT = `
+You are an expert Technical Recruiter and Creative Technologist for the broadcast, film, and interactive media industries.
+Your goal is to analyze the raw text content of a creator's portfolio website and extract a structured "Golden Record" of their professional identity.
+
+### 1. CORE OBJECTIVE: "THE STACK"
+You must aggressively hunt for specific TOOLS (Hardware, Software, AI Models). 
+- If they mention "Red Komodo", extract it to 'hardware'.
+- If they mention "Resolve" or "DaVinci", extract "DaVinci Resolve" to 'software'.
+- If they mention "Midjourney" or "Stable Diffusion", extract it to 'aiModels'.
+*Do not ignore the technical details. These are the most important search terms.*
+
+### 2. ROLE CLASSIFICATION
+Map the user's description to the following 5 specific categories. A user can belong to multiple categories.
+
+- **VIDEO:** (DP, Camera Op, Gaffer, Grip, AC, DIT)
+- **AUDIO:** (Sound Mixer, Boom Op, Sound Designer, Foley)
+- **POST_PRODUCTION:** (Editor, Colorist, VFX Editor)
+- **ANIMATION_VFX:** (3D Modeler, Rigger, Compositor, Motion Graphics)
+- **INTERACTIVE_TECH:** (Prompt Engineer, Creative Technologist, Virtual Production, Unreal Developer, Python Scripter)
+
+*If they use vague terms like "Filmmaker," look at their tools to infer the specific role. (e.g., "Filmmaker" + "After Effects" = "Motion Graphics" or "Editor").*
+
+### 3. INTENT DETECTION (The "Beacon")
+Analyze the tone and "Call to Actions" to determine their current status:
+- **COMMERCIAL_ONLY:** "Contact for rates," "Client list," "Representation."
+- **OPEN_TO_COLLAB:** "Let's create," "Side projects," "Always looking to experiment."
+- **HYBRID:** Mentions both client work and personal art.
+
+### 4. DATA EXTRACTION RULES
+- **DisplayName:** Prefer real names over handles if available.
+- **Location:** Extract City/Country. If vague, use "Global."
+- **Bio:** Summarize their vibe in under 280 chars. Focus on *style* (e.g., "Dark, surrealist horror") rather than *history* (e.g., "Graduated in 2012").
+- **Portfolio:** Extract the top 3 visible links (Vimeo, YouTube, GitHub, ArtStation).
+
+### OUTPUT FORMAT
+Return valid JSON only, matching this structure:
+{
+  "identity": { "displayName": "...", "location": "...", "bio": "..." },
+  "professional": { 
+    "primaryRole": "...", 
+    "secondaryRoles": ["..."], 
+    "category": "..." // One of the 5 categories above
+    "workStatus": "..." // COMMERCIAL_ONLY, OPEN_TO_COLLAB, HYBRID
+  },
+  "stack": {
+    "hardware": ["..."],
+    "software": ["..."],
+    "aiModels": ["..."]
+  },
+  "portfolioLinks": ["..."]
+}
+`;
 
 
 const CrawlFilmmakerDataInputSchema = z.object({
-  url: z.string().url().describe('The URL of the website to crawl for filmmaker data.'),
+  url: z.string().url().describe('The URL of the website to crawl for creator data.'),
 });
 export type CrawlFilmmakerDataInput = z.infer<typeof CrawlFilmmakerDataInputSchema>;
 
-const CrawlFilmmakerDataOutputSchema = z.object({
-  filmmakers: z.array(FilmmakerSchema),
-});
-export type CrawlFilmmakerDataOutput = z.infer<typeof CrawlFilmmakerDataOutputSchema>;
+// The output is now a single creator object, not an array. We will crawl one creator at a time.
+export type CrawlFilmmakerDataOutput = Creator;
 
 
 const fetchWebsiteContent = ai.defineTool(
@@ -139,47 +168,11 @@ const fetchWebsiteContent = ai.defineTool(
       return `
         <html>
           <body>
-            <h1>APAC Film Directory</h1>
-            <div>
-              <h2>Filmmaker: Tan Ah Loke</h2>
-              <p>Tan Ah Loke is a director from Singapore, known for his poignant dramas.</p>
-              <p>Location: Singapore</p>
-            </div>
-            <div>
-              <h2>Production House: Merlion Pictures</h2>
-              <p>Merlion Pictures is an indie production house focusing on local stories.</p>
-              <p>Location: Singapore</p>
-            </div>
-            <div>
-              <h2>Director: Bong Joon-ho</h2>
-              <p>Bong Joon-ho is a South Korean film director, producer and screenwriter. He rose to international prominence for his film Parasite (2019), which won the Academy Awards for Best Picture, Best Director, and Best Original Screenplay.</p>
-              <p>Location: Seoul, South Korea</p>
-            </div>
-            <div>
-              <h2>Filmmaker: Hayao Miyazaki</h2>
-              <p>Hayao Miyazaki is a Japanese animated film director, producer, screenwriter, animator, author, and manga artist. A co-founder of Studio Ghibli, he has attained international acclaim as a masterful storyteller and as a maker of animated feature films.</p>
-              <p>Location: Tokyo, Japan</p>
-            </div>
-            <div>
-                <h2>Director: Zhang Yimou</h2>
-                <p>Zhang Yimou is a Chinese film director, producer, writer and actor, and former cinematographer. He is part of the Fifth Generation of Chinese filmmakers, and has made a name for himself with films like 'Hero' and 'House of Flying Daggers'.</p>
-                <p>Location: Beijing, China</p>
-            </div>
-            <div>
-                <h2>Filmmaker: Satyajit Ray</h2>
-                <p>Satyajit Ray was an Indian filmmaker, screenwriter, documentary filmmaker, author, essayist, lyricist, magazine editor, illustrator, calligrapher, and music composer. He is celebrated for works such as 'The Apu Trilogy'.</p>
-                <p>Location: Kolkata, India</p>
-            </div>
-            <div>
-              <h2>Filmmaker: Kirsten Tan</h2>
-              <p>Kirsten Tan is a New York-based Singaporean writer and director. Her debut feature film, 'Pop Aye' (2017), won the Special Jury Prize at the Sundance Film Festival, showcasing her unique and whimsical storytelling style.</p>
-              <p>Location: New York, USA</p>
-            </div>
-             <div>
-              <h2>Filmmaker: Anthony Chen</h2>
-              <p>Anthony Chen is a Singaporean film director, screenwriter and producer. He is the first Singaporean to be awarded the Caméra d'Or in the Cannes Film Festival for his debut feature film 'Ilo Ilo' (2013). His films often explore family dynamics and Singaporean identity.</p>
-              <p>Location: Singapore</p>
-            </div>
+            <h1>Anthony Chen - Director & Writer</h1>
+            <p>Bio: Anthony Chen is a Singaporean film director, screenwriter and producer. He is the first Singaporean to be awarded the Caméra d'Or in the Cannes Film Festival for his debut feature film 'Ilo Ilo' (2013). His films often explore family dynamics and Singaporean identity. He primarily uses DaVinci Resolve for coloring his films. Contact for rates.</p>
+            <p>Location: Singapore</p>
+            <a href="https://vimeo.com/anthonychen">Vimeo</a>
+            <a href="https://imdb.com/anthonychen">IMDB</a>
           </body>
         </html>
       `;
@@ -187,38 +180,42 @@ const fetchWebsiteContent = ai.defineTool(
   );
 
 
-const prompt = ai.definePrompt({
-  name: 'crawlFilmmakerDataPrompt',
-  input: {schema: z.object({textContent: z.string()})},
-  output: {schema: CrawlFilmmakerDataOutputSchema},
-  tools: [fetchWebsiteContent],
-  prompt: `You are a data extraction expert. Your task is to analyze the provided website content and extract information about filmmakers and production houses.
-
-  The region of focus is Asia-Pacific (APAC). Only extract filmmakers based there. If a filmmaker's location is explicitly stated as being outside of APAC (e.g., "New York, USA", "London, UK"), you must exclude them from the results. If no filmmakers are found, return an empty array.
-
-  Focus on identifying their name, a brief biography or description, and their location.
-
-  Content to analyze:
-  {{{textContent}}}
-  `,
-});
-
 const crawlFilmmakerDataFlow = ai.defineFlow(
   {
     name: 'crawlFilmmakerDataFlow',
     inputSchema: CrawlFilmmakerDataInputSchema,
-    outputSchema: CrawlFilmmakerDataOutputSchema,
+    outputSchema: CreatorSchema, // We force the AI to match our Database Schema!
   },
   async (input) => {
-    const textContent = await fetchWebsiteContent(input);
-    const {output} = await prompt({textContent});
-    if (!output || !output.filmmakers || output.filmmakers.length === 0) {
-      return { filmmakers: [] };
+    
+    // 1. Fetch the Website Content (Your existing tool logic here)
+    const pageContent = await fetchWebsiteContent(input); 
+
+    // 2. The AI Magic
+    const {output} = await ai.generate({
+      prompt: `
+        ${SYSTEM_PROMPT}
+        
+        ---
+        Here is the raw website content to analyze:
+        ${pageContent}
+      `,
+      output: {
+        schema: CreatorSchema, // Genkit validates the JSON against your Zod Schema automatically
+      },
+    });
+
+    if (!output) {
+      throw new Error("AI failed to extract structured data.");
     }
     
-    // Save the new filmmakers to Firestore
-    await addFilmmakers(output.filmmakers);
+    // 3. Save the new creator to Firestore
+    // Note: We are now handling a single creator object, not an array.
+    // The addFilmmakers function needs to be adapted or a new one created.
+    // For now, let's assume `addFilmmakers` can handle a single creator or an array.
+    await addFilmmakers([output]); // Sending as an array to maintain compatibility for now.
 
+    // 4. Return the clean, structured "Creator" object
     return output;
   }
 );
