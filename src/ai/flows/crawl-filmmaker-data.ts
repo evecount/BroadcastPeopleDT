@@ -132,7 +132,7 @@ const searchTheWeb = ai.defineTool(
     },
     async ({ query }) => {
         const customsearch = google.customsearch('v1');
-        const apiKey = process.env.GOOGLE_CUSTOM_SEARCH_API_KEY || process.env.GOOGLE_API_KEY;
+        const apiKey = process.env.GOOGLE_API_KEY;
         const cx = process.env.GOOGLE_CUSTOM_SEARCH_ENGINE_ID;
 
         if (!apiKey || !cx) {
