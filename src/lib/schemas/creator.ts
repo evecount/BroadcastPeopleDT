@@ -3,12 +3,12 @@ import { z } from "zod";
 // 1. THE CHARACTERS (Role Categories)
 // We group roles so the UI can have nice filters (e.g. "Show me only Audio people")
 export const RoleCategoryEnum = z.enum([
-  "VIDEO",          // Camera, Lighting, Grip
-  "AUDIO",          // Sound Mixers, Boom Ops
-  "POST_PRODUCTION",// Editors, Colorists
-  "ANIMATION_VFX",  // 3D, Motion Graphics, Compositors
-  "INTERACTIVE_TECH"// The "New Gen": AI, Virtual Prod, Code
+  "VIDEO_AUDIO",          // Camera, Lighting, Grip, Sound Mixers, Boom Ops, Editors, Colorists
+  "INTERACTIVE_TECH",     // The "New Gen": AI, Virtual Prod, Code, Developers
+  "DESIGN_VISUAL",        // Graphic Designers, Illustrators, UI/UX
+  "STRATEGY_OPS",         // Producers, Founders, Consultants, Agents
 ]);
+
 
 // 2. THE STATUS (The "Traffic Light" System)
 // This solves the "Can you do this for free?" awkwardness before it starts.

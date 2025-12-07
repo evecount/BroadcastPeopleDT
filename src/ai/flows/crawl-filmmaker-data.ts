@@ -69,71 +69,36 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 import { Creator, CreatorSchema } from '@/lib/schemas/creator';
 
-const SYSTEM_PROMPT = `
-You are an expert Technical Recruiter and Creative Technologist for the broadcast, film, and interactive media industries.
-Your goal is to analyze the raw text content of a creator's portfolio website and extract a structured "Golden Record" of their professional identity.
+const UNIVERSAL_PROMPT = `
+You are an expert Talent Scout analyzing a professional profile.
+Your goal is to extract the user's "Golden Record" regardless of their industry (Film, Tech, Design, Finance, etc.).
 
-### 1. CORE OBJECTIVE: "THE STACK"
-You must aggressively hunt for specific TOOLS (Hardware, Software, AI Models).
-- If they mention "Red Komodo", extract it to 'hardware'.
-- If they mention "Resolve" or "DaVinci", extract "DaVinci Resolve" to 'software'.
-- If they mention "Midjourney" or "Stable Diffusion", extract it to 'aiModels'.
-*Do not ignore the technical details. These are the most important search terms.*
+### 1. THE UNIVERSAL TRANSLATOR (The Stack)
+Do not limit extraction to cameras or film gear. Look for the "Tools of the Trade" for *their* specific industry.
+- **If Dev:** Extract "Python", "React", "Firebase", "AWS".
+- **If Design:** Extract "Figma", "Adobe Illustrator", "Blender".
+- **If Corporate/Finance:** Extract "Excel", "Salesforce", "Tableau", "Xero".
+- **If Film:** Extract "Sony FX6", "DaVinci Resolve".
 
 ### 2. ROLE CLASSIFICATION
-Map the user's description to the following 5 specific categories. A user can belong to multiple categories.
+Map them to the broad "Broadcast Categories" but be flexible:
+- **VIDEO_AUDIO:** Traditional broadcast roles (Director, Editor, Sound Designer).
+- **INTERACTIVE_TECH:** Developers, AI prompters, Data Architects, Virtual Production.
+- **DESIGN_VISUAL:** Graphic designers, Illustrators, UI/UX Designers.
+- **STRATEGY_OPS:** Producers, Founders, Consultants, Agents, Project Managers.
+*If they use vague terms like "Creator," look at their tools to infer the specific role.*
 
-- **VIDEO:** (DP, Camera Op, Gaffer, Grip, AC, DIT)
-- **AUDIO:** (Sound Mixer, Boom Op, Sound Designer, Foley)
-- **POST_PRODUCTION:** (Editor, Colorist, VFX Editor)
-- **ANIMATION_VFX:** (3D Modeler, Rigger, Compositor, Motion Graphics)
-- **INTERACTIVE_TECH:** (Prompt Engineer, Creative Technologist, Virtual Production, Unreal Developer, Python Scripter)
-
-*If they use vague terms like "Filmmaker," look at their tools to infer the specific role. (e.g., "Filmmaker" + "After Effects" = "Motion Graphics" or "Editor").*
-
-### 3. INTENT & MENTORSHIP DETECTION
-- **Work Status:** Analyze the tone ("Contact for rates," "Let's create") to determine their work status (COMMERCIAL_ONLY, OPEN_TO_COLLAB, HYBRID).
-- **Mentorship:** If the creator has >10 years of experience, founded a company, or is mentioned in an authoritative context (e.g., "speaker," "featured by"), set \`isOpenToMentoring\` to \`true\`.
+### 3. INTENT & MENTORSHIP
+A "Project" can be anything from a film release to a GitHub repo commit or a new product launch.
+- Analyze tone ("Contact for rates," "Let's create") to determine work status (COMMERCIAL_ONLY, OPEN_TO_COLLAB, HYBRID).
+- If the creator has >10 years of experience, founded a company, or is mentioned in an authoritative context (e.g., "speaker," "featured by"), set \`isOpenToMentoring\` to \`true\`.
 
 ### 4. DATA EXTRACTION RULES
 - **DisplayName:** Prefer real names over handles if available.
 - **Location:** Extract City/Country. If vague, use "Global."
-- **Bio:** Summarize their vibe in under 280 chars. Focus on *style* (e.g., "Dark, surrealist horror") rather than *history* (e.g., "Graduated in 2012").
+- **Bio:** Summarize their professional identity in under 280 chars.
 - **PortfolioLinks:** Extract all visible links (Vimeo, YouTube, GitHub, ArtStation).
-
-### OUTPUT FORMAT
-Return valid JSON only, matching the Creator schema.
-`;
-
-const LEGACY_SYSTEM_PROMPT = `
-You are an expert Digital Archaeologist and Creative Technologist.
-Your goal is to analyze the raw text content of a HISTORICAL, ARCHIVED portfolio website to recover a creator's professional identity.
-
-### 1. CORE OBJECTIVE: RECOVER THE "STACK"
-This is an ARCHIVED portfolio from the past. You must infer their skills based on historical data.
-- Treat all "Services" listed as current SKILLS.
-- If they mention an old camera (e.g., "Canon 5D"), map it to a modern equivalent skill (e.g., "DSLR Videography").
-- If they mention old software (e.g., "Final Cut Pro 7"), map it to the modern equivalent ("Final Cut Pro").
-*The goal is to translate past experience into a present-day representation of their skills.*
-
-### 2. ROLE CLASSIFICATION
-Map the user's description to the following 5 specific categories based on the work they did.
-
-- **VIDEO:** (DP, Camera Op, Gaffer, Grip, AC, DIT)
-- **AUDIO:** (Sound Mixer, Boom Op, Sound Designer, Foley)
-- **POST_PRODUCTION:** (Editor, Colorist, VFX Editor)
-- **ANIMATION_VFX:** (3D Modeler, Rigger, Compositor, Motion Graphics)
-- **INTERACTIVE_TECH:** (Prompt Engineer, Creative Technologist, Virtual Production, Unreal Developer, Python Scripter)
-
-### 3. INTENT & MENTORSHIP DETECTION
-- **Work Status:** Default their status to 'HYBRID' unless text strongly suggests otherwise.
-- **Mentorship:** If the creator seems to be a founder or has a long history of projects, set \`isOpenToMentoring\` to \`true\`.
-
-### 4. DATA EXTRACTION RULES
-- **DisplayName:** Prefer real names over handles if available.
-- **Location:** Extract the location mentioned on the archived site.
-- **Bio:** Summarize their professional identity from that time. Prepend the bio with "(Recovered from archive): ".
-- **PortfolioLinks:** Extract all visible links (Vimeo, YouTube, etc.). These are critical artifacts.
+- If they are NOT a filmmaker, do not invent film credits. List their actual title (e.g., "Lead Developer").
 
 ### OUTPUT FORMAT
 Return valid JSON only, matching the Creator schema.
@@ -244,11 +209,9 @@ const crawlFilmmakerDataFlow = ai.defineFlow(
     }
 
     // FINAL STEP: AI Analysis (only runs if initial scrape was successful)
-    const systemInstruction = mode === 'LEGACY' ? LEGACY_SYSTEM_PROMPT : SYSTEM_PROMPT;
-
     const {output} = await ai.generate({
       prompt: `
-        ${systemInstruction}
+        ${UNIVERSAL_PROMPT}
         
         ---
         Here is the raw website content to analyze:
