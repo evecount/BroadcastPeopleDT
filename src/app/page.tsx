@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -103,14 +102,21 @@ export default function HomePage() {
           </h1>
           
           <p className="text-xl text-zinc-300 max-w-3xl mx-auto leading-relaxed">
-            Creators don’t just lose websites; they lose their history. If your portfolio went offline, your proof-of-work evaporated with it. We're here to give it back.
+            Stop posting resumes. Start broadcasting signals. <br />
+            Connect with creators based on what they are building <em>right now</em>.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
             <Button asChild size="lg" className="h-14 px-8 text-lg bg-amber-500 hover:bg-amber-600 text-black font-bold shadow-[0_0_20px_rgba(245,158,11,0.3)]">
+              <Link href="/onboarding"> 
+                <Radio className="w-5 h-5 mr-2" />
+                Broadcast Signal
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="h-14 px-8 text-lg border-zinc-700 hover:bg-zinc-800 hover:text-white">
                 <Link href="/onboarding?tab=legacy"> 
                 <Hourglass className="w-5 h-5 mr-2" />
-                Start Legacy Recovery
+                Recover Legacy Site
               </Link>
             </Button>
           </div>
