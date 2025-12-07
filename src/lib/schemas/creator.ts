@@ -67,6 +67,7 @@ export const CreatorSchema = z.object({
     category: RoleCategoryEnum.optional(), 
     yearsExperience: z.number().min(0).optional(),
     workStatus: WorkStatusEnum.optional(),
+    isOpenToMentoring: z.boolean().default(false).optional(), // Can we list them as a mentor?
   }),
 
   // The Searchable "Stack"
