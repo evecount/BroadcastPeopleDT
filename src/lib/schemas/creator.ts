@@ -1,3 +1,4 @@
+
 import { z } from "zod";
 
 // 1. THE CHARACTERS (Role Categories)
@@ -7,6 +8,7 @@ export const RoleCategoryEnum = z.enum([
   "INTERACTIVE_TECH",     // The "New Gen": AI, Virtual Prod, Code, Developers
   "DESIGN_VISUAL",        // Graphic Designers, Illustrators, UI/UX
   "STRATEGY_OPS",         // Producers, Founders, Consultants, Agents
+  "KNOWLEDGE_EDUCATION"   // Educators, Lecturers, Researchers, Scientists
 ]);
 
 
@@ -16,7 +18,8 @@ export const WorkStatusEnum = z.enum([
   "COMMERCIAL_ONLY",  // "I am a pro, pay me rates."
   "OPEN_TO_COLLAB",   // "I want to make cool stuff, money is secondary."
   "HYBRID",           // "I do both."
-  "UNAVAILABLE"       // "Booked solid."
+  "UNAVAILABLE",      // "Booked solid."
+  "LEGACY_ARCHIVED"   // For historical figures who are no longer active
 ]);
 
 // 3. THE STACK (The Search Engine)

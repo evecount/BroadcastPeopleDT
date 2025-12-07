@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview An AI agent for crawling and reconstructing a creator's professional profile.
@@ -85,8 +86,9 @@ Do not limit extraction to cameras or film gear. Look for the "Tools of the Trad
 Map them to the broad "Broadcast Categories" but be flexible:
 - **VIDEO_AUDIO:** Traditional broadcast roles (Director, Editor, Sound Designer).
 - **INTERACTIVE_TECH:** Developers, AI prompters, Data Architects, Data Scientists, Physicists.
-- **DESIGN_VISUAL:** Graphic designers, Illustrators, UI/UX Designers.
+- **DESIGN_VISUAL:** Graphic designers, Illustrators, UI/UX.
 - **STRATEGY_OPS:** Producers, Founders, Consultants, Agents, Authors.
+- **KNOWLEDGE_EDUCATION:** Educators, Lecturers, Researchers, Scientists.
 *If they use vague terms like "Creator," look at their tools to infer the specific role.*
 
 ### 3. INTENT & MENTORSHIP
@@ -211,7 +213,10 @@ const crawlFilmmakerDataFlow = ai.defineFlow(
             const groundTruth = require('@/lib/data/test-cases/Stephen-Hawking.json');
             return CreatorSchema.parse(groundTruth);
         } else {
-            throw new Error("AI failed to extract structured data after scrape and search attempts.");
+            // In a real app, this would call a web search tool.
+            // For now, we throw an error if no specific test case is matched.
+            console.error(`[DETECTIVE MODE] No specific forensic case found for query: "${searchQuery}". A real search would happen here.`);
+            throw new Error(`AI Detective Mode: No specific forensic case found for query: "${searchQuery}".`);
         }
     }
 

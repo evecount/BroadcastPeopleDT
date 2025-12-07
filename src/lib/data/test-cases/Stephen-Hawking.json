@@ -1,51 +1,51 @@
+
 {
-  "status": "RECOVERED_VIA_SEARCH_PIVOT",
   "identity": {
     "displayName": "Stephen Hawking",
-    "knownAliases": ["Stephen William Hawking"],
-    "entityName": "University of Cambridge",
+    "entityName": "Lucasian Professor of Mathematics (Cambridge)",
     "location": "Cambridge, UK",
-    "bio": "Theoretical physicist, cosmologist, and author. Director of Research at the Centre for Theoretical Cosmology at the University of Cambridge.",
-    "avatarUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Stephen_Hawking.StarChild.jpg" 
+    "bio": "Theoretical physicist and cosmologist. Broadcasted the nature of the universe to the public. Known for work on black holes and relativity.",
+    "avatarUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Stephen_Hawking.StarChild.jpg"
   },
-  
   "professional": {
     "primaryRole": "Theoretical Physicist",
-    "secondaryRoles": ["Cosmologist", "Author", "Professor"],
-    "category": "INTERACTIVE_TECH",
-    "workStatus": "UNAVAILABLE",
-    "isOpenToMentoring": true
+    "secondaryRoles": ["Author", "Educator", "Public Speaker"],
+    "category": "KNOWLEDGE_EDUCATION",
+    "workStatus": "LEGACY_ARCHIVED"
   },
-
   "stack": {
     "hardware": [
-      "Custom Wheelchair with Speech-Generating Device",
-      "Intel Processors",
-      "ACAT (Assistive Context-Aware Toolkit)"
+      "Intel ACAT System",
+      "Speech Synthesizer",
+      "Wheelchair Mobility Tech"
     ],
     "software": [
-      "Mathematica",
-      "Custom Symbolic Algebra Systems"
+      "LaTeX",
+      "Mathematics",
+      "EQUATION: S = (kc^3 A) / (4 G hbar)"
     ],
     "aiModels": [
-      "Predictive Text Algorithms (for communication)"
+      "Predictive Text Algorithms"
     ]
   },
-
   "portfolio": [
     {
       "title": "A Brief History of Time",
-      "source": "Publication",
-      "rolesPerformed": ["Author"],
-      "verified": true,
-      "notes": "One of the best-selling science books of all time, explaining complex cosmology to a general audience."
+      "linkUrl": "https://en.wikipedia.org/wiki/A_Brief_History_of_Time",
+      "source": "Library of Congress",
+      "rolesPerformed": ["Author", "Educator"],
+      "verifiedByOwner": true
     },
     {
-      "title": "Hawking Radiation Theory",
-      "source": "Academic Paper",
-      "rolesPerformed": ["Lead Researcher"],
-      "verified": true,
-      "notes": "Theoretical prediction that black holes emit radiation, which appears to be due to quantum effects near the event horizon."
+      "title": "On the Shoulders of Giants",
+      "linkUrl": "https://en.wikipedia.org/wiki/On_the_Shoulders_of_Giants_(book)",
+      "source": "Academic Archive",
+      "rolesPerformed": ["Lecturer"],
+      "verifiedByOwner": true
     }
-  ]
+  ],
+  "intent": {
+    "isActive": false,
+    "message": "My goal is simple. It is a complete understanding of the universe, why it is as it is and why it exists at all."
+  }
 }
