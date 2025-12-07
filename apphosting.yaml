@@ -5,3 +5,19 @@ runConfig:
   # Increase this value if you'd like to automatically spin up
   # more instances in response to increased traffic.
   maxInstances: 1
+  # Pin environment variables to the backend.
+  # This is a security best practice.
+  secrets:
+    - secret: GOOGLE_CUSTOM_SEARCH_API_KEY
+    - secret: GOOGLE_CUSTOM_SEARCH_ENGINE_ID
+    - secret: GOOGLE_API_KEY
+
+# Serve static assets from a particular directory.
+# staticAssets:
+#   - /public
+
+# Rewrite all requests to the Next.js entry point.
+# This is necessary for Single Page Applications.
+# rewrites:
+#   - source: "**"
+#     destination: "/index.html"
