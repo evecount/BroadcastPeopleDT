@@ -14,23 +14,23 @@ import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { 
-  X, Plus, Loader2, Cpu, Video, ArrowRight 
+  X, Plus, Loader2, Cpu, Video, ArrowRight, User
 } from 'lucide-react';
 
 import { createCreatorAction } from '@/app/actions'; 
+import { useUser } from '@/firebase';
 
 export default function ReviewPage() {
   const router = useRouter();
   const [data, setData] = useState<Creator | null>(null);
   const [isSaving, setIsSaving] = useState(false);
+  const { user, isUserLoading } = useUser();
 
-  // 1. LOAD THE DRAFT (From LocalStorage)
   useEffect(() => {
     const draft = localStorage.getItem('onboarding_draft');
     if (draft) {
       try {
         const parsedData = JSON.parse(draft);
-        // Ensure all arrays exist to prevent runtime errors
         if (!parsedData.stack) parsedData.stack = {};
         if (!parsedData.stack.hardware) parsedData.stack.hardware = [];
         if (!parsedData.stack.software) parsedData.stack.software = [];
@@ -43,16 +43,31 @@ export default function ReviewPage() {
         router.push('/onboarding');
       }
     } else {
-      // If no data, send them back to start
       console.warn('No onboarding draft found. Redirecting.');
       router.push('/onboarding');
     }
   }, [router]);
-
-  if (!data) return <div className="min-h-screen bg-black text-white flex items-center justify-center p-10 text-center text-zinc-500"><Loader2 className="w-8 h-8 animate-spin mr-4" />Loading Console...</div>;
-
-  // --- HELPER FUNCTIONS FOR EDITING ---
   
+  // --- AUTHENTICATION ---
+  useEffect(() => {
+    // If auth is done loading and there's still no user, redirect to login/onboarding
+    if (!isUserLoading && !user) {
+      console.warn("User not authenticated. Redirecting.");
+      // In a real app, you might want a dedicated login page.
+      // For now, we send them back to the start of the onboarding.
+      router.push('/onboarding');
+    }
+  }, [user, isUserLoading, router]);
+
+  if (!data || isUserLoading || !user) {
+    return (
+      <div className="min-h-screen bg-black text-white flex items-center justify-center p-10 text-center text-zinc-500">
+        <Loader2 className="w-8 h-8 animate-spin mr-4" />
+        <p>Loading Console & Authenticating User...</p>
+      </div>
+    );
+  }
+
   const updateIdentity = (field: keyof Creator['identity'], value: string) => {
     if (!data) return;
     setData({ 
@@ -78,7 +93,7 @@ export default function ReviewPage() {
 
   const addTag = (subField: 'hardware' | 'software' | 'aiModels') => {
     const fieldName = subField.replace(/([A-Z])/g, ' $1').toLowerCase();
-    const newVal = prompt(`Add new ${fieldName.slice(0, -1)}:`);
+    const newVal = window.prompt(`Add new ${fieldName.slice(0, -1)}:`);
     if (!newVal || !data) return;
 
     const currentStack = data.stack || {};
@@ -92,26 +107,22 @@ export default function ReviewPage() {
       }
     });
   };
-
-  // --- SUBMISSION HANDLER ---
+  
   const handleFinalize = async () => {
-    if (!data) return;
+    if (!data || !user) return;
     setIsSaving(true);
     try {
-      // Call the Server Action to write to Firestore
-      const result = await createCreatorAction(data);
+      const result = await createCreatorAction(data, user.uid);
       
       if (result.success) {
-        // Clear draft and go to dashboard
         localStorage.removeItem('onboarding_draft');
-        // We'll create the dashboard later. For now, go to the homepage.
-        router.push('/'); 
+        router.push(`/creators/${result.creatorId}`); 
       } else {
         alert("Save failed: " + result.error);
       }
     } catch (e) {
       console.error(e);
-      alert("System Error");
+      alert("A system error occurred during saving.");
     } finally {
       setIsSaving(false);
     }
@@ -135,7 +146,6 @@ export default function ReviewPage() {
           </Button>
         </div>
 
-        {/* SECTION 1: IDENTITY */}
         <Card className="bg-zinc-900 border-zinc-800">
           <CardHeader>
             <CardTitle>Identity</CardTitle>
@@ -168,7 +178,6 @@ export default function ReviewPage() {
           </CardContent>
         </Card>
 
-        {/* SECTION 2: THE STACK (The Critical Part) */}
         <Card className="bg-zinc-900 border-zinc-800">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -180,7 +189,6 @@ export default function ReviewPage() {
           </CardHeader>
           <CardContent className="space-y-6">
             
-            {/* HARDWARE */}
             <div>
               <Label className="text-zinc-400 text-xs uppercase tracking-wider mb-2 block">Hardware</Label>
               <div className="flex flex-wrap gap-2">
@@ -204,7 +212,6 @@ export default function ReviewPage() {
 
             <Separator className="bg-zinc-800" />
 
-            {/* SOFTWARE */}
             <div>
               <Label className="text-zinc-400 text-xs uppercase tracking-wider mb-2 block">Software</Label>
               <div className="flex flex-wrap gap-2">
@@ -228,7 +235,6 @@ export default function ReviewPage() {
 
             <Separator className="bg-zinc-800" />
 
-            {/* AI MODELS */}
             <div>
               <Label className="text-zinc-400 text-xs uppercase tracking-wider mb-2 block">AI Models & Agents</Label>
               <div className="flex flex-wrap gap-2">
@@ -253,7 +259,6 @@ export default function ReviewPage() {
           </CardContent>
         </Card>
 
-        {/* SECTION 3: RECOVERED PORTFOLIO */}
         <Card className="bg-zinc-900 border-zinc-800">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -296,7 +301,6 @@ export default function ReviewPage() {
              </p>
           </CardContent>
         </Card>
-
       </div>
     </div>
   );

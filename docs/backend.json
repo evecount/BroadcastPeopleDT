@@ -1,354 +1,118 @@
 {
   "entities": {
-    "FilmmakerProfile": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "FilmmakerProfile",
+    "Creator": {
+      "title": "Creator",
+      "description": "A user's professional profile, including their identity, skills, and projects.",
       "type": "object",
-      "description": "Represents a filmmaker's profile showcasing their work.",
       "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the FilmmakerProfile entity."
+        "identity": {
+          "type": "object",
+          "properties": {
+            "displayName": { "type": "string" },
+            "handle": { "type": "string" },
+            "bio": { "type": "string" },
+            "location": { "type": "string" },
+            "avatarUrl": { "type": "string", "format": "uri" }
+          },
+          "required": ["displayName"]
         },
-        "userId": {
-          "type": "string",
-          "description": "Reference to User. (Relationship: User 1:1 FilmmakerProfile). This links the profile to a specific user account."
-        },
-        "name": {
-          "type": "string",
-          "description": "The name of the filmmaker."
-        },
-        "bio": {
-          "type": "string",
-          "description": "A short biography or description of the filmmaker."
-        },
-        "website": {
-          "type": "string",
-          "description": "URL to the filmmaker's website or online portfolio.",
-          "format": "uri"
-        },
-        "filmIds": {
-          "type": "array",
-          "description": "References to Films. (Relationship: FilmmakerProfile 1:N Film)",
-          "items": {
-            "type": "string"
+        "professional": {
+          "type": "object",
+          "properties": {
+            "primaryRole": { "type": "string" },
+            "secondaryRoles": { "type": "array", "items": { "type": "string" } },
+            "category": { "type": "string", "enum": ["VIDEO_AUDIO", "INTERACTIVE_TECH", "DESIGN_VISUAL", "STRATEGY_OPS"] },
+            "yearsExperience": { "type": "number" },
+            "workStatus": { "type": "string", "enum": ["COMMERCIAL_ONLY", "OPEN_TO_COLLAB", "HYBRID", "UNAVAILABLE"] },
+            "isOpenToMentoring": { "type": "boolean" }
           }
         },
-        "isActive": {
-          "type": "boolean",
-          "description": "Indicates whether the profile is currently active and visible in the directory."
-        }
-      },
-      "required": [
-        "id",
-        "userId",
-        "name",
-        "bio"
-      ]
-    },
-    "Film": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Film",
-      "type": "object",
-      "description": "Represents a film created by a filmmaker.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the Film entity."
-        },
-        "filmmakerId": {
-          "type": "string",
-          "description": "Reference to FilmmakerProfile. (Relationship: FilmmakerProfile 1:N Film)"
-        },
-        "title": {
-          "type": "string",
-          "description": "The title of the film."
-        },
-        "synopsis": {
-          "type": "string",
-          "description": "A brief summary or synopsis of the film."
-        },
-        "genre": {
-          "type": "string",
-          "description": "The genre of the film (e.g., drama, comedy, documentary)."
-        },
-        "stillUrls": {
-          "type": "array",
-          "description": "URLs to still images from the film.",
-          "items": {
-            "type": "string"
+        "stack": {
+          "type": "object",
+          "properties": {
+            "hardware": { "type": "array", "items": { "type": "string" } },
+            "software": { "type": "array", "items": { "type": "string" } },
+            "aiModels": { "type": "array", "items": { "type": "string" } }
           }
         },
-        "watchUrl": {
-          "type": "string",
-          "description": "URL where the film can be watched.",
-          "format": "uri"
-        },
-        "submissionDate": {
-          "type": "string",
-          "description": "Date when the film was submitted.",
-          "format": "date-time"
-        }
-      },
-      "required": [
-        "id",
-        "filmmakerId",
-        "title",
-        "synopsis",
-        "genre"
-      ]
-    },
-    "Collection": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Collection",
-      "type": "object",
-      "description": "Represents a curated collection of films.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the Collection entity."
-        },
-        "name": {
-          "type": "string",
-          "description": "The name of the collection."
-        },
-        "description": {
-          "type": "string",
-          "description": "A description of the collection's theme or focus."
-        },
-        "filmIds": {
-          "type": "array",
-          "description": "References to Films. (Relationship: Collection N:N Film)",
-          "items": {
-            "type": "string"
+        "intent": {
+          "type": "object",
+          "properties": {
+            "isActive": { "type": "boolean" },
+            "message": { "type": "string" },
+            "lookingForRoles": { "type": "array", "items": { "type": "string" } }
           }
         },
-        "createdDate": {
-          "type": "string",
-          "description": "Date when the collection was created.",
-          "format": "date-time"
-        }
+        "portfolio": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "linkUrl": { "type": "string", "format": "uri" },
+              "rolesPerformed": { "type": "array", "items": { "type": "string" } },
+              "verifiedByOwner": { "type": "boolean" }
+            }
+          }
+        },
+        "portfolioLinks": {
+          "type": "array",
+          "items": { "type": "string", "format": "uri" }
+        },
+        "uid": { "type": "string", "description": "Firebase Auth user ID."}
       },
-      "required": [
-        "id",
-        "name",
-        "description"
-      ]
+      "required": ["identity", "uid"]
     },
-    "Screening": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Screening",
+    "Beacon": {
+      "title": "Beacon",
+      "description": "A temporary signal for collaboration or work.",
       "type": "object",
-      "description": "Represents a film screening event.",
       "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the Screening entity."
+        "status": { "type": "string", "enum": ["ACTIVE", "EXPIRED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "broadcaster": {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string" },
+            "name": { "type": "string" },
+            "role": { "type": "string" },
+            "avatarUrl": { "type": "string", "format": "uri" }
+          }
         },
-        "filmId": {
-          "type": "string",
-          "description": "Reference to Film. (Relationship: Film 1:N Screening)"
+        "project": {
+          "type": "object",
+          "properties": {
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "compensation": { "type": "string", "enum": ["COMMERCIAL", "COLLAB", "HYBRID"] }
+          }
         },
-        "location": {
-          "type": "string",
-          "description": "The location where the screening is taking place."
-        },
-        "dateTime": {
-          "type": "string",
-          "description": "The date and time of the screening.",
-          "format": "date-time"
-        },
-        "ticketUrl": {
-          "type": "string",
-          "description": "URL where tickets for the screening can be purchased.",
-          "format": "uri"
-        },
-        "description": {
-          "type": "string",
-          "description": "Additional details or description about the screening event."
+        "requirements": {
+          "type": "object",
+          "properties": {
+            "roles": { "type": "array", "items": { "type": "string" } },
+            "stack": { "type": "array", "items": { "type": "string" } }
+          }
         }
       },
-      "required": [
-        "id",
-        "filmId",
-        "location",
-        "dateTime"
-      ]
-    },
-    "Comment": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Comment",
-      "type": "object",
-      "description": "Represents a comment made by a user on a film.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the Comment entity."
-        },
-        "filmId": {
-          "type": "string",
-          "description": "Reference to Film. (Relationship: Film 1:N Comment)"
-        },
-        "userId": {
-          "type": "string",
-          "description": "Reference to User. (Relationship: User 1:N Comment)"
-        },
-        "text": {
-          "type": "string",
-          "description": "The text content of the comment."
-        },
-        "timestamp": {
-          "type": "string",
-          "description": "The date and time the comment was posted.",
-          "format": "date-time"
-        }
-      },
-      "required": [
-        "id",
-        "filmId",
-        "userId",
-        "text",
-        "timestamp"
-      ]
-    },
-    "User": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "User",
-      "type": "object",
-      "description": "Represents a user of the application.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the User entity."
-        },
-        "email": {
-          "type": "string",
-          "description": "The user's email address.",
-          "format": "email"
-        },
-        "username": {
-          "type": "string",
-          "description": "The user's username."
-        },
-        "joinDate": {
-          "type": "string",
-          "description": "The date the user joined the application.",
-          "format": "date-time"
-        }
-      },
-      "required": [
-        "id",
-        "email",
-        "username",
-        "joinDate"
-      ]
+      "required": ["status", "createdAt", "broadcaster", "project", "requirements"]
     }
   },
   "auth": {
     "providers": [
-      "password",
-      "anonymous"
+      "anonymous",
+      "google.com"
     ]
   },
   "firestore": {
-    "structure": [
-      {
-        "path": "/users/{userId}",
-        "definition": {
-          "entityName": "User",
-          "schema": {
-            "$ref": "#/backend/entities/User"
-          },
-          "description": "Stores user profile information.  Accessible only to the user and admins (if admin roles are implemented).",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/users/{userId}/filmmakerProfile",
-        "definition": {
-          "entityName": "FilmmakerProfile",
-          "schema": {
-            "$ref": "#/backend/entities/FilmmakerProfile"
-          },
-          "description": "Stores filmmaker profile data. This includes `isActive` to filter inactive filmmaker, ensuring secure `list` operations. Only the user can create/update/delete their profile.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user.  This also serves as the filmmakerId."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/films/{filmId}",
-        "definition": {
-          "entityName": "Film",
-          "schema": {
-            "$ref": "#/backend/entities/Film"
-          },
-          "description": "Stores film data. Includes `filmmakerId` (denormalized) to enable filtering films by filmmaker.",
-          "params": [
-            {
-              "name": "filmId",
-              "description": "The unique identifier for the film."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/collections/{collectionId}",
-        "definition": {
-          "entityName": "Collection",
-          "schema": {
-            "$ref": "#/backend/entities/Collection"
-          },
-          "description": "Stores curated collections of films.",
-          "params": [
-            {
-              "name": "collectionId",
-              "description": "The unique identifier for the collection."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/screenings/{screeningId}",
-        "definition": {
-          "entityName": "Screening",
-          "schema": {
-            "$ref": "#/backend/entities/Screening"
-          },
-          "description": "Stores film screening event data.",
-          "params": [
-            {
-              "name": "screeningId",
-              "description": "The unique identifier for the screening."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/comments/{commentId}",
-        "definition": {
-          "entityName": "Comment",
-          "schema": {
-            "$ref": "#/backend/entities/Comment"
-          },
-          "description": "Stores comments made on films. Includes `filmId` and `userId` for filtering.",
-          "params": [
-            {
-              "name": "commentId",
-              "description": "The unique identifier for the comment."
-            }
-          ]
-        }
-      }
-    ],
-    "reasoning": "The Firestore structure is designed to prioritize authorization independence, clarity, and scalability for the LocalLens application.  The core principle is to enable secure and efficient access control without relying on hierarchical `get()` calls in security rules. This is achieved primarily through denormalization of authorization data.\n\n**Filmmaker Profiles:** Filmmaker profiles are stored under `/users/{userId}/filmmakerProfile`. This path-based ownership ensures that only the authenticated user (`request.auth.uid`) can create, update, or delete their own profile.  This implicitly grants access and maintains a clear ownership model.\n\n**Films:** Films are stored under `/films/{filmId}`. Each film document will include a `filmmakerId` field.  To enable searching and listing films independently of user profiles while maintaining security, the `filmmakerId` is used for filtering. To support QAPs for public listing of films, a separate `isActive` boolean field is used on `FilmmakerProfile` to filter inactive filmmakers.  Only active filmmakers' films are publicly listed.  To support search, indexing must be enabled on the `films` collection.\n\n**Collections:** Collections are stored in the `/collections/{collectionId}` path. Collections have a many-to-many relationship with films, represented by the `filmIds` array. Security rules will ensure that only authorized users can create or modify collections. Listing collections is a public action and does not depend on user authorization.\n\n**Screenings:** Screenings are stored under `/screenings/{screeningId}`. Each screening has a `filmId` referencing the film being screened.  This allows for easy querying of screenings associated with a specific film.\n\n**Comments:** Comments are stored under `/comments/{commentId}`. Each comment includes both `filmId` and `userId`.  This enables retrieval of comments for a specific film and allows users to manage their own comments. To list comments, the `filmId` enables filtering for a specific film.\n\n**Users:** User data is managed by Firebase Authentication. Additional profile data is stored in the `/users/{userId}` collection. This collection is mainly for storing metadata about users if required.\n\n**Authorization Independence (Denormalization):** The most crucial aspect is avoiding `get()` calls in security rules.  For films, the `filmmakerId` is essential. For listing films, the `isActive` status on the `FilmmakerProfile` allows filtering via rules without complex lookups.\n\n**QAPs (Rules are not Filters):**\n*   Listing films is secure because the rules can enforce that only films associated with active filmmakers (`isActive == true` in `/users/{userId}/filmmakerProfile`) are accessible via list operations.\n*   Collections are generally public and do not require filtering based on user roles.\n*   Comments can be listed by `filmId`, with each comment requiring a valid `userId` to ensure that the comment is authorized."
+    "creators/{creatorId}": {
+      "schema": { "$ref": "#/entities/Creator" },
+      "description": "Stores individual creator profiles. The document ID is the user's Firebase Auth UID."
+    },
+    "beacons/{beaconId}": {
+      "schema": { "$ref": "#/entities/Beacon" },
+      "description": "Stores project beacons for the live feed."
+    }
   }
 }

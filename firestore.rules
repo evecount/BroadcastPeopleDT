@@ -1,173 +1,47 @@
-/**
- * Core Philosophy:
- * This ruleset enforces a strict user-ownership model where users have full control
- * over their own data, such as their profile and the films they've created. Publicly
- * accessible data like film details, collections, and screenings are readable by anyone
- * to support search and discovery features.
- *
- * Data Structure:
- * The data is organized into a mix of user-nested and top-level collections.
- * - /users/{userId}: Core user account data, private to the user.
- * - /users/{userId}/filmmakerProfile: The user's public-facing filmmaker profile.
- * - /films: A top-level collection of all films, readable by the public.
- * - /collections & /screenings: Publicly readable collections of curated films and events.
- * - /comments: A top-level collection for all comments, readable by the public.
- *
- * Key Security Decisions:
- * - User Isolation: A user can only write to their own data tree under /users/{userId}.
- *   Listing all users is explicitly disallowed for privacy.
- * - Public Content with Controlled Writes: Top-level collections like /films and
- *   /comments are publicly readable, but write operations (create, update, delete) are
- *   strictly controlled. A user can only create/edit a film if they are the designated
- *   filmmaker, and they can only edit/delete their own comments.
- * - Read-Only Collections: Collections and Screenings are currently read-only for all
- *   users. Writes are disabled pending the implementation of a specific admin or
- *   curator role. This is a secure default.
- *
- * Denormalization for Authorization:
- * To ensure fast and secure authorization, ownership data is denormalized directly
- * onto the documents being secured.
- * - Film documents contain a 'filmmakerId' field.
- * - Comment documents contain a 'userId' field.
- * This strategy avoids slow and costly `get()` calls in rules, making the security
- * model more performant and easier to maintain.
- */
+
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // ------------------------------------------------------------------------
-    // Helper Functions
-    // ------------------------------------------------------------------------
-
-    /**
-     * Checks if the user is authenticated.
-     */
-    function isSignedIn() {
-      return request.auth != null;
-    }
-
-    /**
-     * Checks if the currently authenticated user's UID matches the provided userId.
-     */
+    // Helper function to check if a user is the owner of a document.
+    // It compares the user's UID with the document's `uid` field.
     function isOwner(userId) {
       return request.auth.uid == userId;
     }
 
-    /**
-     * For update/delete operations, checks if a document exists AND the user is the owner.
-     * This prevents modifying or deleting non-existent data.
-     */
-    function isExistingOwner(userId) {
-      return isOwner(userId) && resource != null;
-    }
-
-    // ------------------------------------------------------------------------
-    // User Data Rules (/users)
-    // ------------------------------------------------------------------------
-
-    /**
-     * @description Controls access to a user's private account data. Only the user who
-     *              owns the account can create, read, update, or delete it.
-     * @path /users/{userId}
-     * @allow (create) User 'user_abc' creating their own document at /users/user_abc.
-     * @deny  (get) User 'user_xyz' trying to read the document at /users/user_abc.
-     * @deny  (list) Any user trying to list all documents in the /users collection.
-     * @principle Restricts access to a user's own private data tree and prevents user enumeration.
-     */
-    match /users/{userId} {
-      allow get: if isOwner(userId);
-      allow list: if false;
-      allow create: if isOwner(userId) && request.resource.data.id == userId;
-      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
-      allow delete: if isExistingOwner(userId);
-
-      /**
-       * @description Manages a filmmaker's public profile. Profiles are publicly readable,
-       *              but only the owning user can manage their own profile content.
-       * @path /users/{userId}/filmmakerProfile/{profileId}
-       * @allow (get) Any user, signed in or not, reading a profile document.
-       * @allow (create) User 'user_abc' creating their profile document.
-       * @deny  (update) User 'user_xyz' trying to update user 'user_abc's profile.
-       * @principle Separates public read access from private, owner-only write access.
-       */
-      match /filmmakerProfile/{profileId} {
-        allow get, list: if true;
-        allow create: if isSignedIn() && isOwner(userId) && request.resource.data.userId == userId;
-        allow update: if isSignedIn() && isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
-        allow delete: if isSignedIn() && isExistingOwner(userId);
-      }
-    }
-
-    // ------------------------------------------------------------------------
-    // Content Rules (/films, /comments, etc.)
-    // ------------------------------------------------------------------------
-
-    /**
-     * @description Controls access to film documents. Films are public to support search
-     *              and discovery, but can only be created, updated, or deleted by the
-     *              filmmaker who owns them.
-     * @path /films/{filmId}
-     * @allow (list) Any client application listing all film documents.
-     * @allow (create) An authenticated user creating a film where 'filmmakerId' matches their own UID.
-     * @deny  (update) A user trying to change the 'filmmakerId' on an existing film.
-     * @deny  (delete) A user trying to delete a film they do not own.
-     * @principle Enforces document ownership for writes on a public-read collection.
-     */
-    match /films/{filmId} {
+    // Creator profiles are stored in the 'creators' collection.
+    // The document ID `{creatorId}` is expected to be the user's Firebase UID.
+    match /creators/{creatorId} {
+    
+      // READ: Anyone can read creator profiles. This is essential for the
+      // public-facing directory to function.
       allow get, list: if true;
-      allow create: if isSignedIn() && request.resource.data.filmmakerId == request.auth.uid;
-      allow update: if isSignedIn() && resource != null && isOwner(resource.data.filmmakerId) && request.resource.data.filmmakerId == resource.data.filmmakerId;
-      allow delete: if isSignedIn() && resource != null && isOwner(resource.data.filmmakerId);
-    }
 
-    /**
-     * @description Manages curated collections of films. Collections are public and read-only.
-     *              Write access is currently disabled until an admin or curator role
-     *              is defined in the application.
-     * @path /collections/{collectionId}
-     * @allow (get) Any user reading a specific collection.
-     * @deny  (create) Any user trying to create a new collection.
-     * @principle Defaults to a secure, read-only state for data where write-access roles are not yet defined.
-     */
-    match /collections/{collectionId} {
-      allow get, list: if true;
-      allow create: if false; // TODO: Implement admin/curator role for write access.
-      allow update: if false; // TODO: Implement admin/curator role for write access.
-      allow delete: if false; // TODO: Implement admin/curator role for write access.
-    }
+      // CREATE: A user can only create a profile for themselves.
+      // - The user must be signed in (request.auth != null).
+      // - The `creatorId` in the path must match the authenticated user's UID.
+      // - The `uid` field within the document's data must also match the user's UID,
+      //   ensuring data integrity and preventing one user from creating a profile for another.
+      allow create: if request.auth != null && request.auth.uid == creatorId && request.resource.data.uid == request.auth.uid;
 
-    /**
-     * @description Manages screening events. Screenings are public and read-only.
-     *              Write access is currently disabled until an admin or event manager
-     *              role is defined in the application.
-     * @path /screenings/{screeningId}
-     * @allow (get) Any user viewing details for a screening.
-     * @deny  (create) Any user trying to create a new screening event.
-     * @principle Defaults to a secure, read-only state for data where write-access roles are not yet defined.
-     */
-    match /screenings/{screeningId} {
-      allow get, list: if true;
-      allow create: if false; // TODO: Implement admin/manager role for write access.
-      allow update: if false; // TODO: Implement admin/manager role for write access.
-      allow delete: if false; // TODO: Implement admin/manager role for write access.
+      // UPDATE & DELETE: Only the owner of the profile can update or delete it.
+      // - The user must be signed in.
+      // - The `creatorId` in the path must match the authenticated user's UID.
+      // - The `uid` field in the *existing* document (`resource.data.uid`) must also match,
+      //   providing an extra layer of security.
+      allow update, delete: if request.auth != null && isOwner(creatorId) && isOwner(resource.data.uid);
     }
-
-    /**
-     * @description Manages comments on films. Comments are public to read, but a user must
-     *              be signed in to post a comment. Users can only edit or delete their
-     *              own comments.
-     * @path /comments/{commentId}
-     * @allow (list) Any user listing comments for a film.
-     * @allow (create) An authenticated user posting a new comment.
-     * @deny  (update) User 'user_xyz' trying to edit a comment made by 'user_abc'.
-     * @principle Enforces document ownership for writes, allowing users to manage their own contributions.
-     */
-    match /comments/{commentId} {
+    
+    // Project Beacons are public signals for collaboration.
+    match /beacons/{beaconId} {
+      
+      // READ: Anyone can read the beacons for the live feed.
       allow get, list: if true;
-      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
-      allow update: if isSignedIn() && resource != null && isOwner(resource.data.userId) && request.resource.data.userId == resource.data.userId;
-      allow delete: if isSignedIn() && resource != null && isOwner(resource.data.userId);
+      
+      // WRITE (Create, Update, Delete): Only authenticated users can manage beacons.
+      // This is a simple rule for now. In a future iteration, we might restrict
+      // updates/deletes to the user who created the beacon.
+      allow write: if request.auth != null;
     }
   }
 }

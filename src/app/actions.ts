@@ -1,17 +1,16 @@
 
 'use server';
 
-import { crawlFilmmakerData, CrawlFilmmakerDataInput } from '@/ai/flows/crawl-filmmaker-data';
+import { crawlFilmmakerData } from '@/ai/flows/crawl-filmmaker-data';
 import { getWaybackSnapshot } from '@/lib/utils/wayback';
 import { z } from 'zod';
 import type { Creator } from '@/lib/schemas/creator';
-import { addFilmmakers } from '@/lib/firebase/firestore';
+import { getFirestore, doc, setDoc } from 'firebase/firestore';
+import { getFirebaseAdmin } from '@/lib/firebase/admin';
 
-// Input validation schema for checking a URL
 const UrlCheckSchema = z.object({
   url: z.string().min(1, "URL is required").transform((val) => {
     if (!val.startsWith('http') && !val.includes('.')) {
-        // This is likely a name, not a URL
         return val;
     }
     if (!val.startsWith('http')) {
@@ -21,15 +20,10 @@ const UrlCheckSchema = z.object({
   }),
 });
 
-/**
- * Server Action: Checks the Wayback Machine for a valid snapshot.
- * Called by: src/app/onboarding/page.tsx
- */
 export async function checkWaybackAction(input: { url: string }) {
   try {
     const { url } = UrlCheckSchema.parse(input);
     
-    // If it's not a URL, we can't check wayback.
     if (!url.includes('.')) {
         return { 
             success: false, 
@@ -61,11 +55,6 @@ export async function checkWaybackAction(input: { url: string }) {
   }
 }
 
-/**
- * Server Action: AI Extraction for both Live and Legacy sites.
- * Triggered from the onboarding page.
- * Can be triggered with a URL (LIVE/LEGACY) or a name (DETECTIVE)
- */
 export async function extractProfileAction(
     input: { url?: string, name?: string }, 
     mode: 'LIVE' | 'LEGACY' | 'DETECTIVE'
@@ -97,20 +86,32 @@ export async function extractProfileAction(
   }
 }
 
-/**
- * Server Action: Saves the finalized creator profile to Firestore.
- * This is called from the "Review" page.
- */
-export async function createCreatorAction(creatorData: Creator): Promise<{ success: boolean; creatorId?: string; error?: string; }> {
+export async function createCreatorAction(creatorData: Creator, userId: string): Promise<{ success: boolean; creatorId?: string; error?: string; }> {
     try {
-        console.log("📝 Attempting to save creator profile to Firestore...");
+        if (!userId) {
+            throw new Error("User must be authenticated to create a profile.");
+        }
         
-        await addFilmmakers([creatorData]);
+        console.log(`📝 Attempting to save creator profile for UID: ${userId}`);
 
-        console.log(`✅ Successfully saved profile for: ${creatorData.identity.displayName}`);
+        const { db } = getFirebaseAdmin();
+        
+        // Use the user's UID as the document ID in the 'creators' collection
+        const creatorRef = doc(db, 'creators', userId);
+        
+        // Add the UID to the data payload itself for rule validation
+        const finalData: Creator = {
+            ...creatorData,
+            uid: userId,
+        };
+
+        await setDoc(creatorRef, finalData);
+
+        console.log(`✅ Successfully saved profile for: ${creatorData.identity.displayName} (UID: ${userId})`);
         
         return {
             success: true,
+            creatorId: userId,
         };
 
     } catch (error) {
