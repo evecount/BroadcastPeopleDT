@@ -1,0 +1,28 @@
+
+{
+  "identity": {
+    "displayName": "Gwendalynn Lim Wan Ting",
+    "handle": "@1ightray", 
+    "location": "Singapore (ex-Toronto)", 
+    "bio": "Founder of Motion and Still Inc. Specializing in video production and visual data tracking. Merging broadcast media with structured data."
+  },
+  "professional": {
+    "primaryRole": "Creative Technologist",
+    "secondaryRoles": ["Video Producer", "Data Architect"],
+    "category": "INTERACTIVE_TECH", 
+    "workStatus": "HYBRID"
+  },
+  "stack": {
+    "hardware": ["RED Epic Dragon", "Canon 5D Mk III"],
+    "software": ["Prezi", "Adobe CC", "Next.js"],
+    "aiModels": ["Genkit", "Gemini 1.5 Pro"]
+  },
+  "portfolio": [
+    {
+      "title": "Tapestry - Forte Toronto",
+      "linkUrl": "https://www.youtube.com/watch?v=cjPdj_nWLRw",
+      "rolesPerformed": ["Production Company", "Producer"],
+      "verifiedByOwner": true
+    }
+  ]
+}
