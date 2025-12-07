@@ -1,9 +1,11 @@
 'use server';
 
+import { crawlFilmmakersAction as originalCrawlFilmmakersAction, checkWaybackAction as originalCheckWaybackAction } from './actions.1';
+
 import { crawlFilmmakerData, CrawlFilmmakerDataInput, CrawlFilmmakerDataOutput } from '@/ai/flows/crawl-filmmaker-data';
 import { getWaybackSnapshot } from '@/lib/utils/wayback';
 import { z } from 'zod';
-
+import type { Creator } from '@/lib/schemas/creator';
 
 // Input validation schema
 const UrlSchema = z.object({
@@ -54,6 +56,41 @@ export async function checkWaybackAction(input: { url: string }) {
     return { 
       success: false, 
       error: "Invalid URL format or API error." 
+    };
+  }
+}
+
+/**
+ * Server Action: AI Extraction
+ * Triggered when the user clicks "Extract Credits & Skills"
+ */
+export async function extractProfileAction(inputUrl: string, mode: 'LIVE' | 'LEGACY'): Promise<{ success: boolean; data?: Creator; error?: string; }> {
+  try {
+    // 1. Validation (Basic check)
+    if (!inputUrl) throw new Error("URL is required");
+
+    console.log(`🚀 Starting AI Extraction. Mode: ${mode}, URL: ${inputUrl}`);
+
+    // 2. Run the Genkit Flow
+    // We call the wrapper function that executes the AI agent we defined earlier
+    const extractedData = await crawlFilmmakerData({
+      url: inputUrl,
+      mode: mode, 
+    });
+
+    // 3. Return the clean JSON to the Client
+    // The frontend will receive this and populate the "Review Profile" form
+    return { 
+      success: true, 
+      data: extractedData as Creator 
+    };
+
+  } catch (error) {
+    console.error("❌ AI Extraction Failed:", error);
+    const errorMessage = error instanceof Error ? error.message : "AI failed to parse the site. It might be too unstructured or blocked.";
+    return { 
+      success: false, 
+      error: errorMessage,
     };
   }
 }

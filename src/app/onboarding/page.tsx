@@ -3,11 +3,11 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion'; // For that cinematic reveal
+import { useRouter } from 'next/navigation';
 import { 
   Card, 
   CardContent, 
   CardDescription, 
-  CardFooter, 
   CardHeader, 
   CardTitle 
 } from '@/components/ui/card';
@@ -16,13 +16,16 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Search, History, ArrowRight, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
-import { checkWaybackAction, crawlFilmmakersAction } from '@/app/actions'; // Your AI Server Action
+import { checkWaybackAction, extractProfileAction } from '@/app/actions';
 
 export default function OnboardingPage() {
+  const router = useRouter();
   const [liveUrl, setLiveUrl] = useState('');
   const [legacyUrl, setLegacyUrl] = useState('');
   const [status, setStatus] = useState<'IDLE' | 'SCANNING' | 'FOUND' | 'ERROR'>('IDLE');
   const [snapshotData, setSnapshotData] = useState<{ url: string; date: string } | null>(null);
+  const [isExtracting, setIsExtracting] = useState(false);
+
 
   // THE TIME MACHINE LOGIC
   const handleTimeTravel = async () => {
@@ -54,20 +57,49 @@ export default function OnboardingPage() {
 
   const handleAIExtraction = async () => {
     if (!snapshotData) return;
-    alert("Initiating AI Extraction on legacy data... This will connect to your Genkit Flow and may take a moment.");
-    // This is where you would redirect the user to their new profile page after creation
-    const creatorProfile = await crawlFilmmakersAction({ url: snapshotData.url, mode: 'LEGACY' });
-    console.log("Extraction complete!", creatorProfile);
-    alert(`Profile for ${creatorProfile.identity.displayName} has been recovered!`);
+    setIsExtracting(true);
+
+    try {
+      const result = await extractProfileAction(snapshotData.url, 'LEGACY');
+
+      if (result.success && result.data) {
+        console.log("AI Gold:", result.data);
+        localStorage.setItem('onboarding_draft', JSON.stringify(result.data));
+        // We will create this page next
+        // router.push('/onboarding/review');
+        alert(`Success! Profile for ${result.data.identity.displayName} recovered. We can now build the review page.`);
+      } else {
+        console.error("Extraction failed:", result.error);
+        alert(`Extraction failed: ${result.error}`);
+      }
+    } catch (e) {
+      console.error(e);
+      alert("A system error occurred during extraction.");
+    } finally {
+      setIsExtracting(false);
+    }
   };
 
   const handleLiveScan = async (e: React.FormEvent) => {
     e.preventDefault();
     if(!liveUrl) return;
-     alert("Initiating AI Extraction on live data... This will connect to your Genkit Flow and may take a moment.");
-    const creatorProfile = await crawlFilmmakersAction({ url: liveUrl, mode: 'LIVE' });
-    console.log("Extraction complete!", creatorProfile);
-    alert(`Profile for ${creatorProfile.identity.displayName} has been created!`);
+    setIsExtracting(true);
+    try {
+        const result = await extractProfileAction(liveUrl, 'LIVE');
+        if (result.success && result.data) {
+            localStorage.setItem('onboarding_draft', JSON.stringify(result.data));
+            // router.push('/onboarding/review');
+             alert(`Success! Profile for ${result.data.identity.displayName} created. We can now build the review page.`);
+        } else {
+            console.error("Extraction failed:", result.error);
+            alert(`Extraction failed: ${result.error}`);
+        }
+    } catch(e) {
+        console.error(e);
+        alert("A system error occurred during extraction.");
+    } finally {
+        setIsExtracting(false);
+    }
   }
 
   return (
@@ -169,9 +201,10 @@ export default function OnboardingPage() {
                       
                       <Button 
                         onClick={handleAIExtraction}
+                        disabled={isExtracting}
                         className="w-full bg-green-600 hover:bg-green-700 text-white"
                       >
-                        Extract Credits & Skills <ArrowRight className="w-4 h-4 ml-2" />
+                        {isExtracting ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" />Extracting...</> : <>Extract Credits & Skills <ArrowRight className="w-4 h-4 ml-2" /></>}
                       </Button>
                     </motion.div>
                   )}
@@ -218,10 +251,11 @@ export default function OnboardingPage() {
                       className="bg-zinc-950 border-zinc-700"
                       value={liveUrl}
                       onChange={e => setLiveUrl(e.target.value)}
+                      disabled={isExtracting}
                     />
                   </div>
-                  <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700">
-                    Scan & Build Profile
+                  <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700" disabled={isExtracting}>
+                     {isExtracting ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" />Scanning...</> : 'Scan & Build Profile'}
                   </Button>
                 </form>
               </CardContent>
