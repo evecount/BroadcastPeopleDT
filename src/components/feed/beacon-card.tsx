@@ -20,10 +20,26 @@ import {
 } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import type { Beacon } from '@/lib/schemas/beacon';
+import { useEffect, useState } from 'react';
 
 interface BeaconCardProps {
   beacon: Beacon;
 }
+
+function TimeAgo({ date }: { date: string }) {
+  const [timeAgo, setTimeAgo] = useState('');
+
+  useEffect(() => {
+    setTimeAgo(formatDistanceToNow(new Date(date)));
+  }, [date]);
+
+  if (!timeAgo) {
+    return null; // Don't render on the server or initial client render
+  }
+
+  return <span>Broadcasted {timeAgo} ago</span>;
+}
+
 
 export function BeaconCard({ beacon }: BeaconCardProps) {
   const isCommercial = beacon.project.compensation === 'COMMERCIAL';
@@ -52,7 +68,7 @@ export function BeaconCard({ beacon }: BeaconCardProps) {
             </div>
             <div className="flex items-center gap-1 text-xs text-zinc-500 mt-0.5">
               <Clock className="w-3 h-3" />
-              <span>Broadcasted {formatDistanceToNow(new Date(beacon.createdAt))} ago</span>
+              <TimeAgo date={beacon.createdAt} />
             </div>
           </div>
         </div>
