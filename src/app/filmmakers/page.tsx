@@ -1,4 +1,5 @@
 
+
 import { filmmakers, films } from '@/lib/data';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -11,10 +12,10 @@ export default function FilmmakersPage() {
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
       <div className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-bold tracking-tighter mb-4 font-headline">
-          Filmmaker Directory
+          Creator Directory
         </h1>
         <p className="max-w-3xl mx-auto text-lg text-muted-foreground">
-          Discover a diverse range of filmmakers and production houses from across the Asia-Pacific region. This is a non-commercial directory for informational purposes.
+          Discover a diverse range of creators and technologists. This is a non-commercial directory for informational purposes.
         </p>
       </div>
 
@@ -64,3 +65,5 @@ export default function FilmmakersPage() {
     </div>
   );
 }
+
+    

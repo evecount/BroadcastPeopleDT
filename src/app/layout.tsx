@@ -1,3 +1,4 @@
+
 import type { Metadata } from 'next';
 import './globals.css';
 import { cn } from '@/lib/utils';
@@ -6,8 +7,8 @@ import { Footer } from '@/components/layout/footer';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'Broadcast People',
-  description: 'Discover and support local filmmakers.',
+  title: 'Broadcast People: The Intent-Based Network',
+  description: 'Connect with creators based on the tools they use and what they are building right now.',
 };
 
 export default function RootLayout({
@@ -25,9 +26,9 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className={cn('font-body antialiased flex flex-col min-h-screen')}>
+      <body className={cn('font-body antialiased flex flex-col min-h-screen bg-black')}>
         <Header />
-        <main className="flex-grow bg-background">
+        <main className="flex-grow">
           {children}
         </main>
         <Footer />
@@ -36,3 +37,5 @@ export default function RootLayout({
     </html>
   );
 }
+
+    

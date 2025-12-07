@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -17,7 +18,7 @@ import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 
 const formSchema = z.object({
-  url: z.string().url({ message: 'Please enter a valid URL.' }),
+  url: z.string().min(1, { message: 'Please enter a URL.' }),
 });
 
 export default function RecoveryPage() {
@@ -45,11 +46,11 @@ export default function RecoveryPage() {
         });
       }
       setCreator(result);
-    } catch (error) {
+    } catch (error: any) {
       toast({
         variant: 'destructive',
         title: 'Recovery Failed',
-        description: "We couldn't find a recoverable snapshot for this URL in the archives, or the AI had trouble reading it.",
+        description: error.message || "We couldn't find a recoverable snapshot for this URL in the archives, or the AI had trouble reading it.",
       });
     } finally {
       setIsLoading(false);
@@ -58,14 +59,14 @@ export default function RecoveryPage() {
 
   return (
      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
-        <Card className="max-w-3xl mx-auto border-primary/20 border-2 border-dashed bg-transparent">
+        <Card className="max-w-3xl mx-auto border-amber-500/20 border-2 border-dashed bg-transparent">
         <CardHeader className="text-center">
-            <div className="mx-auto bg-primary text-primary-foreground rounded-full w-14 h-14 flex items-center justify-center mb-4 shadow-lg">
+            <div className="mx-auto bg-amber-500 text-black rounded-full w-14 h-14 flex items-center justify-center mb-4 shadow-lg shadow-amber-500/10">
             <Hourglass className="w-7 h-7" />
             </div>
-            <CardTitle className="text-3xl font-bold font-headline">Legacy Recovery</CardTitle>
-            <CardDescription className="text-lg text-muted-foreground">
-                Do you have an old portfolio, blog, or website that went offline? Enter the URL and our AI archivist will attempt to recover your creative legacy.
+            <CardTitle className="text-3xl font-bold font-headline text-amber-500">Legacy Recovery</CardTitle>
+            <CardDescription className="text-lg text-zinc-400">
+                Have an old portfolio, blog, or social profile that went offline? Enter the URL and our AI archivist will attempt to recover your creative legacy.
             </CardDescription>
         </CardHeader>
         <CardContent>
@@ -78,36 +79,36 @@ export default function RecoveryPage() {
                     render={({ field }) => (
                     <FormItem className="flex-grow">
                         <FormControl>
-                        <Input placeholder="e.g., https://my-old-portfolio.com" {...field} className="h-11" />
+                        <Input placeholder="e.g., behance.net/your-old-profile" {...field} className="h-11 bg-zinc-900 border-zinc-700" />
                         </FormControl>
                         <FormMessage />
                     </FormItem>
                     )}
                 />
-                <Button type="submit" disabled={isLoading} size="lg">
+                <Button type="submit" disabled={isLoading} size="lg" className="bg-amber-600 hover:bg-amber-700 text-white">
                     {isLoading ? <Loader2 className="animate-spin" /> : 'Recover'}
                 </Button>
                 </form>
             </Form>
              <p className="text-xs text-muted-foreground mt-3 text-center">
-                Note: We search public archives for your content. Self-hosted videos may be lost, but we'll find every credit and skill we can.
+                Note: We search public archives for your content. Self-hosted videos may be lost, but we will find every credit and skill we can.
             </p>
             </div>
 
             {isLoading && (
             <div className="mt-8 text-center animate-fade-in">
-                <Loader2 className="mx-auto h-8 w-8 animate-spin text-primary" />
+                <Loader2 className="mx-auto h-8 w-8 animate-spin text-amber-500" />
                 <p className="mt-4 text-muted-foreground">Searching the archives... this may take a moment.</p>
             </div>
             )}
 
             {creator && (
             <div className="mt-8 max-w-3xl mx-auto animate-fade-in">
-                <Separator className="my-6" />
+                <Separator className="my-6 bg-zinc-800" />
                 <h3 className="text-2xl font-bold mb-4 font-headline text-center">
                     Recovery Complete: 1 Profile Resurrected
                 </h3>
-                    <Card className="bg-card/80">
+                    <Card className="bg-zinc-900/50 border-zinc-800">
                         <CardHeader>
                             <CardTitle>{creator.identity.displayName}</CardTitle>
                             <CardDescription className="flex items-center gap-2 pt-1">
@@ -115,10 +116,10 @@ export default function RecoveryPage() {
                             </CardDescription>
                         </CardHeader>
                         <CardContent>
-                            <p className="mb-4 italic">{creator.identity.bio}</p>
+                            <p className="mb-4 italic text-zinc-400">{creator.identity.bio}</p>
                             <div className="space-y-4">
                             <div>
-                                <h4 className="font-semibold text-sm text-muted-foreground">Recovered Stack:</h4>
+                                <h4 className="font-semibold text-sm text-zinc-500">Recovered Stack:</h4>
                                 <div className="flex flex-wrap gap-1 mt-1">
                                     {creator.stack.hardware?.map(t => <Badge key={t} variant="secondary">{t}</Badge>)}
                                     {creator.stack.software?.map(t => <Badge key={t} variant="secondary">{t}</Badge>)}
@@ -127,10 +128,10 @@ export default function RecoveryPage() {
                             </div>
                             {creator.portfolioLinks && creator.portfolioLinks.length > 0 && (
                                 <div>
-                                    <h4 className="font-semibold text-sm text-muted-foreground">Recovered Links:</h4>
+                                    <h4 className="font-semibold text-sm text-zinc-500">Recovered Links:</h4>
                                     <div className="flex flex-col gap-1 mt-1">
                                         {creator.portfolioLinks?.map(link => (
-                                            <Link href={link} key={link} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline truncate">
+                                            <Link href={link} key={link} target="_blank" rel="noopener noreferrer" className="text-sm text-amber-500 hover:underline truncate">
                                                 {link}
                                             </Link>
                                         ))}
@@ -147,3 +148,5 @@ export default function RecoveryPage() {
      </div>
   );
 }
+
+    

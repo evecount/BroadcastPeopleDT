@@ -1,3 +1,4 @@
+
 import { films, filmmakers } from '@/lib/data';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
@@ -44,7 +45,7 @@ export default function FilmmakerPage({ params }: { params: { id: string } }) {
       </Card>
 
       <section>
-        <h2 className="text-3xl font-bold mb-6 font-headline">Films by {filmmaker.name}</h2>
+        <h2 className="text-3xl font-bold mb-6 font-headline">Work by {filmmaker.name}</h2>
         {filmmakerFilms.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {filmmakerFilms.map((film) => (
@@ -53,10 +54,12 @@ export default function FilmmakerPage({ params }: { params: { id: string } }) {
           </div>
         ) : (
           <div className="text-center py-16 bg-muted rounded-lg">
-            <p className="text-muted-foreground text-lg">This filmmaker hasn't added any films yet.</p>
+            <p className="text-muted-foreground text-lg">This creator hasn't added any work yet.</p>
           </div>
         )}
       </section>
     </div>
   );
 }
+
+    
