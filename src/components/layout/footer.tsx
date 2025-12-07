@@ -13,7 +13,7 @@ export function Footer() {
               <span className="font-headline text-white">Broadcast People</span>
             </Link>
              <p className="text-sm mt-1 max-w-xs text-zinc-400">
-              Your creative legacy, rediscovered.
+              Recover your past. Broadcast your future.
             </p>
           </div>
           <div className="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2 text-base">
@@ -29,5 +29,3 @@ export function Footer() {
     </footer>
   );
 }
-
-    
