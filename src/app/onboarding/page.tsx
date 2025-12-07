@@ -31,10 +31,10 @@ export default function OnboardingPage() {
     setSnapshotData(null);
     
     try {
-      // In production: const archiveUrl = await checkWaybackAction(url);
-      const archiveUrl = await checkWaybackAction({ url: legacyUrl });
+      const result = await checkWaybackAction({ url: legacyUrl });
       
-      if (archiveUrl) {
+      if (result.success && result.archiveUrl) {
+        const archiveUrl = result.archiveUrl;
         // Extract date from standard Wayback URL format: /web/YYYYMMDD...
         const dateMatch = archiveUrl.match(/\/web\/(\d{4})(\d{2})(\d{2})/);
         const formattedDate = dateMatch 
@@ -61,7 +61,8 @@ export default function OnboardingPage() {
     alert(`Profile for ${creatorProfile.identity.displayName} has been recovered!`);
   };
 
-  const handleLiveScan = async () => {
+  const handleLiveScan = async (e: React.FormEvent) => {
+    e.preventDefault();
     if(!liveUrl) return;
      alert("Initiating AI Extraction on live data... This will connect to your Genkit Flow and may take a moment.");
     const creatorProfile = await crawlFilmmakersAction({ url: liveUrl, mode: 'LIVE' });
@@ -207,7 +208,7 @@ export default function OnboardingPage() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <form action={handleLiveScan} className="space-y-4">
+                <form onSubmit={handleLiveScan} className="space-y-4">
                   <div className="space-y-2">
                     <Label htmlFor="live-url">Portfolio URL</Label>
                     <Input 
