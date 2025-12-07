@@ -6,7 +6,7 @@ import { useDoc, useFirestore, useMemoFirebase } from '@/firebase';
 import type { Creator } from '@/lib/schemas/creator';
 import Image from 'next/image';
 import { notFound, useParams } from 'next/navigation';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { 
     MapPin, 

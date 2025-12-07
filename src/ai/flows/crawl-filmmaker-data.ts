@@ -79,6 +79,7 @@ Do not limit extraction to cameras or film gear. Look for the "Tools of the Trad
 - **If Design:** Extract "Figma", "Adobe Illustrator", "Blender".
 - **If Corporate/Finance:** Extract "Excel", "Salesforce", "Tableau", "Xero".
 - **If Film:** Extract "Sony FX6", "DaVinci Resolve".
+- **If Educator/Lecturer:** Look for "LMS" (Canvas, Blackboard), "Subject Expertise" (History, Math), and "Presentation Tools".
 
 ### 2. ROLE CLASSIFICATION
 Map them to the broad "Broadcast Categories" but be flexible:
@@ -91,14 +92,15 @@ Map them to the broad "Broadcast Categories" but be flexible:
 ### 3. INTENT & MENTORSHIP
 A "Project" can be anything from a film release to a GitHub repo commit or a new product launch.
 - Analyze tone ("Contact for rates," "Let's create") to determine workStatus (COMMERCIAL_ONLY, OPEN_TO_COLLAB, HYBRID).
-- If the creator has >10 years of experience, founded a company, or is mentioned in an authoritative context (e.g., "speaker," "featured by"), set \`isOpenToMentoring\` to \`true\`.
+- If the creator has >10 years of experience, founded a company, or is mentioned in an authoritative context (e.g., "speaker," "featured by", "professor"), set \`isOpenToMentoring\` to \`true\`.
+- For educators, a "project" could be a course, a workshop, or a published paper.
 
 ### 4. DATA EXTRACTION RULES
 - **DisplayName:** Prefer real names over handles if available.
 - **Location:** Extract City/Country. If vague, use "Global."
 - **Bio:** Summarize their professional identity in under 280 chars.
-- **PortfolioLinks:** Extract all visible links (Vimeo, YouTube, GitHub, ArtStation).
-- If they are NOT a filmmaker, do not invent film credits. List their actual title (e.g., "Lead Developer").
+- **PortfolioLinks:** Extract all visible links (Vimeo, YouTube, GitHub, Google Scholar, University Profiles).
+- If they are NOT a filmmaker, do not invent film credits. List their actual title (e.g., "Lead Developer", "Professor of Physics").
 
 ### OUTPUT FORMAT
 Return valid JSON only, matching the Creator schema.
