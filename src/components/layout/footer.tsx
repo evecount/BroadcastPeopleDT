@@ -13,7 +13,7 @@ export function Footer() {
               <span className="font-headline text-white">Broadcast People</span>
             </Link>
              <p className="text-sm mt-1 max-w-xs text-zinc-400">
-              An Archivist for the Creator Economy.
+              Your creative legacy, rediscovered.
             </p>
           </div>
           <div className="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2 text-base">
@@ -22,7 +22,7 @@ export function Footer() {
             <Link href="/onboarding" className="hover:text-amber-500 transition-colors">Broadcast</Link>
           </div>
           <div className="text-sm text-center md:text-right">
-            <p>&copy; {new Date().getFullYear()} Broadcast People. All rights reserved.</p>
+            <p>&copy; 2026 Broadcast People. All rights reserved.</p>
           </div>
         </div>
       </div>
