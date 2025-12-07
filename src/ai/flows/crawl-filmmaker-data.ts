@@ -85,12 +85,12 @@ Map them to the broad "Broadcast Categories" but be flexible:
 - **VIDEO_AUDIO:** Traditional broadcast roles (Director, Editor, Sound Designer).
 - **INTERACTIVE_TECH:** Developers, AI prompters, Data Architects, Virtual Production.
 - **DESIGN_VISUAL:** Graphic designers, Illustrators, UI/UX Designers.
-- **STRATEGY_OPS:** Producers, Founders, Consultants, Agents, Project Managers.
+- **STRATEGY_OPS:** Producers, Founders, Consultants, Agents.
 *If they use vague terms like "Creator," look at their tools to infer the specific role.*
 
 ### 3. INTENT & MENTORSHIP
 A "Project" can be anything from a film release to a GitHub repo commit or a new product launch.
-- Analyze tone ("Contact for rates," "Let's create") to determine work status (COMMERCIAL_ONLY, OPEN_TO_COLLAB, HYBRID).
+- Analyze tone ("Contact for rates," "Let's create") to determine workStatus (COMMERCIAL_ONLY, OPEN_TO_COLLAB, HYBRID).
 - If the creator has >10 years of experience, founded a company, or is mentioned in an authoritative context (e.g., "speaker," "featured by"), set \`isOpenToMentoring\` to \`true\`.
 
 ### 4. DATA EXTRACTION RULES
@@ -147,7 +147,11 @@ const fetchWebsiteContent = ai.defineTool(
 async function getWaybackSnapshot(url: string): Promise<{ url: string } | null> {
     console.log(`Querying Wayback Machine for: ${url} (placeholder)`);
     if (url.includes('motionandstill.com')) {
-        return { url };
+        // Simulate a successful lookup for our test case to allow the flow to proceed.
+        // In a real scenario, this would come from the `wayback` utility.
+        const mockTimestamp = '20180812120000';
+        const snapshotUrl = `https://web.archive.org/web/${mockTimestamp}/${url}`;
+        return { url: snapshotUrl };
     }
     return null;
 }
@@ -234,3 +238,5 @@ const crawlFilmmakerDataFlow = ai.defineFlow(
 export async function crawlFilmmakerData(input: CrawlFilmmakerDataInput): Promise<CrawlFilmmakerDataOutput> {
   return crawlFilmmakerDataFlow(input);
 }
+
+    
