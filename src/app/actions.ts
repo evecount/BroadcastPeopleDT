@@ -10,6 +10,10 @@ import { addFilmmakers } from '@/lib/firebase/firestore';
 // Input validation schema for checking a URL
 const UrlCheckSchema = z.object({
   url: z.string().min(1, "URL is required").transform((val) => {
+    if (!val.startsWith('http') && !val.includes('.')) {
+        // This is likely a name, not a URL
+        return val;
+    }
     if (!val.startsWith('http')) {
       return `https://` + val;
     }
@@ -24,6 +28,15 @@ const UrlCheckSchema = z.object({
 export async function checkWaybackAction(input: { url: string }) {
   try {
     const { url } = UrlCheckSchema.parse(input);
+    
+    // If it's not a URL, we can't check wayback.
+    if (!url.includes('.')) {
+        return { 
+            success: false, 
+            error: "This doesn't look like a URL. The Time Machine searches for web addresses." 
+        };
+    }
+
     const archiveUrl = await getWaybackSnapshot(url);
 
     if (archiveUrl) {
@@ -51,15 +64,21 @@ export async function checkWaybackAction(input: { url: string }) {
 /**
  * Server Action: AI Extraction for both Live and Legacy sites.
  * Triggered from the onboarding page.
+ * Can be triggered with a URL (LIVE/LEGACY) or a name (DETECTIVE)
  */
-export async function extractProfileAction(inputUrl: string, mode: 'LIVE' | 'LEGACY'): Promise<{ success: boolean; data?: Creator; error?: string; }> {
+export async function extractProfileAction(
+    input: { url?: string, name?: string }, 
+    mode: 'LIVE' | 'LEGACY' | 'DETECTIVE'
+): Promise<{ success: boolean; data?: Creator; error?: string; }> {
   try {
-    if (!inputUrl) throw new Error("URL is required");
+    const { url, name } = input;
+    if (!url && !name) throw new Error("A URL or Name is required");
 
-    console.log(`🚀 Starting AI Extraction. Mode: ${mode}, URL: ${inputUrl}`);
+    console.log(`🚀 Starting AI Extraction. Mode: ${mode}, Input:`, input);
 
     const extractedData = await crawlFilmmakerData({
-      url: inputUrl,
+      url: url,
+      name: name,
       mode: mode, 
     });
 
@@ -86,13 +105,10 @@ export async function createCreatorAction(creatorData: Creator): Promise<{ succe
     try {
         console.log("📝 Attempting to save creator profile to Firestore...");
         
-        // The addFilmmakers function handles adding single or multiple documents
-        // and checks for duplicates. We'll wrap our single object in an array.
         await addFilmmakers([creatorData]);
 
         console.log(`✅ Successfully saved profile for: ${creatorData.identity.displayName}`);
         
-        // In a real app, you might return the document ID from addFilmmakers
         return {
             success: true,
         };
@@ -105,29 +121,4 @@ export async function createCreatorAction(creatorData: Creator): Promise<{ succe
             error: errorMessage
         };
     }
-}
-
-
-/**
- * Deprecated crawl action, use extractProfileAction instead.
- */
-export async function crawlFilmmakersAction(
-  input: CrawlFilmmakerDataInput
-): Promise<Creator> {
-  const validation = z.object({
-    url: z.string().url('Please enter a valid URL.'),
-    mode: z.enum(['LIVE', 'LEGACY']).default('LIVE'),
-  }).safeParse(input);
-
-  if (!validation.success) {
-    throw new Error(validation.error.errors.map(e => e.message).join(', '));
-  }
-
-  try {
-    const result = await crawlFilmmakerData(validation.data);
-    return result;
-  } catch (error) {
-    console.error("Error crawling filmmaker data:", error);
-    throw new Error("Failed to crawl the website. The AI model might have had trouble extracting the data.");
-  }
 }

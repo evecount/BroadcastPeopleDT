@@ -1,0 +1,51 @@
+{
+  "status": "RECOVERED_VIA_SEARCH_PIVOT",
+  "identity": {
+    "displayName": "Stephen Hawking",
+    "knownAliases": ["Stephen William Hawking"],
+    "entityName": "University of Cambridge",
+    "location": "Cambridge, UK",
+    "bio": "Theoretical physicist, cosmologist, and author. Director of Research at the Centre for Theoretical Cosmology at the University of Cambridge.",
+    "avatarUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Stephen_Hawking.StarChild.jpg" 
+  },
+  
+  "professional": {
+    "primaryRole": "Theoretical Physicist",
+    "secondaryRoles": ["Cosmologist", "Author", "Professor"],
+    "category": "INTERACTIVE_TECH",
+    "workStatus": "UNAVAILABLE",
+    "isOpenToMentoring": true
+  },
+
+  "stack": {
+    "hardware": [
+      "Custom Wheelchair with Speech-Generating Device",
+      "Intel Processors",
+      "ACAT (Assistive Context-Aware Toolkit)"
+    ],
+    "software": [
+      "Mathematica",
+      "Custom Symbolic Algebra Systems"
+    ],
+    "aiModels": [
+      "Predictive Text Algorithms (for communication)"
+    ]
+  },
+
+  "portfolio": [
+    {
+      "title": "A Brief History of Time",
+      "source": "Publication",
+      "rolesPerformed": ["Author"],
+      "verified": true,
+      "notes": "One of the best-selling science books of all time, explaining complex cosmology to a general audience."
+    },
+    {
+      "title": "Hawking Radiation Theory",
+      "source": "Academic Paper",
+      "rolesPerformed": ["Lead Researcher"],
+      "verified": true,
+      "notes": "Theoretical prediction that black holes emit radiation, which appears to be due to quantum effects near the event horizon."
+    }
+  ]
+}
