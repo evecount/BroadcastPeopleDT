@@ -35,9 +35,9 @@ const StackSchema = z.object({
 
 // 4. THE PORTFOLIO ITEM (Proof of Work)
 const PortfolioItemSchema = z.object({
-  id: z.string().uuid(),
+  id: z.string().uuid().optional(), // Made optional as it may not exist for recovered data
   title: z.string().min(1, "Title is required"),
-  thumbnailUrl: z.string().url(),
+  thumbnailUrl: z.string().url().optional(), // Made optional
   linkUrl: z.string().url(), // Vimeo, YouTube, GitHub, ArtStation
   
   // Critical: What exactly did you do?
@@ -50,11 +50,11 @@ const PortfolioItemSchema = z.object({
 
 // --- MASTER USER SCHEMA ---
 export const CreatorSchema = z.object({
-  uid: z.string(), // Matches Firebase Auth ID
+  uid: z.string().optional(), // Matches Firebase Auth ID - optional for now
   
   identity: z.object({
     displayName: z.string().min(2),
-    handle: z.string().min(2).regex(/^[a-z0-9_]+$/, "Handle must be lowercase/numbers only"),
+    handle: z.string().min(2).regex(/^[a-z0-9_]+$/, "Handle must be lowercase/numbers only").optional(),
     bio: z.string().max(280).optional(), // Keep it short, like Twitter
     location: z.string().default("Global"),
     avatarUrl: z.string().url().optional(),
@@ -78,10 +78,11 @@ export const CreatorSchema = z.object({
     message: z.string().max(100).optional(), 
     // e.g., "Building a horror short. Need Unreal Engine expert."
     lookingForRoles: z.array(z.string()).optional(),
-  }),
+  }).optional(),
 
   // The Evidence
   portfolio: z.array(PortfolioItemSchema).default([]),
+  portfolioLinks: z.array(z.string().url()).optional(), // For simple link extraction
 });
 
 export type Creator = z.infer<typeof CreatorSchema>;

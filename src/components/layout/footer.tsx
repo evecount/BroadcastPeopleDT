@@ -13,17 +13,13 @@ export function Footer() {
               <span className="font-headline text-foreground">Broadcast People</span>
             </Link>
              <p className="text-sm mt-1 max-w-xs">
-              All content is for informational and promotional purposes only.
+              An Archivist for the Creator Economy.
             </p>
           </div>
           <div className="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2 text-base">
-            <Link href="/" className="hover:text-primary transition-colors">Discover</Link>
+            <Link href="/" className="hover:text-primary transition-colors">Home</Link>
             <Link href="/filmmakers" className="hover:text-primary transition-colors">Filmmakers</Link>
-            <Link href="/agencies" className="hover:text-primary transition-colors">Agencies</Link>
-            <Link href="/screenings" className="hover:text-primary transition-colors">Screenings</Link>
-            <Link href="/partners" className="hover:text-primary transition-colors">Partners</Link>
-            <Link href="/resources" className="hover:text-primary transition-colors">Resources</Link>
-            <Link href="/submit" className="hover:text-primary transition-colors">Submit</Link>
+            <Link href="/recover" className="hover:text-primary transition-colors">Recover</Link>
           </div>
           <div className="text-sm text-center md:text-right">
             <p>&copy; {new Date().getFullYear()} Broadcast People. All rights reserved.</p>

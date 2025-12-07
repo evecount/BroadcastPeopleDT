@@ -1,12 +1,6 @@
 import Link from 'next/link';
-import { Clapperboard, Film, Calendar, Users, Handshake, BookOpen, ChevronDown } from 'lucide-react';
+import { Clapperboard, Film, Users, Hourglass } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
 
 export function Header() {
   return (
@@ -20,40 +14,14 @@ export function Header() {
             </Link>
           </div>
           <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost">
-                  <Users className="mr-2 h-4 w-4" /> Directory <ChevronDown className="ml-1 h-4 w-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent>
-                <DropdownMenuItem asChild>
-                   <Link href="/filmmakers">Filmmakers</Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link href="/agencies">Agencies</Link>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-
             <Button variant="ghost" asChild>
-              <Link href="/screenings">
-                <Calendar className="mr-2 h-4 w-4" /> Screenings
-              </Link>
-            </Button>
-             <Button variant="ghost" asChild>
-              <Link href="/partners">
-                <Handshake className="mr-2 h-4 w-4" /> Partners
-              </Link>
-            </Button>
-            <Button variant="ghost" asChild>
-              <Link href="/resources">
-                <BookOpen className="mr-2 h-4 w-4" /> Resources
+              <Link href="/filmmakers">
+                <Users className="mr-2 h-4 w-4" /> Directory
               </Link>
             </Button>
             <Button asChild variant="accent">
-              <Link href="/submit">
-                <Film className="mr-2 h-4 w-4" /> Submit Film
+              <Link href="/recover">
+                <Hourglass className="mr-2 h-4 w-4" /> Recover Legacy
               </Link>
             </Button>
           </nav>

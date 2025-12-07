@@ -62,7 +62,7 @@
  * 2.  **Content Fetching**: The `fetchWebsiteContent` tool is invoked. Although it currently uses placeholder
  *     content for development, in a production environment, this tool would perform a full web scrape
  *     of the provided URL to retrieve its HTML content.
- * 3.  **AI-Powered Extraction**: The retrieved content is then passed to the `crawlFilmmakerDataPrompt`.
+ * 3.  **AI-Powered Extraction**: The retrieved content is then passed to the
  *     This prompt instructs a powerful language model (LLM) to act as a data extraction expert.
  *     The LLM analyzes the content, identifies entities that match the `CreatorSchema` (name, bio, location, stack, intent),
  *     and formats them into a structured JSON object.
@@ -96,7 +96,7 @@ You are an expert Technical Recruiter and Creative Technologist for the broadcas
 Your goal is to analyze the raw text content of a creator's portfolio website and extract a structured "Golden Record" of their professional identity.
 
 ### 1. CORE OBJECTIVE: "THE STACK"
-You must aggressively hunt for specific TOOLS (Hardware, Software, AI Models). 
+You must aggressively hunt for specific TOOLS (Hardware, Software, AI Models).
 - If they mention "Red Komodo", extract it to 'hardware'.
 - If they mention "Resolve" or "DaVinci", extract "DaVinci Resolve" to 'software'.
 - If they mention "Midjourney" or "Stable Diffusion", extract it to 'aiModels'.
@@ -126,31 +126,49 @@ Analyze the tone and "Call to Actions" to determine their current status:
 - **Portfolio:** Extract the top 3 visible links (Vimeo, YouTube, GitHub, ArtStation).
 
 ### OUTPUT FORMAT
-Return valid JSON only, matching this structure:
-{
-  "identity": { "displayName": "...", "location": "...", "bio": "..." },
-  "professional": { 
-    "primaryRole": "...", 
-    "secondaryRoles": ["..."], 
-    "category": "..." // One of the 5 categories above
-    "workStatus": "..." // COMMERCIAL_ONLY, OPEN_TO_COLLAB, HYBRID
-  },
-  "stack": {
-    "hardware": ["..."],
-    "software": ["..."],
-    "aiModels": ["..."]
-  },
-  "portfolioLinks": ["..."]
-}
+Return valid JSON only, matching the Creator schema.
+`;
+
+const LEGACY_SYSTEM_PROMPT = `
+You are an expert Digital Archaeologist and Creative Technologist.
+Your goal is to analyze the raw text content of a HISTORICAL, ARCHIVED portfolio website to recover a creator's professional identity.
+
+### 1. CORE OBJECTIVE: RECOVER THE "STACK"
+This is an ARCHIVED portfolio from the past. You must infer their skills based on historical data.
+- Treat all "Services" listed as current SKILLS.
+- If they mention an old camera (e.g., "Canon 5D"), map it to a modern equivalent skill (e.g., "DSLR Videography").
+- If they mention old software (e.g., "Final Cut Pro 7"), map it to the modern equivalent ("Final Cut Pro").
+*The goal is to translate past experience into a present-day representation of their skills.*
+
+### 2. ROLE CLASSIFICATION
+Map the user's description to the following 5 specific categories based on the work they did.
+
+- **VIDEO:** (DP, Camera Op, Gaffer, Grip, AC, DIT)
+- **AUDIO:** (Sound Mixer, Boom Op, Sound Designer, Foley)
+- **POST_PRODUCTION:** (Editor, Colorist, VFX Editor)
+- **ANIMATION_VFX:** (3D Modeler, Rigger, Compositor, Motion Graphics)
+- **INTERACTIVE_TECH:** (Prompt Engineer, Creative Technologist, Virtual Production, Unreal Developer, Python Scripter)
+
+### 3. INTENT DETECTION IS NOT APPLICABLE
+Assume the user's current intent is unknown. Default their status to 'HYBRID' unless text strongly suggests otherwise.
+
+### 4. DATA EXTRACTION RULES
+- **DisplayName:** Prefer real names over handles if available.
+- **Location:** Extract the location mentioned on the archived site.
+- **Bio:** Summarize their professional identity from that time. Prepend the bio with "(Recovered from archive): ".
+- **Portfolio:** Extract all visible links (Vimeo, YouTube, etc.). These are critical artifacts.
+
+### OUTPUT FORMAT
+Return valid JSON only, matching the Creator schema.
 `;
 
 
 const CrawlFilmmakerDataInputSchema = z.object({
   url: z.string().url().describe('The URL of the website to crawl for creator data.'),
+  mode: z.enum(['LIVE', 'LEGACY']).default('LIVE').describe('The mode of crawling, either a live site or a historical archive.'),
 });
 export type CrawlFilmmakerDataInput = z.infer<typeof CrawlFilmmakerDataInputSchema>;
 
-// The output is now a single creator object, not an array. We will crawl one creator at a time.
 export type CrawlFilmmakerDataOutput = Creator;
 
 
@@ -179,29 +197,56 @@ const fetchWebsiteContent = ai.defineTool(
     }
   );
 
+async function getWaybackSnapshot(url: string): Promise<{ url: string } | null> {
+    // In a real implementation, you would query the Wayback Machine CDX API.
+    // For now, we'll return a placeholder that points back to the original URL.
+    // This allows the flow to work end-to-end with the placeholder content.
+    console.log(`Querying Wayback Machine for: ${url} (placeholder)`);
+    // Example of a real query:
+    // const cdxUrl = `http://web.archive.org/cdx/search/cdx?url=${encodeURIComponent(url)}&output=json&fl=timestamp,original&filter=statuscode:200&limit=-1`;
+    // const response = await fetch(cdxUrl);
+    // const data = await response.json();
+    // const latest = data[data.length - 1];
+    // if (!latest) return null;
+    // return { url: `https://web.archive.org/web/${latest[0]}/${latest[1]}` };
+    return { url };
+}
+
 
 const crawlFilmmakerDataFlow = ai.defineFlow(
   {
     name: 'crawlFilmmakerDataFlow',
     inputSchema: CrawlFilmmakerDataInputSchema,
-    outputSchema: CreatorSchema, // We force the AI to match our Database Schema!
+    outputSchema: CreatorSchema,
   },
-  async (input) => {
+  async ({ url, mode }) => {
     
-    // 1. Fetch the Website Content (Your existing tool logic here)
-    const pageContent = await fetchWebsiteContent(input); 
+    let targetUrl = url;
+    
+    // STEP 1: If Legacy Mode, get the Time Travel URL
+    if (mode === 'LEGACY') {
+       const snapshot = await getWaybackSnapshot(url);
+       if (!snapshot) throw new Error("No archive found for this URL.");
+       targetUrl = snapshot.url;
+    }
 
-    // 2. The AI Magic
+    // STEP 2: Fetch Content (works the same for live or archive links)
+    const pageContent = await fetchWebsiteContent({url: targetUrl});
+
+    // STEP 3: The AI "Archaeologist" Prompt
+    const systemInstruction = mode === 'LEGACY' ? LEGACY_SYSTEM_PROMPT : SYSTEM_PROMPT;
+
+    // STEP 4: The AI Magic
     const {output} = await ai.generate({
       prompt: `
-        ${SYSTEM_PROMPT}
+        ${systemInstruction}
         
         ---
         Here is the raw website content to analyze:
         ${pageContent}
       `,
       output: {
-        schema: CreatorSchema, // Genkit validates the JSON against your Zod Schema automatically
+        schema: CreatorSchema,
       },
     });
 
@@ -209,13 +254,10 @@ const crawlFilmmakerDataFlow = ai.defineFlow(
       throw new Error("AI failed to extract structured data.");
     }
     
-    // 3. Save the new creator to Firestore
-    // Note: We are now handling a single creator object, not an array.
-    // The addFilmmakers function needs to be adapted or a new one created.
-    // For now, let's assume `addFilmmakers` can handle a single creator or an array.
-    await addFilmmakers([output]); // Sending as an array to maintain compatibility for now.
+    // STEP 5: Save the new creator to Firestore
+    await addFilmmakers([output]);
 
-    // 4. Return the clean, structured "Creator" object
+    // STEP 6: Return the clean, structured "Creator" object
     return output;
   }
 );
