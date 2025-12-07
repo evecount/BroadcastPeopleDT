@@ -15,16 +15,19 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Search, History, ArrowRight, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import { Search, History, ArrowRight, CheckCircle2, AlertCircle, Loader2, Globe } from 'lucide-react';
 import { checkWaybackAction, extractProfileAction } from '@/app/actions';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 export default function OnboardingPage() {
   const router = useRouter();
   const [liveUrl, setLiveUrl] = useState('');
   const [legacyUrl, setLegacyUrl] = useState('');
+  const [detectiveQuery, setDetectiveQuery] = useState('');
   const [status, setStatus] = useState<'IDLE' | 'SCANNING' | 'FOUND' | 'ERROR'>('IDLE');
   const [snapshotData, setSnapshotData] = useState<{ url: string; date: string } | null>(null);
   const [isExtracting, setIsExtracting] = useState(false);
+  const [searchLinks, setSearchLinks] = useState< { text: string; url: string }[] >([]);
 
 
   // THE TIME MACHINE LOGIC
@@ -65,9 +68,7 @@ export default function OnboardingPage() {
       if (result.success && result.data) {
         console.log("AI Gold:", result.data);
         localStorage.setItem('onboarding_draft', JSON.stringify(result.data));
-        // We will create this page next
-        // router.push('/onboarding/review');
-        alert(`Success! Profile for ${result.data.identity.displayName} recovered. We can now build the review page.`);
+        router.push('/onboarding/review');
       } else {
         console.error("Extraction failed:", result.error);
         alert(`Extraction failed: ${result.error}`);
@@ -88,8 +89,7 @@ export default function OnboardingPage() {
         const result = await extractProfileAction(liveUrl, 'LIVE');
         if (result.success && result.data) {
             localStorage.setItem('onboarding_draft', JSON.stringify(result.data));
-            // router.push('/onboarding/review');
-             alert(`Success! Profile for ${result.data.identity.displayName} created. We can now build the review page.`);
+            router.push('/onboarding/review');
         } else {
             console.error("Extraction failed:", result.error);
             alert(`Extraction failed: ${result.error}`);
@@ -101,6 +101,22 @@ export default function OnboardingPage() {
         setIsExtracting(false);
     }
   }
+
+  const generateSearchLinks = () => {
+    if (!detectiveQuery) return;
+    const query = encodeURIComponent(detectiveQuery);
+    const platforms = ['vimeo.com', 'behance.net', 'artstation.com', 'github.com', 'tumblr.com'];
+    const links = platforms.map(platform => ({
+        text: `Search for "${detectiveQuery}" on ${platform}`,
+        url: `https://www.google.com/search?q=${query}+site%3A${platform}`
+    }));
+    links.push({
+        text: `Search for "${detectiveQuery}" from 2015-2019`,
+        url: `https://www.google.com/search?q=${query}+2015..2019`
+    });
+    setSearchLinks(links);
+  };
+
 
   return (
     <div className="min-h-screen bg-black text-white flex items-center justify-center p-4">
@@ -137,17 +153,64 @@ export default function OnboardingPage() {
                   The Time Machine
                 </CardTitle>
                 <CardDescription className="text-zinc-400">
-                  Enter the URL of your lost portfolio. We will search the Internet Archive for the last working snapshot.
+                  Enter the URL of your lost portfolio, Behance, Vimeo, or blog. We'll search the Internet Archive for a snapshot.
                 </CardDescription>
               </CardHeader>
               
               <CardContent className="space-y-6">
+                
+                <div className="bg-zinc-800/50 p-4 rounded-lg border border-zinc-700">
+                    <h3 className="text-amber-500 font-bold mb-2 flex items-center gap-2">
+                        <Globe className="w-4 h-4" /> What can we recover?
+                    </h3>
+                    <ul className="text-sm text-zinc-400 space-y-1 list-disc pl-4">
+                        <li>Old Websites (e.g., <em>yourname.com</em>)</li>
+                        <li><strong>Behance / ArtStation</strong> Profiles</li>
+                        <li><strong>Vimeo / YouTube</strong> Channels</li>
+                        <li><strong>Tumblr / Blogspot</strong> Blogs</li>
+                        <li className="text-zinc-600 italic">Facebook/LinkedIn are difficult, but worth a try.</li>
+                    </ul>
+                </div>
+
+                <Accordion type="single" collapsible>
+                    <AccordionItem value="help-find" className="border-b-0">
+                        <AccordionTrigger className="text-zinc-400 hover:text-white hover:no-underline -mb-2">
+                        I forgot my old URL. Can you help me find it?
+                        </AccordionTrigger>
+                        <AccordionContent className="space-y-3 pt-4">
+                        <Label htmlFor="detective-name">Enter your Name & Old Role</Label>
+                        <div className="flex gap-2">
+                            <Input 
+                                placeholder="e.g. Alex Chen Editor" 
+                                id="detective-name" 
+                                className="bg-zinc-950 border-zinc-700"
+                                value={detectiveQuery}
+                                onChange={(e) => setDetectiveQuery(e.target.value)}
+                            />
+                            <Button variant="outline" onClick={generateSearchLinks}>
+                                Generate Search Links
+                            </Button>
+                        </div>
+                        {searchLinks.length > 0 && (
+                            <div className="flex flex-col gap-2 pt-2">
+                                {searchLinks.map((link, i) => (
+                                    <a href={link.url} target="_blank" rel="noopener noreferrer" key={i} className="text-sm text-blue-400 hover:underline">
+                                        {link.text} ↗
+                                    </a>
+                                ))}
+                            </div>
+                        )}
+                        </AccordionContent>
+                    </AccordionItem>
+                </Accordion>
+
+
                 <div className="space-y-2">
-                  <Label htmlFor="legacy-url">Dead URL</Label>
+                  <Label htmlFor="legacy-url">Paste the Link (Profile or Website)</Label>
                   <div className="flex gap-2">
                     <Input 
                       id="legacy-url" 
-                      placeholder="e.g., www.motionandstill.com" 
+                      placeholder="e.g., behance.net/your_old_profile" 
                       className="bg-zinc-950 border-zinc-700"
                       value={legacyUrl}
                       onChange={(e) => setLegacyUrl(e.target.value)}

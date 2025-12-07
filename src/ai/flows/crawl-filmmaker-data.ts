@@ -123,7 +123,7 @@ Analyze the tone and "Call to Actions" to determine their current status:
 - **DisplayName:** Prefer real names over handles if available.
 - **Location:** Extract City/Country. If vague, use "Global."
 - **Bio:** Summarize their vibe in under 280 chars. Focus on *style* (e.g., "Dark, surrealist horror") rather than *history* (e.g., "Graduated in 2012").
-- **Portfolio:** Extract the top 3 visible links (Vimeo, YouTube, GitHub, ArtStation).
+- **PortfolioLinks:** Extract all visible links (Vimeo, YouTube, GitHub, ArtStation).
 
 ### OUTPUT FORMAT
 Return valid JSON only, matching the Creator schema.
@@ -156,7 +156,7 @@ Assume the user's current intent is unknown. Default their status to 'HYBRID' un
 - **DisplayName:** Prefer real names over handles if available.
 - **Location:** Extract the location mentioned on the archived site.
 - **Bio:** Summarize their professional identity from that time. Prepend the bio with "(Recovered from archive): ".
-- **Portfolio:** Extract all visible links (Vimeo, YouTube, etc.). These are critical artifacts.
+- **PortfolioLinks:** Extract all visible links (Vimeo, YouTube, etc.). These are critical artifacts.
 
 ### OUTPUT FORMAT
 Return valid JSON only, matching the Creator schema.
@@ -254,8 +254,8 @@ const crawlFilmmakerDataFlow = ai.defineFlow(
       throw new Error("AI failed to extract structured data.");
     }
     
-    // STEP 5: Save the new creator to Firestore
-    await addFilmmakers([output]);
+    // STEP 5: We no longer save directly, we return the object for review
+    // await addFilmmakers([output]);
 
     // STEP 6: Return the clean, structured "Creator" object
     return output;

@@ -14,11 +14,10 @@ import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { 
-  X, Plus, Save, Cpu, Layers, Video, ArrowRight 
+  X, Plus, Loader2, Cpu, Video, ArrowRight 
 } from 'lucide-react';
 
-// This will be created in the next step
-// import { createCreatorAction } from '@/app/actions'; 
+import { createCreatorAction } from '@/app/actions'; 
 
 export default function ReviewPage() {
   const router = useRouter();
@@ -32,6 +31,7 @@ export default function ReviewPage() {
       try {
         const parsedData = JSON.parse(draft);
         // Ensure all arrays exist to prevent runtime errors
+        if (!parsedData.stack) parsedData.stack = {};
         if (!parsedData.stack.hardware) parsedData.stack.hardware = [];
         if (!parsedData.stack.software) parsedData.stack.software = [];
         if (!parsedData.stack.aiModels) parsedData.stack.aiModels = [];
@@ -43,12 +43,12 @@ export default function ReviewPage() {
       }
     } else {
       // If no data, send them back to start
-      // router.push('/onboarding');
-      console.warn('No onboarding draft found. You may want to redirect.');
+      console.warn('No onboarding draft found. Redirecting.');
+      router.push('/onboarding');
     }
   }, [router]);
 
-  if (!data) return <div className="min-h-screen bg-black text-white flex items-center justify-center p-10 text-center text-zinc-500">Loading Console... Make sure you have completed the extraction step.</div>;
+  if (!data) return <div className="min-h-screen bg-black text-white flex items-center justify-center p-10 text-center text-zinc-500"><Loader2 className="w-8 h-8 animate-spin mr-4" />Loading Console...</div>;
 
   // --- HELPER FUNCTIONS FOR EDITING ---
   
@@ -60,31 +60,31 @@ export default function ReviewPage() {
     });
   };
 
-  const removeTag = (section: 'stack', subField: 'hardware' | 'software' | 'aiModels', itemToRemove: string) => {
+  const removeTag = (subField: 'hardware' | 'software' | 'aiModels', itemToRemove: string) => {
     if (!data) return;
     
-    const currentArray = data[section][subField] || [];
+    const currentArray = data.stack[subField] || [];
     const newArray = currentArray.filter((i: string) => i !== itemToRemove);
     
     setData({
       ...data,
-      [section]: {
-        ...data[section],
+      stack: {
+        ...data.stack,
         [subField]: newArray
       }
     });
   };
 
-  const addTag = (section: 'stack', subField: 'hardware' | 'software' | 'aiModels') => {
+  const addTag = (subField: 'hardware' | 'software' | 'aiModels') => {
     const newVal = prompt(`Add new ${subField.slice(0, -1)}:`);
     if (!newVal || !data) return;
 
-    const currentArray = data[section][subField] || [];
+    const currentArray = data.stack[subField] || [];
     
     setData({
       ...data,
-      [section]: {
-        ...data[section],
+      stack: {
+        ...data.stack,
         [subField]: [...currentArray, newVal]
       }
     });
@@ -92,33 +92,33 @@ export default function ReviewPage() {
 
   // --- SUBMISSION HANDLER ---
   const handleFinalize = async () => {
+    if (!data) return;
     setIsSaving(true);
-    alert("Saving profile... (Next step: implement createCreatorAction to save to Firestore)");
-    // try {
-    //   // Call the Server Action to write to Firestore
-    //   const result = await createCreatorAction(data);
+    try {
+      // Call the Server Action to write to Firestore
+      const result = await createCreatorAction(data);
       
-    //   if (result.success) {
-    //     // Clear draft and go to dashboard
-    //     localStorage.removeItem('onboarding_draft');
-    //     router.push('/dashboard'); 
-    //   } else {
-    //     alert("Save failed: " + result.error);
-    //   }
-    // } catch (e) {
-    //   console.error(e);
-    //   alert("System Error");
-    // } finally {
-    //   setIsSaving(false);
-    // }
-    setIsSaving(false);
+      if (result.success) {
+        // Clear draft and go to dashboard
+        localStorage.removeItem('onboarding_draft');
+        // We'll create the dashboard later. For now, go to the homepage.
+        router.push('/'); 
+      } else {
+        alert("Save failed: " + result.error);
+      }
+    } catch (e) {
+      console.error(e);
+      alert("System Error");
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   return (
     <div className="min-h-screen bg-black text-white p-6 md:p-12">
       <div className="max-w-4xl mx-auto space-y-8">
         
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold text-amber-500">Review & Signal Check</h1>
             <p className="text-zinc-400">Confirm the extracted data before broadcasting.</p>
@@ -126,9 +126,9 @@ export default function ReviewPage() {
           <Button 
             onClick={handleFinalize} 
             disabled={isSaving}
-            className="bg-green-600 hover:bg-green-700 text-lg px-8 py-6 h-auto"
+            className="bg-green-600 hover:bg-green-700 text-lg px-8 py-6 h-auto w-full sm:w-auto"
           >
-            {isSaving ? 'Establishing Uplink...' : 'Initialize Profile'} <ArrowRight className="ml-2" />
+            {isSaving ? <><Loader2 className="w-5 h-5 mr-2 animate-spin" />Establishing Uplink...</> : <>Initialize Profile <ArrowRight className="ml-2" /></>}
           </Button>
         </div>
 
@@ -184,14 +184,14 @@ export default function ReviewPage() {
                 {data.stack.hardware?.map((item, i) => (
                   <Badge key={i} variant="outline" className="pl-3 pr-1 py-1 border-zinc-700 text-zinc-300">
                     {item}
-                    <button onClick={() => removeTag('stack', 'hardware', item)} className="ml-2 hover:text-red-500">
+                    <button onClick={() => removeTag('hardware', item)} className="ml-2 hover:text-red-500">
                       <X className="w-3 h-3" />
                     </button>
                   </Badge>
                 ))}
                 <Button 
                   variant="ghost" size="sm" 
-                  onClick={() => addTag('stack', 'hardware')}
+                  onClick={() => addTag('hardware')}
                   className="h-7 text-xs border border-dashed border-zinc-700 text-zinc-500"
                 >
                   <Plus className="w-3 h-3 mr-1" /> Add
@@ -208,14 +208,14 @@ export default function ReviewPage() {
                 {data.stack.software?.map((item, i) => (
                   <Badge key={i} variant="outline" className="pl-3 pr-1 py-1 border-blue-900/50 bg-blue-950/20 text-blue-200">
                     {item}
-                    <button onClick={() => removeTag('stack', 'software', item)} className="ml-2 hover:text-red-500">
+                    <button onClick={() => removeTag('software', item)} className="ml-2 hover:text-red-500">
                       <X className="w-3 h-3" />
                     </button>
                   </Badge>
                 ))}
                 <Button 
                   variant="ghost" size="sm" 
-                  onClick={() => addTag('stack', 'software')}
+                  onClick={() => addTag('software')}
                   className="h-7 text-xs border border-dashed border-zinc-700 text-zinc-500"
                 >
                   <Plus className="w-3 h-3 mr-1" /> Add
@@ -232,14 +232,14 @@ export default function ReviewPage() {
                 {data.stack.aiModels?.map((item, i) => (
                   <Badge key={i} variant="outline" className="pl-3 pr-1 py-1 border-purple-900/50 bg-purple-950/20 text-purple-200">
                     {item}
-                    <button onClick={() => removeTag('stack', 'aiModels', item)} className="ml-2 hover:text-red-500">
+                    <button onClick={() => removeTag('aiModels', item)} className="ml-2 hover:text-red-500">
                       <X className="w-3 h-3" />
                     </button>
                   </Badge>
                 ))}
                 <Button 
                   variant="ghost" size="sm" 
-                  onClick={() => addTag('stack', 'aiModels')}
+                  onClick={() => addTag('aiModels')}
                   className="h-7 text-xs border border-dashed border-zinc-700 text-zinc-500"
                 >
                   <Plus className="w-3 h-3 mr-1" /> Add
@@ -258,9 +258,8 @@ export default function ReviewPage() {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            {data.portfolio?.map((item, i) => (
+            {data.portfolio?.length > 0 ? data.portfolio.map((item, i) => (
               <div key={i} className="flex items-start gap-4 p-4 bg-black/40 rounded-lg border border-zinc-800">
-                {/* Fake Thumbnail if none exists */}
                 <div className="w-24 h-16 bg-zinc-800 rounded flex-shrink-0 flex items-center justify-center text-xs text-zinc-600">
                   {item.title ? item.title.substring(0,3) : 'N/A'}
                 </div>
@@ -288,7 +287,7 @@ export default function ReviewPage() {
                   </div>
                 </div>
               </div>
-            ))}
+            )) : <p className="text-zinc-400 text-center">No portfolio items were recovered.</p>}
              <p className="text-xs text-zinc-500 text-center pt-2">
                *You can add more recent projects later from your Dashboard.
              </p>
@@ -299,5 +298,3 @@ export default function ReviewPage() {
     </div>
   );
 }
-
-    

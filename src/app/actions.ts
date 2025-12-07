@@ -80,20 +80,19 @@ export async function extractProfileAction(inputUrl: string, mode: 'LIVE' | 'LEG
 
 /**
  * Server Action: Saves the finalized creator profile to Firestore.
- * This should be called from the "Review" page.
- * NOTE: This assumes you have Firebase Auth set up to get a UID. For now, we'll proceed without it.
+ * This is called from the "Review" page.
  */
 export async function createCreatorAction(creatorData: Creator): Promise<{ success: boolean; creatorId?: string; error?: string; }> {
     try {
         console.log("📝 Attempting to save creator profile to Firestore...");
         
-        // In a real app, you would get the user's UID from their session.
-        // For now, we're passing the whole object to a function that can handle it.
+        // The addFilmmakers function handles adding single or multiple documents
+        // and checks for duplicates. We'll wrap our single object in an array.
         await addFilmmakers([creatorData]);
 
         console.log(`✅ Successfully saved profile for: ${creatorData.identity.displayName}`);
         
-        // This is a simplified response. In a real app, you might return the document ID.
+        // In a real app, you might return the document ID from addFilmmakers
         return {
             success: true,
         };
@@ -107,6 +106,7 @@ export async function createCreatorAction(creatorData: Creator): Promise<{ succe
         };
     }
 }
+
 
 /**
  * Deprecated crawl action, use extractProfileAction instead.
@@ -131,5 +131,3 @@ export async function crawlFilmmakersAction(
     throw new Error("Failed to crawl the website. The AI model might have had trouble extracting the data.");
   }
 }
-
-    

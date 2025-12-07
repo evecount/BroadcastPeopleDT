@@ -23,13 +23,13 @@ export const WorkStatusEnum = z.enum([
 // This is the most valuable part of your database.
 // It allows queries like: "Find me an Editor who uses Premiere AND After Effects"
 const StackSchema = z.object({
-  hardware: z.array(z.string()).default([]), 
+  hardware: z.array(z.string()).default([]).optional(), 
   // e.g., ["Sony FX6", "Mac Studio", "Wacom Intuos"]
   
-  software: z.array(z.string()).default([]), 
+  software: z.array(z.string()).default([]).optional(), 
   // e.g., ["DaVinci Resolve", "Blender", "Unreal Engine 5"]
   
-  aiModels: z.array(z.string()).default([]), 
+  aiModels: z.array(z.string()).default([]).optional(), 
   // e.g., ["Midjourney v6", "Runway Gen-3", "Claude 3.5"]
 });
 
@@ -38,11 +38,11 @@ const PortfolioItemSchema = z.object({
   id: z.string().uuid().optional(), // Made optional as it may not exist for recovered data
   title: z.string().min(1, "Title is required"),
   thumbnailUrl: z.string().url().optional(), // Made optional
-  linkUrl: z.string().url(), // Vimeo, YouTube, GitHub, ArtStation
+  linkUrl: z.string().url().optional(), // Vimeo, YouTube, GitHub, ArtStation
   
   // Critical: What exactly did you do?
   // "I didn't just 'make' it, I did the Prompt Engineering and the Color Grade"
-  rolesPerformed: z.array(z.string()), 
+  rolesPerformed: z.array(z.string()).optional(), 
   
   // Verification System
   verifiedByOwner: z.boolean().default(false),
@@ -62,11 +62,11 @@ export const CreatorSchema = z.object({
 
   // The "Magnet" - What defines them professionally
   professional: z.object({
-    primaryRole: z.string(), // e.g., "Director of Photography"
-    secondaryRoles: z.array(z.string()), // e.g., ["Drone Pilot", "Editor"]
-    category: RoleCategoryEnum, 
+    primaryRole: z.string().optional(), // e.g., "Director of Photography"
+    secondaryRoles: z.array(z.string()).optional(), // e.g., ["Drone Pilot", "Editor"]
+    category: RoleCategoryEnum.optional(), 
     yearsExperience: z.number().min(0).optional(),
-    workStatus: WorkStatusEnum,
+    workStatus: WorkStatusEnum.optional(),
   }),
 
   // The Searchable "Stack"
@@ -81,7 +81,7 @@ export const CreatorSchema = z.object({
   }).optional(),
 
   // The Evidence
-  portfolio: z.array(PortfolioItemSchema).default([]),
+  portfolio: z.array(PortfolioItemSchema).default([]).optional(),
   portfolioLinks: z.array(z.string().url()).optional(), // For simple link extraction
 });
 
