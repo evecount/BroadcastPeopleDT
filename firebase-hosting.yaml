@@ -7,7 +7,6 @@ serviceAccount: firebase-app-hosting-compute@${FIREBASE_PROJECT_ID}.iam.gservice
 
 # The build process configuration.
 # This specifies the command to run to build your Next.js application.
-# The 'npm run build' command is standard for Next.js projects.
 # The 'env' section here makes the specified secrets available during the build.
 buildConfig:
   buildCommand: npm run build
