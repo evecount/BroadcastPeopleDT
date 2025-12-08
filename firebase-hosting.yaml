@@ -9,48 +9,9 @@ serviceAccount: firebase-app-hosting-compute@${FIREBASE_PROJECT_ID}.iam.gservice
 buildConfig:
   # The command to build your application.
   buildCommand: npm run build
-  # Environment variables to be made available during the build.
-  # These are securely sourced from Google Secret Manager.
-  env:
-    - variable: NEXT_PUBLIC_FIREBASE_API_KEY
-      secret: NEXT_PUBLIC_FIREBASE_API_KEY
-    - variable: NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
-      secret: NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
-    - variable: NEXT_PUBLIC_FIREBASE_PROJECT_ID
-      secret: NEXT_PUBLIC_FIREBASE_PROJECT_ID
-    - variable: NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
-      secret: NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
-    - variable: NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
-      secret: NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
-    - variable: NEXT_PUBLIC_FIREBASE_APP_ID
-      secret: NEXT_PUBLIC_FIREBASE_APP_ID
-    - variable: GOOGLE_API_KEY
-      secret: GOOGLE_API_KEY # Also needed for Genkit during build
-    - variable: GOOGLE_CUSTOM_SEARCH_ENGINE_ID
-      secret: GOOGLE_CUSTOM_SEARCH_ENGINE_ID # Also needed for Genkit during build
 
 # The runtime configuration.
 runConfig:
   # Increase this value to automatically spin up more instances
   # in response to increased traffic.
   maxInstances: 2
-  
-# Pin environment variables to the backend for runtime.
-# This is a security best practice.
-env:
-  - variable: GOOGLE_API_KEY
-    secret: GOOGLE_API_KEY
-  - variable: GOOGLE_CUSTOM_SEARCH_ENGINE_ID
-    secret: GOOGLE_CUSTOM_SEARCH_ENGINE_ID
-  - variable: NEXT_PUBLIC_FIREBASE_API_KEY
-    secret: NEXT_PUBLIC_FIREBASE_API_KEY
-  - variable: NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
-    secret: NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
-  - variable: NEXT_PUBLIC_FIREBASE_PROJECT_ID
-    secret: NEXT_PUBLIC_FIREBASE_PROJECT_ID
-  - variable: NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
-    secret: NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
-  - variable: NEXT_PUBLIC_FIREBAsE_MESSAGING_SENDER_ID
-    secret: NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
-  - variable: NEXT_PUBLIC_FIREBASE_APP_ID
-    secret: NEXT_PUBLIC_FIREBASE_APP_ID
