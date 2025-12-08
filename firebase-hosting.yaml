@@ -6,14 +6,10 @@
 serviceAccount: firebase-app-hosting-compute@${FIREBASE_PROJECT_ID}.iam.gserviceaccount.com
 
 # The build process configuration.
-buildConfig:
-  # The command to build your application.
-  buildCommand: npm run build
+buildCommand: npm run build
 
 # The runtime configuration.
 runConfig:
-  # Increase this value to automatically spin up more instances
-  # in response to increased traffic.
   maxInstances: 2
 
 # Environment variables for the backend.
