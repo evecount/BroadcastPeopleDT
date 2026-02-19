@@ -15,27 +15,27 @@ export function Header() {
             </span>
           </Link>
           
-          <nav className="flex items-center gap-4">
-            <div className="hidden lg:flex items-center gap-2 mr-4 px-3 py-1 border border-primary/20 bg-primary/5 rounded-none">
-              <Radio className="w-3 h-3 text-primary animate-pulse" />
-              <span className="text-[10px] font-mono text-primary uppercase tracking-[0.2em]">Uplink: Active</span>
+          <nav className="flex items-center gap-6">
+            <div className="hidden lg:flex items-center gap-3 mr-4 px-4 py-1.5 border border-primary/20 bg-primary/5 rounded-none">
+              <Radio className="w-4 h-4 text-primary animate-pulse" />
+              <span className="text-xs font-mono text-primary uppercase tracking-[0.2em]">Uplink: Active</span>
             </div>
             
-            <Button variant="ghost" asChild className="font-mono text-[10px] uppercase tracking-[0.3em] hover:text-primary rounded-none">
+            <Button variant="ghost" asChild className="font-mono text-xs uppercase tracking-[0.3em] hover:text-primary rounded-none">
               <Link href="/protocol">
-                <Terminal className="w-3 h-3 mr-2" /> Protocol
+                <Terminal className="w-4 h-4 mr-2" /> Protocol
               </Link>
             </Button>
             
-            <Button variant="ghost" asChild className="font-mono text-[10px] uppercase tracking-[0.3em] hover:text-primary rounded-none">
+            <Button variant="ghost" asChild className="font-mono text-xs uppercase tracking-[0.3em] hover:text-primary rounded-none">
               <Link href="/creators">
-                <Binary className="w-3 h-3 mr-2" /> Models
+                <Binary className="w-4 h-4 mr-2" /> Models
               </Link>
             </Button>
             
-            <Button asChild className="rounded-none font-black italic uppercase text-[10px] tracking-[0.2em] px-6 h-10 bg-primary text-black hover:bg-white transition-all duration-300">
+            <Button asChild className="rounded-none font-black italic uppercase text-xs tracking-[0.2em] px-8 h-12 bg-primary text-black hover:bg-white transition-all duration-300">
               <Link href="/onboarding">
-                <Shield className="w-3 h-3 mr-2" /> Initialize
+                <Shield className="w-4 h-4 mr-2" /> Initialize
               </Link>
             </Button>
           </nav>

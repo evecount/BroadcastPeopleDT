@@ -20,39 +20,39 @@ function ModelCard({ model }: { model: Model & { id: string } }) {
   return (
     <Link href={`/creators/${model.id}`} className="block group">
       <Card className="bg-zinc-900/40 border-zinc-800 hover:border-primary/50 transition-all duration-300 rounded-none overflow-hidden h-full flex flex-col group relative">
-        <div className="absolute top-0 right-0 w-20 h-20 bg-primary/5 -rotate-45 translate-x-10 -translate-y-10" />
-        <CardHeader className="grid md:grid-cols-[140px_1fr] gap-10 items-start p-10">
-          <div className="relative w-[140px] h-[140px] border border-primary/20 p-1 bg-black shrink-0 overflow-hidden">
+        <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 -rotate-45 translate-x-12 -translate-y-12" />
+        <CardHeader className="grid md:grid-cols-[180px_1fr] gap-12 items-start p-10 md:p-14">
+          <div className="relative w-[180px] h-[180px] border border-primary/20 p-1.5 bg-black shrink-0 overflow-hidden shadow-xl">
             <Image
-              src={model.identity.avatarUrl || `https://i.pravatar.cc/150?u=${model.id}`}
+              src={model.identity.avatarUrl || `https://i.pravatar.cc/180?u=${model.id}`}
               alt=""
               fill
               className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
-              sizes="140px"
+              sizes="180px"
             />
           </div>
-          <div className="min-w-0 space-y-4">
-            <div className="flex items-center gap-4">
-              <span className="text-xs font-mono text-primary/60 tracking-[0.4em] uppercase">Model: {model.id.substring(0, 8)}</span>
+          <div className="min-w-0 space-y-6">
+            <div className="flex items-center gap-6">
+              <span className="text-sm font-mono text-primary/60 tracking-[0.4em] uppercase">Model: {model.id.substring(0, 8)}</span>
               {model.professional.trainingPotential && (
-                <Badge className="bg-primary/10 text-primary border-primary/20 text-[11px] rounded-none uppercase tracking-widest py-1 px-3">HIGH POTENTIAL</Badge>
+                <Badge className="bg-primary/10 text-primary border-primary/20 text-xs rounded-none uppercase tracking-widest py-1.5 px-4 font-black">HIGH POTENTIAL</Badge>
               )}
             </div>
-            <CardTitle className="text-4xl italic font-black uppercase tracking-tighter text-white group-hover:text-primary transition-colors">{model.identity.displayName}</CardTitle>
-            <div className="flex items-center gap-3 text-sm text-zinc-500 font-mono uppercase tracking-tight">
-              <MapPin className="w-4 h-4 text-primary" /> {model.identity.location || 'Unknown Node'}
+            <CardTitle className="text-5xl md:text-6xl italic font-black uppercase tracking-tighter text-white group-hover:text-primary transition-colors leading-none">{model.identity.displayName}</CardTitle>
+            <div className="flex items-center gap-4 text-base text-zinc-500 font-mono uppercase tracking-tight">
+              <MapPin className="w-5 h-5 text-primary" /> {model.identity.location || 'Unknown Node'}
             </div>
-            <p className="text-base text-zinc-400 font-mono uppercase leading-relaxed line-clamp-2 max-w-2xl">{model.identity.bio}</p>
+            <p className="text-lg text-zinc-400 font-mono uppercase leading-relaxed line-clamp-2 max-w-3xl">{model.identity.bio}</p>
           </div>
         </CardHeader>
         
-        <CardContent className="px-10 pb-10 mt-auto">
-          <div className="flex flex-wrap gap-3 items-center">
-            <Cpu className="w-5 h-5 text-primary mr-3" />
+        <CardContent className="px-10 md:px-14 pb-14 mt-auto">
+          <div className="flex flex-wrap gap-4 items-center">
+            <Cpu className="w-6 h-6 text-primary mr-4" />
             {featuredMetrics.map(metric => (
-              <Badge key={metric} variant="outline" className="rounded-none border-zinc-800 bg-zinc-950 text-zinc-500 text-xs uppercase font-mono py-1.5 px-4">{metric}</Badge>
+              <Badge key={metric} variant="outline" className="rounded-none border-zinc-800 bg-zinc-950 text-zinc-500 text-xs uppercase font-mono py-2 px-6">{metric}</Badge>
             ))}
-             <ArrowUpRight className="ml-auto w-6 h-6 text-primary opacity-0 group-hover:opacity-100 transition-opacity" />
+             <ArrowUpRight className="ml-auto w-8 h-8 text-primary opacity-0 group-hover:opacity-100 transition-opacity" />
           </div>
         </CardContent>
       </Card>
@@ -62,15 +62,15 @@ function ModelCard({ model }: { model: Model & { id: string } }) {
 
 function LoadingSkeleton() {
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       {[...Array(3)].map((_, i) => (
-        <Card key={i} className="bg-zinc-900/40 border-zinc-800 rounded-none h-64">
-          <div className="p-10 flex gap-10">
-            <Skeleton className="w-[140px] h-[140px] bg-zinc-800 rounded-none" />
-            <div className="flex-1 space-y-6">
-              <Skeleton className="h-6 w-48 bg-zinc-800" />
-              <Skeleton className="h-12 w-96 bg-zinc-800" />
-              <Skeleton className="h-6 w-full bg-zinc-800" />
+        <Card key={i} className="bg-zinc-900/40 border-zinc-800 rounded-none h-80">
+          <div className="p-14 flex gap-12">
+            <Skeleton className="w-[180px] h-[180px] bg-zinc-800 rounded-none" />
+            <div className="flex-1 space-y-8">
+              <Skeleton className="h-8 w-64 bg-zinc-800" />
+              <Skeleton className="h-16 w-full bg-zinc-800" />
+              <Skeleton className="h-8 w-full bg-zinc-800" />
             </div>
           </div>
         </Card>
@@ -90,17 +90,17 @@ export default function ModelsPage() {
   const { data: models, isLoading, error } = useCollection<Model>(modelsQuery);
 
   return (
-    <div className="min-h-screen bg-background matrix-grid selection:bg-primary/30 py-24 px-6">
+    <div className="min-h-screen bg-background matrix-grid selection:bg-primary/30 py-32 px-6">
       <div className="max-w-6xl mx-auto">
-        <div className="mb-20 border-l-4 border-primary pl-10 py-6">
-          <div className="flex items-center gap-4 text-primary mb-6 animate-pulse">
-            <Activity className="w-5 h-5" />
-            <span className="text-sm font-mono uppercase tracking-[0.5em]">Model Registry // Uplink Stable</span>
+        <div className="mb-24 border-l-4 border-primary pl-12 py-8">
+          <div className="flex items-center gap-6 text-primary mb-8 animate-pulse">
+            <Activity className="w-6 h-6" />
+            <span className="text-base font-mono uppercase tracking-[0.5em]">Model Registry // Uplink Stable</span>
           </div>
           <h1 className="text-7xl md:text-9xl font-black italic uppercase tracking-tighter text-white leading-none">
             Model <span className="text-primary">Directory</span>
           </h1>
-          <p className="max-w-3xl text-xl text-zinc-500 font-mono uppercase tracking-tight mt-10 leading-relaxed">
+          <p className="max-w-4xl text-2xl text-zinc-500 font-mono uppercase tracking-tight mt-12 leading-relaxed">
             Quantified expert models broadcasting high-fidelity professional signals for expert AI model synchronization.
           </p>
         </div>
@@ -108,24 +108,24 @@ export default function ModelsPage() {
         {isLoading && <LoadingSkeleton />}
 
         {error && (
-          <div className="p-16 border border-destructive/20 bg-destructive/5 text-center">
-            <ServerCrash className="w-16 h-16 mx-auto text-destructive" />
-            <h3 className="mt-6 text-2xl font-black italic uppercase text-destructive">Signal Lost</h3>
-            <p className="text-destructive/60 font-mono text-sm uppercase mt-3">Could not retrieve model data from the network.</p>
-            <p className="text-xs text-destructive/40 mt-10 font-mono">{error.message}</p>
+          <div className="p-20 border border-destructive/20 bg-destructive/5 text-center">
+            <ServerCrash className="w-20 h-20 mx-auto text-destructive" />
+            <h3 className="mt-8 text-3xl font-black italic uppercase text-destructive">Signal Lost</h3>
+            <p className="text-destructive/60 font-mono text-base uppercase mt-4">Could not retrieve model data from the network.</p>
+            <p className="text-sm text-destructive/40 mt-12 font-mono">{error.message}</p>
           </div>
         )}
 
         {!isLoading && !error && (
-          <div className="space-y-10">
+          <div className="space-y-12">
             {models && models.length > 0 ? (
               models.map((model) => (
                 <ModelCard key={model.id} model={model} />
               ))
             ) : (
-               <div className="p-24 border border-zinc-800 bg-zinc-900/40 text-center">
-                  <p className="text-zinc-500 font-mono text-2xl uppercase">No models currently broadcasting.</p>
-                  <Button asChild variant="link" className="mt-8 text-primary font-black italic uppercase tracking-widest text-sm">
+               <div className="p-32 border border-zinc-800 bg-zinc-900/40 text-center">
+                  <p className="text-zinc-500 font-mono text-3xl uppercase">No models currently broadcasting.</p>
+                  <Button asChild variant="link" className="mt-10 text-primary font-black italic uppercase tracking-widest text-base">
                       <Link href="/onboarding">Initialize First Signal -></Link>
                   </Button>
               </div>
