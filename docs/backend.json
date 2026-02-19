@@ -30,7 +30,8 @@
           "properties": {
             "role": { "type": "string" },
             "category": { "type": "string", "enum": ["LOGIC_FLOW", "VISUAL_SYNTH", "QUANT_OPS", "BIO_STRAT"] },
-            "status": { "type": "string", "enum": ["STREAMING", "DORMANT", "OVERLOADED"] }
+            "status": { "type": "string", "enum": ["STREAMING", "DORMANT", "OVERLOADED"] },
+            "trainingPotential": { "type": "boolean", "description": "Viability for training expert AI models." }
           }
         },
         "uid": { "type": "string", "description": "Firebase Auth user ID."}

@@ -13,7 +13,7 @@ export function Header() {
               <Activity className="w-6 h-6" />
             </div>
             <span className="font-headline text-2xl font-black italic tracking-tighter uppercase hidden sm:block">
-              Human <span className="text-primary">Matrix</span>
+              Broadcast <span className="text-primary">People</span>
             </span>
           </Link>
           
