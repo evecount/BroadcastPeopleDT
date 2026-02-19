@@ -1,11 +1,9 @@
-
 'use server';
 
 import { quantifyModel } from '@/ai/flows/quantify-model-flow';
 import { getWaybackSnapshot } from '@/lib/utils/wayback';
 import { z } from 'zod';
 import type { Model } from '@/lib/schemas/model';
-import { doc, setDoc } from 'firebase/firestore';
 import { getFirebaseAdmin } from '@/lib/firebase/admin';
 
 const UrlCheckSchema = z.object({
@@ -35,14 +33,16 @@ export async function checkWaybackAction(input: { url: string }) {
  */
 export async function extractProfileAction(
     input: { url?: string, name?: string }, 
-    mode: 'LIVE' | 'LEGACY' | 'DETECTIVE'
+    mode: 'TEXT' | 'AUDIO' | 'VIDEO'
 ): Promise<{ success: boolean; data?: Model; error?: string; }> {
   try {
     const { url, name } = input;
-    if (!url && !name) throw new Error("A URL or Name is required");
+    if (!url && !name) throw new Error("A source feed (URL) or Identity is required");
 
-    console.log(`🚀 Quantifying Model. Mode: ${mode}`);
+    console.log(`🚀 Ingesting Modality: ${mode}`);
 
+    // We map our UI modalities to the internal quantifier logic
+    // but pass the modality as a hint to the AI flow
     const extractedData = await quantifyModel({
       url: url,
       name: name,
@@ -56,7 +56,7 @@ export async function extractProfileAction(
 
   } catch (error) {
     console.error("❌ Quantification Failed:", error);
-    return { success: false, error: "AI failed to quantify model data." };
+    return { success: false, error: "AI failed to quantify model signals." };
   }
 }
 
