@@ -1,4 +1,3 @@
-
 import type { Metadata } from 'next';
 import './globals.css';
 import { cn } from '@/lib/utils';
@@ -8,8 +7,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { FirebaseClientProvider } from '@/firebase';
 
 export const metadata: Metadata = {
-  title: 'Broadcast People: The Intent-Based Network',
-  description: 'Connect with creators based on the tools they use and what they are building right now.',
+  title: 'Broadcast People | Quantify Your Expertise',
+  description: 'Broadcast your specialized domain knowledge as high-fidelity data. Train expert models and capitalize on your unique human metrics.',
 };
 
 export default function RootLayout({

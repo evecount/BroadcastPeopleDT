@@ -1,10 +1,9 @@
-
 'use server';
 /**
- * @fileOverview The "Subject Quantifier" AI Agent.
+ * @fileOverview The "Broadcast Quantifier" AI Agent.
  * 
  * Replaces the digital archaeologist. Its mission is to scrape professional history 
- * and convert it into quantified human metrics suitable for the Human Matrix.
+ * and convert it into quantified signals.
  * 
  * Specifically looks for "Synthetic Training Potential" - can this human's 
  * domain expertise be used to train specialized LLMs or expert agents?
@@ -13,11 +12,10 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 import { Subject, SubjectSchema } from '@/lib/schemas/subject';
-import { google } from 'googleapis';
 
 const QUANTIFIER_PROMPT = `
-You are a Matrix Data Analyst. Your goal is to quantify a human "Subject" based on their digital footprint.
-Do not write a generic bio. Extract high-density "Metrics".
+You are a Broadcast Data Analyst. Your goal is to quantify a human "Subject" based on their digital footprint and professional signal.
+Do not write a generic bio. Extract high-density "Metrics" that represent their specialized domain knowledge.
 
 ### 1. METRIC EXTRACTION
 - **COGNITIVE:** Software, frameworks, mental models (e.g., "Next.js", "Quantum Physics", "Game Design").
@@ -31,9 +29,9 @@ Do not write a generic bio. Extract high-density "Metrics".
 - **BIO_STRAT:** Educators, researchers, biologists.
 
 ### 3. SYNTHETIC TRAINING POTENTIAL
-This is the most critical metric. 
+This is the most critical metric for the network. 
 - If the subject has deep domain expertise (>5 years in a specialized field) or has published authoritative work, set \`trainingPotential\` to \`true\`. 
-- This indicates their brain data is valuable for training Expert AI Models.
+- This indicates their brain-data is valuable for training Expert AI Models.
 
 ### 4. OUTPUT FORMAT
 Return valid JSON matching the Subject schema. Be precise.
@@ -58,7 +56,7 @@ const quantifySubjectFlow = ai.defineFlow(
   async ({ url, name, mode }) => {
     // Implementation uses similar logic to previous crawler but with the updated prompt and schema
     // Placeholder content for demo purposes
-    let pageContent = `Simulation of data for ${name || url}... Deep expertise in Visual Synthesis detected.`;
+    let pageContent = `Simulation of data for ${name || url}... Deep expertise in domain mastery detected. Broadcasting signal.`;
 
     const {output} = await ai.generate({
       prompt: `${QUANTIFIER_PROMPT}\n\nContext:\n${pageContent}`,

@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -32,44 +31,44 @@ const MOCK_PULSES = [
   }
 ];
 
-export default function MatrixFeed() {
+export default function BroadcastHome() {
   return (
     <div className="min-h-screen bg-background matrix-grid">
       <section className="pt-24 pb-16 px-6 text-center border-b border-primary/10">
         <div className="max-w-4xl mx-auto space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-xs font-mono animate-pulse">
-            <Activity className="w-3 h-3" /> MATRIX UPLINK: STABLE
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-xs font-mono animate-pulse uppercase tracking-widest">
+            <Activity className="w-3 h-3" /> Broadcast Uplink: Stable
           </div>
           <h1 className="text-6xl md:text-8xl font-black italic uppercase tracking-tighter text-primary">
             Broadcast <span className="text-white">People</span>
           </h1>
           <p className="text-xl text-muted-foreground font-mono uppercase max-w-2xl mx-auto">
-            Quantifying human expertise as data. Train expert models. Monetize your specialized brain-data.
+            Broadcasting human domain expertise as high-fidelity data. Train expert AI. Capitalize on your specialized skills.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-8">
             <Button asChild size="lg" className="h-16 px-10 text-xl font-black italic rounded-none bg-primary hover:bg-white hover:text-black transition-all">
               <Link href="/onboarding">QUANTIFY SELF</Link>
             </Button>
             <Button asChild variant="outline" size="lg" className="h-16 px-10 text-xl font-black italic rounded-none border-primary text-primary hover:bg-primary/10 transition-all">
-              <Link href="/creators">SCAN SUBJECTS</Link>
+              <Link href="/creators">SCAN SIGNALS</Link>
             </Button>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-12 text-left">
             <Card className="bg-zinc-900/50 border border-zinc-800 rounded-none p-6">
               <BrainCircuit className="w-8 h-8 text-accent mb-4" />
-              <h3 className="font-bold uppercase mb-2">Expert Datasets</h3>
-              <p className="text-xs text-muted-foreground font-mono">Your years of domain mastery (Nuke, Unreal, Surgery, Physics) are quantified into high-fidelity datasets for specialized AI training.</p>
+              <h3 className="font-bold uppercase mb-2">Expert Signals</h3>
+              <p className="text-xs text-muted-foreground font-mono">Your specialized knowledge (Nuke, Unreal, Lab Ops) is quantified into high-fidelity datasets for expert model training.</p>
             </Card>
             <Card className="bg-zinc-900/50 border border-zinc-800 rounded-none p-6">
               <TrendingUp className="w-8 h-8 text-primary mb-4" />
-              <h3 className="font-bold uppercase mb-2">Monetize Signal</h3>
-              <p className="text-xs text-muted-foreground font-mono">Capitalize on your skills. By broadcasting your metrics, you enable companies to build expert agents powered by your unique human experience.</p>
+              <h3 className="font-bold uppercase mb-2">Monetize Intent</h3>
+              <p className="text-xs text-muted-foreground font-mono">Stop looking for jobs. Broadcast a signal specifying your exact tools and intent. Let the high-value projects find your metrics.</p>
             </Card>
             <Card className="bg-zinc-900/50 border border-zinc-800 rounded-none p-6">
               <Binary className="w-8 h-8 text-blue-500 mb-4" />
-              <h3 className="font-bold uppercase mb-2">Quantified Intent</h3>
-              <p className="text-xs text-muted-foreground font-mono">Skip the resume. Broadcast a "Pulse" specifying exactly what tools you use and what you want to build next. Precision collaboration.</p>
+              <h3 className="font-bold uppercase mb-2">High-Def Credits</h3>
+              <p className="text-xs text-muted-foreground font-mono">AI-powered recovery of your professional history. We turn dead portfolio sites into verified proof of domain mastery.</p>
             </Card>
           </div>
         </div>
