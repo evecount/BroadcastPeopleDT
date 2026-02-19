@@ -1,8 +1,9 @@
+
 'use client';
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import type { Subject } from '@/lib/schemas/subject';
+import type { Model } from '@/lib/schemas/model';
 import { 
   Card, CardContent, CardDescription, CardHeader, CardTitle 
 } from '@/components/ui/card';
@@ -11,17 +12,16 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
-import { Separator } from '@/components/ui/separator';
 import { 
-  X, Plus, Loader2, Cpu, Video, ArrowRight, Activity
+  X, Loader2, Cpu, ArrowRight, Activity
 } from 'lucide-react';
 
-import { saveSubjectAction } from '@/app/actions'; 
+import { saveModelAction } from '@/app/actions'; 
 import { useUser } from '@/firebase';
 
 export default function ReviewPage() {
   const router = useRouter();
-  const [data, setData] = useState<Subject | null>(null);
+  const [data, setData] = useState<Model | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const { user, isUserLoading } = useUser();
 
@@ -59,7 +59,7 @@ export default function ReviewPage() {
     );
   }
 
-  const updateIdentity = (field: keyof Subject['identity'], value: string) => {
+  const updateIdentity = (field: keyof Model['identity'], value: string) => {
     if (!data) return;
     setData({ 
       ...data, 
@@ -67,7 +67,7 @@ export default function ReviewPage() {
     });
   };
 
-  const removeMetric = (subField: keyof Subject['metrics'], itemToRemove: string) => {
+  const removeMetric = (subField: keyof Model['metrics'], itemToRemove: string) => {
     if (!data) return;
     const currentArray = data.metrics[subField] || [];
     const newArray = currentArray.filter((i: string) => i !== itemToRemove);
@@ -77,7 +77,7 @@ export default function ReviewPage() {
     });
   };
 
-  const addMetric = (subField: keyof Subject['metrics']) => {
+  const addMetric = (subField: keyof Model['metrics']) => {
     const newVal = window.prompt(`Add new ${subField} metric:`);
     if (!newVal || !data) return;
     const currentArray = data.metrics[subField] || [];
@@ -91,10 +91,10 @@ export default function ReviewPage() {
     if (!data || !user) return;
     setIsSaving(true);
     try {
-      const result = await saveSubjectAction(data, user.uid);
+      const result = await saveModelAction(data, user.uid);
       if (result.success) {
         localStorage.removeItem('onboarding_draft');
-        router.push(`/creators/${result.subjectId}`); 
+        router.push(`/creators/${result.modelId}`); 
       } else {
         alert("Sync failed: " + result.error);
       }
@@ -132,7 +132,7 @@ export default function ReviewPage() {
               </CardHeader>
               <CardContent className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <Label className="text-[10px] uppercase tracking-widest text-zinc-500">Subject Name</Label>
+                  <Label className="text-[10px] uppercase tracking-widest text-zinc-500">Model Name</Label>
                   <Input 
                     value={data.identity.displayName} 
                     onChange={(e) => updateIdentity('displayName', e.target.value)}

@@ -1,8 +1,9 @@
+
 'use client';
 
 import { doc } from 'firebase/firestore';
 import { useDoc, useFirestore, useMemoFirebase } from '@/firebase';
-import type { Subject } from '@/lib/schemas/subject';
+import type { Model } from '@/lib/schemas/model';
 import Image from 'next/image';
 import { notFound, useParams } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -38,11 +39,11 @@ export default function ModelPage() {
     const firestore = useFirestore();
 
     const modelRef = useMemoFirebase(
-      () => (firestore && id ? doc(firestore, 'subjects', id) : null),
+      () => (firestore && id ? doc(firestore, 'models', id) : null),
       [firestore, id]
     );
 
-    const { data: model, isLoading, error } = useDoc<Subject>(modelRef);
+    const { data: model, isLoading, error } = useDoc<Model>(modelRef);
 
     if (isLoading) return <ModelSkeleton />;
 

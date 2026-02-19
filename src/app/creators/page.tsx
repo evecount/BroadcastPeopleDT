@@ -1,8 +1,9 @@
+
 'use client';
 
 import { collection, query, orderBy } from 'firebase/firestore';
 import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
-import type { Subject } from '@/lib/schemas/subject';
+import type { Model } from '@/lib/schemas/model';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -11,7 +12,7 @@ import { MapPin, ServerCrash, Cpu, Activity, ArrowUpRight } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
 
-function ModelCard({ model }: { model: Subject & { id: string } }) {
+function ModelCard({ model }: { model: Model & { id: string } }) {
   const featuredMetrics = [
     ...(model.metrics?.cognitive?.slice(0, 2) || []),
     ...(model.metrics?.synthetic?.slice(0, 1) || [])
@@ -83,11 +84,11 @@ export default function ModelsPage() {
   const firestore = useFirestore();
   
   const modelsQuery = useMemoFirebase(
-    () => firestore ? query(collection(firestore, 'subjects'), orderBy('identity.displayName')) : null,
+    () => firestore ? query(collection(firestore, 'models'), orderBy('identity.displayName')) : null,
     [firestore]
   );
   
-  const { data: models, isLoading, error } = useCollection<Subject>(modelsQuery);
+  const { data: models, isLoading, error } = useCollection<Model>(modelsQuery);
 
   return (
     <div className="min-h-screen bg-background matrix-grid selection:bg-primary/30 py-20 px-6">
