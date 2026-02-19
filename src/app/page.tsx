@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -11,9 +10,10 @@ import {
   Zap, 
   Cpu, 
   Fingerprint, 
-  ShieldAlert,
   ArrowUpRight,
-  Loader2
+  Binary,
+  BrainCircuit,
+  TrendingUp
 } from 'lucide-react';
 
 const MOCK_PULSES = [
@@ -42,16 +42,34 @@ export default function MatrixFeed() {
           <h1 className="text-6xl md:text-8xl font-black italic uppercase tracking-tighter text-primary">
             Human <span className="text-white">Matrix</span>
           </h1>
-          <p className="text-xl text-muted-foreground font-mono uppercase">
-            Quantifying human potential. Broadcasting intent. Monetizing existence.
+          <p className="text-xl text-muted-foreground font-mono uppercase max-w-2xl mx-auto">
+            Quantifying human potential. Training expert models. Your expertise is the ultimate dataset.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-8">
             <Button asChild size="lg" className="h-16 px-10 text-xl font-black italic rounded-none bg-primary hover:bg-white hover:text-black transition-all">
-              <Link href="/onboarding">INITIALIZE UPLINK</Link>
+              <Link href="/onboarding">QUANTIFY SELF</Link>
             </Button>
             <Button asChild variant="outline" size="lg" className="h-16 px-10 text-xl font-black italic rounded-none border-primary text-primary hover:bg-primary/10 transition-all">
               <Link href="/creators">SCAN SUBJECTS</Link>
             </Button>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-12">
+            <div className="p-4 bg-zinc-900/50 border border-zinc-800 flex flex-col items-center gap-2">
+              <BrainCircuit className="w-8 h-8 text-accent" />
+              <span className="font-bold text-sm uppercase">Train Models</span>
+              <p className="text-xs text-muted-foreground">Expert brain data for specialized AI.</p>
+            </div>
+            <div className="p-4 bg-zinc-900/50 border border-zinc-800 flex flex-col items-center gap-2">
+              <TrendingUp className="w-8 h-8 text-primary" />
+              <span className="font-bold text-sm uppercase">Earn Metrics</span>
+              <p className="text-xs text-muted-foreground">Monetize your professional signal.</p>
+            </div>
+            <div className="p-4 bg-zinc-900/50 border border-zinc-800 flex flex-col items-center gap-2">
+              <Binary className="w-8 h-8 text-blue-500" />
+              <span className="font-bold text-sm uppercase">Quantify Intent</span>
+              <p className="text-xs text-muted-foreground">Broadcast high-fidelity requirements.</p>
+            </div>
           </div>
         </div>
       </section>

@@ -1,21 +1,16 @@
-
 'use server';
 
-import { crawlFilmmakerData } from '@/ai/flows/crawl-filmmaker-data';
+import { quantifySubject } from '@/ai/flows/crawl-filmmaker-data';
 import { getWaybackSnapshot } from '@/lib/utils/wayback';
 import { z } from 'zod';
-import type { Creator } from '@/lib/schemas/creator';
-import { getFirestore, doc, setDoc } from 'firebase/firestore';
+import type { Subject } from '@/lib/schemas/subject';
+import { doc, setDoc } from 'firebase/firestore';
 import { getFirebaseAdmin } from '@/lib/firebase/admin';
 
 const UrlCheckSchema = z.object({
   url: z.string().min(1, "URL is required").transform((val) => {
-    if (!val.startsWith('http') && !val.includes('.')) {
-        return val;
-    }
-    if (!val.startsWith('http')) {
-      return `https://` + val;
-    }
+    if (!val.startsWith('http') && !val.includes('.')) return val;
+    if (!val.startsWith('http')) return `https://` + val;
     return val;
   }),
 });
@@ -23,49 +18,28 @@ const UrlCheckSchema = z.object({
 export async function checkWaybackAction(input: { url: string }) {
   try {
     const { url } = UrlCheckSchema.parse(input);
-    
-    if (!url.includes('.')) {
-        return { 
-            success: false, 
-            error: "This doesn't look like a URL. The Time Machine searches for web addresses." 
-        };
-    }
-
     const archiveUrl = await getWaybackSnapshot(url);
-
     if (archiveUrl) {
-      return { 
-        success: true, 
-        archiveUrl: archiveUrl,
-        originalUrl: url 
-      };
+      return { success: true, archiveUrl, originalUrl: url };
     } else {
-      return { 
-        success: false, 
-        error: "No snapshot found in the archives." 
-      };
+      return { success: false, error: "No snapshot found in the archives." };
     }
   } catch (error) {
-    console.error("Wayback Action Error:", error);
-    const errorMessage = error instanceof z.ZodError ? error.errors.map(e => e.message).join(', ') : "Invalid URL format or API error.";
-    return { 
-      success: false, 
-      error: errorMessage 
-    };
+    return { success: false, error: "Invalid URL format or API error." };
   }
 }
 
-export async function extractProfileAction(
+export async function quantifySubjectAction(
     input: { url?: string, name?: string }, 
     mode: 'LIVE' | 'LEGACY' | 'DETECTIVE'
-): Promise<{ success: boolean; data?: Creator; error?: string; }> {
+): Promise<{ success: boolean; data?: Subject; error?: string; }> {
   try {
     const { url, name } = input;
     if (!url && !name) throw new Error("A URL or Name is required");
 
-    console.log(`🚀 Starting AI Extraction. Mode: ${mode}, Input:`, input);
+    console.log(`🚀 Quantifying Subject. Mode: ${mode}`);
 
-    const extractedData = await crawlFilmmakerData({
+    const extractedData = await quantifySubject({
       url: url,
       name: name,
       mode: mode, 
@@ -77,49 +51,27 @@ export async function extractProfileAction(
     };
 
   } catch (error) {
-    console.error("❌ AI Extraction Failed:", error);
-    const errorMessage = error instanceof Error ? error.message : "AI failed to parse the site. It might be too unstructured or blocked.";
-    return { 
-      success: false, 
-      error: errorMessage,
-    };
+    console.error("❌ Quantification Failed:", error);
+    return { success: false, error: "AI failed to quantify subject data." };
   }
 }
 
-export async function createCreatorAction(creatorData: Creator, userId: string): Promise<{ success: boolean; creatorId?: string; error?: string; }> {
+export async function saveSubjectAction(subjectData: Subject, userId: string): Promise<{ success: boolean; subjectId?: string; error?: string; }> {
     try {
-        if (!userId) {
-            throw new Error("User must be authenticated to create a profile.");
-        }
+        if (!userId) throw new Error("Authentication required.");
         
-        console.log(`📝 Attempting to save creator profile for UID: ${userId}`);
-
         const { db } = getFirebaseAdmin();
+        const subjectRef = doc(db, 'subjects', userId);
         
-        // Use the user's UID as the document ID in the 'creators' collection
-        const creatorRef = doc(db, 'creators', userId);
-        
-        // Add the UID to the data payload itself for rule validation
-        const finalData: Creator = {
-            ...creatorData,
+        const finalData: Subject = {
+            ...subjectData,
             uid: userId,
         };
 
-        await setDoc(creatorRef, finalData);
-
-        console.log(`✅ Successfully saved profile for: ${creatorData.identity.displayName} (UID: ${userId})`);
-        
-        return {
-            success: true,
-            creatorId: userId,
-        };
-
+        await setDoc(subjectRef, finalData);
+        return { success: true, subjectId: userId };
     } catch (error) {
         console.error("❌ Firestore Save Failed:", error);
-        const errorMessage = error instanceof Error ? error.message : "An unknown error occurred while saving the profile.";
-        return {
-            success: false,
-            error: errorMessage
-        };
+        return { success: false, error: "Failed to sync metrics with Matrix." };
     }
 }
