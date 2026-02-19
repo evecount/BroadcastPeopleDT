@@ -12,35 +12,50 @@ import {
   ShieldCheck,
   Zap,
   Layers,
-  Cpu
+  Cpu,
+  Target,
+  BarChart4
 } from 'lucide-react';
 import Link from 'next/link';
 
 const PARTNERSHIP_MODELS = [
   {
-    title: "Expert-in-the-Loop Validation",
-    description: "Connect with high-potential models to validate synthetic data and refine model reasoning in specialized domains like VFX, Bio-Strat, and Quantum Ops.",
+    title: "Expert-in-the-Loop (EITL)",
+    description: "Sync with top-tier models to validate synthetic datasets and provide expert RLHF for domain-specific models (VFX, Bio-Tech, Coding).",
     icon: BrainCircuit,
     color: "text-primary"
   },
   {
-    title: "High-Fidelity Dataset Access",
-    description: "License structured professional signals extracted from our global network of experts. Clean, verified, and modality-specific data for RLHF.",
+    title: "High-Fidelity Signal Licensing",
+    description: "License structured professional metrics for training foundational expert agents. Clean, verified, and modality-specific data streams.",
     icon: Database,
     color: "text-accent"
   },
   {
-    title: "Custom Node Recruitment",
-    description: "Need a specific expertise baseline? We use our Digital Archaeology engine to locate and quantify subjects with exact metric requirements.",
+    title: "Bespoke Node Recruitment",
+    description: "Seeking a specific expertise baseline? We use our Digital Archaeology engine to locate and quantify subjects with exact metric requirements.",
     icon: Search,
     color: "text-blue-500"
+  }
+];
+
+const CASE_STUDIES = [
+  {
+    industry: "Generative Video",
+    need: "High-density cinematography metrics to train motion consistency.",
+    result: "Deployed 50+ RED Cinema experts for frame-by-frame validation."
+  },
+  {
+    industry: "Specialized LLMs",
+    need: "Verification of proprietary software logic (Nuke, Unreal).",
+    result: "Structured 200+ developer workflows into training datasets."
   }
 ];
 
 export default function PartnershipsPage() {
   return (
     <div className="min-h-screen bg-background matrix-grid py-20 px-6">
-      <div className="max-w-6xl mx-auto space-y-20">
+      <div className="max-w-6xl mx-auto space-y-24">
         
         {/* HERO: The Data Solution */}
         <div className="max-w-4xl space-y-8">
@@ -51,11 +66,14 @@ export default function PartnershipsPage() {
             Fuel the <span className="text-primary">Expert</span> AI Era.
           </h1>
           <p className="text-xl text-zinc-500 font-mono uppercase tracking-tight leading-relaxed max-w-2xl">
-            Access the world's first repository of quantified human domain expertise. We provide high-fidelity data signals for the training of specialized expert models.
+            Acquire high-fidelity human expertise to train, validate, and refine specialized expert models. We bridge the gap between raw data and domain mastery.
           </p>
-          <div className="pt-6">
+          <div className="pt-6 flex flex-wrap gap-4">
             <Button size="lg" className="h-16 px-12 text-xl font-black italic rounded-none bg-primary text-black hover:bg-white transition-all">
-              REQUEST SYSTEM ACCESS
+              REQUEST DATA ACCESS
+            </Button>
+            <Button asChild variant="outline" size="lg" className="h-16 px-12 text-xl font-black italic rounded-none border-zinc-800 text-zinc-500 hover:text-white transition-all">
+              <Link href="/faq">VIEW PROTOCOLS</Link>
             </Button>
           </div>
         </div>
@@ -74,32 +92,32 @@ export default function PartnershipsPage() {
           ))}
         </div>
 
-        {/* SECTION: The Protocol Advantage */}
+        {/* SECTION: Competitive Advantage */}
         <div className="grid lg:grid-cols-2 gap-20 items-center border-t border-zinc-800 pt-20">
           <div className="space-y-8">
             <h2 className="text-4xl font-black italic uppercase text-white tracking-tighter">
-              Why Ingest Our <span className="text-primary">Signals</span>?
+              The Broadcast <span className="text-primary">Advantage</span>
             </h2>
-            <div className="space-y-6">
+            <div className="space-y-8">
               <div className="flex gap-6">
-                <ShieldCheck className="w-8 h-8 text-primary shrink-0" />
+                <Target className="w-8 h-8 text-primary shrink-0" />
+                <div className="space-y-1">
+                  <h4 className="text-sm font-bold uppercase text-white tracking-widest">Niche Signal Density</h4>
+                  <p className="text-xs font-mono text-zinc-500 uppercase leading-relaxed">Unlike general labeling pools (Scale, Appen), we specialize in high-stakes professional domain expertise. We don't identify dogs; we identify Nuke compositor logic.</p>
+                </div>
+              </div>
+              <div className="flex gap-6">
+                <BarChart4 className="w-8 h-8 text-primary shrink-0" />
                 <div className="space-y-1">
                   <h4 className="text-sm font-bold uppercase text-white tracking-widest">Verified Data Pedigree</h4>
-                  <p className="text-xs font-mono text-zinc-500 uppercase leading-relaxed">Our models are quantified via multi-modal verification. No low-fidelity noise—only expert-grade signal.</p>
+                  <p className="text-xs font-mono text-zinc-500 uppercase leading-relaxed">Every model in the Matrix is verified through our Digital Archaeology engine. We provide the proof-of-work history alongside the metrics.</p>
                 </div>
               </div>
               <div className="flex gap-6">
                 <Layers className="w-8 h-8 text-primary shrink-0" />
                 <div className="space-y-1">
                   <h4 className="text-sm font-bold uppercase text-white tracking-widest">Broadcasting Compatibility</h4>
-                  <p className="text-xs font-mono text-zinc-500 uppercase leading-relaxed">Data is structured using our proprietary broadcasting protocol, ensuring seamless integration with your RAG or RLHF pipelines.</p>
-                </div>
-              </div>
-              <div className="flex gap-6">
-                <Cpu className="w-8 h-8 text-primary shrink-0" />
-                <div className="space-y-1">
-                  <h4 className="text-sm font-bold uppercase text-white tracking-widest">Continuous Metric Sync</h4>
-                  <p className="text-xs font-mono text-zinc-500 uppercase leading-relaxed">Access live streams of active intent. Understand what tools and workflows are defining the frontier of mastery today.</p>
+                  <p className="text-xs font-mono text-zinc-500 uppercase leading-relaxed">Data is structured using our proprietary broadcasting protocol, ensuring it's ready for immediate ingestion into your training pipeline.</p>
                 </div>
               </div>
             </div>
@@ -109,17 +127,21 @@ export default function PartnershipsPage() {
             <div className="space-y-6 relative z-10">
               <div className="flex items-center gap-2">
                  <Badge className="bg-primary/10 text-primary border-primary/20 text-[10px] rounded-none px-3 uppercase tracking-widest font-black italic">
-                   B2B Inquiry
+                   B2B Inquiry Portal
                  </Badge>
               </div>
-              <h3 className="text-3xl font-black italic uppercase text-white tracking-tight">Initialize Partnership Sync</h3>
+              <h3 className="text-3xl font-black italic uppercase text-white tracking-tight">Sync With the Matrix</h3>
               <p className="text-xs font-mono text-zinc-400 uppercase leading-relaxed">
-                Provide your requirements and our Analyst Agents will identify the optimal model baseline for your project.
+                Define your expertise requirements and our agents will assemble a batch of quantified models for synchronization.
               </p>
-              <div className="space-y-4 pt-4">
+              <div className="space-y-6 pt-4">
                 <div className="space-y-1">
-                  <span className="text-[10px] font-mono text-primary uppercase">Project Domain</span>
-                  <div className="p-3 bg-black border border-zinc-800 text-zinc-500 text-xs font-mono">e.g., Computer Vision, LLM Fine-tuning...</div>
+                  <span className="text-[10px] font-mono text-primary uppercase">Training Domain</span>
+                  <div className="p-3 bg-black border border-zinc-800 text-zinc-500 text-xs font-mono">e.g., VFX, Bio-Informatics, Advanced Coding...</div>
+                </div>
+                <div className="space-y-1">
+                  <span className="text-[10px] font-mono text-primary uppercase">Modality Required</span>
+                  <div className="p-3 bg-black border border-zinc-800 text-zinc-500 text-xs font-mono">e.g., RLHF, Synthetic Data Validation...</div>
                 </div>
                 <Button className="w-full bg-primary text-black hover:bg-white h-12 font-black italic uppercase tracking-widest rounded-none">
                   INITIATE SYSTEM SYNC
@@ -127,6 +149,19 @@ export default function PartnershipsPage() {
               </div>
             </div>
           </Card>
+        </div>
+
+        {/* TESTIMONIALS / CASE STUDIES */}
+        <div className="grid md:grid-cols-2 gap-10 pt-10">
+          {CASE_STUDIES.map((study, i) => (
+            <div key={i} className="p-10 border border-zinc-800 bg-zinc-900/20 space-y-4">
+              <h4 className="text-xs font-black italic uppercase tracking-widest text-primary">Protocol Success: {study.industry}</h4>
+              <div className="space-y-2">
+                <p className="text-sm text-white font-bold uppercase">Need: {study.need}</p>
+                <p className="text-xs font-mono text-zinc-500 uppercase">Result: {study.result}</p>
+              </div>
+            </div>
+          ))}
         </div>
 
       </div>
