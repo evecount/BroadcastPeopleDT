@@ -10,7 +10,24 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 import { Model, ModelSchema } from '@/lib/schemas/model';
 
-const QUANTIFIER_PROMPT = `
+const QuantifyModelInputSchema = z.object({
+  url: z.string().optional(),
+  name: z.string().optional(),
+  mode: z.enum(['TEXT', 'AUDIO', 'VIDEO']).default('TEXT'),
+});
+
+export type QuantifyModelInput = z.infer<typeof QuantifyModelInputSchema>;
+
+const quantifyPrompt = ai.definePrompt({
+  name: 'quantifyModelPrompt',
+  input: {
+    schema: z.object({
+      mode: z.string(),
+      contextSignal: z.string(),
+    }),
+  },
+  output: { schema: ModelSchema },
+  prompt: `
 You are a Broadcast Data Analyst. Your goal is to quantify a human "Model" based on a provided data feed (TEXT, AUDIO, or VIDEO).
 
 Do not write a generic bio. Your output must be high-density, analytical metrics.
@@ -36,15 +53,13 @@ Set \`trainingPotential\` to \`true\` if the source indicates verifiable deep do
 
 ### 4. OUTPUT PROTOCOL
 Return strictly formatted JSON matching the Model schema.
-`;
 
-const QuantifyModelInputSchema = z.object({
-  url: z.string().optional(),
-  name: z.string().optional(),
-  mode: z.enum(['TEXT', 'AUDIO', 'VIDEO']).default('TEXT'),
+### DATA FEED CONTEXT:
+{{{contextSignal}}}
+`,
 });
 
-export async function quantifyModel(input: z.infer<typeof QuantifyModelInputSchema>): Promise<Model> {
+export async function quantifyModel(input: QuantifyModelInput): Promise<Model> {
   return quantifyModelFlow(input);
 }
 
@@ -55,16 +70,9 @@ const quantifyModelFlow = ai.defineFlow(
     outputSchema: ModelSchema,
   },
   async ({ url, name, mode }) => {
-    // Placeholder logic for signal simulation
-    let contextSignal = `Uplink established for ${mode} feed at ${url || name}...`;
+    const contextSignal = `Uplink established for ${mode} feed at ${url || name}... Initiating deep scan of professional metrics.`;
 
-    const {output} = await ai.generate({
-      prompt: {
-        text: QUANTIFIER_PROMPT,
-        input: { mode },
-      },
-      output: { schema: ModelSchema },
-    });
+    const { output } = await quantifyPrompt({ mode, contextSignal });
 
     if (!output) throw new Error("Quantification failure: Signal lost.");
     return output as Model;
