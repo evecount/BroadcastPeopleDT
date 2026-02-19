@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Shield, Binary, Cpu, Radio, Layers } from 'lucide-react';
+import { Binary, Cpu, Radio, Layers, Terminal } from 'lucide-react';
 
 export function Footer() {
   return (
@@ -33,6 +33,7 @@ export function Footer() {
           <div className="space-y-6">
             <h4 className="font-black italic uppercase text-[10px] tracking-[0.4em] text-primary/60">Matrix // Paths</h4>
             <nav className="flex flex-col gap-4">
+              <Link href="/protocol" className="text-[10px] font-mono uppercase tracking-widest text-zinc-400 hover:text-primary transition-colors">Data Protocol</Link>
               <Link href="/creators" className="text-[10px] font-mono uppercase tracking-widest text-zinc-400 hover:text-primary transition-colors">Model Directory</Link>
               <Link href="/onboarding" className="text-[10px] font-mono uppercase tracking-widest text-zinc-400 hover:text-primary transition-colors">Initialize Signal</Link>
               <Link href="/faq" className="text-[10px] font-mono uppercase tracking-widest text-zinc-400 hover:text-primary transition-colors">Protocol FAQ</Link>

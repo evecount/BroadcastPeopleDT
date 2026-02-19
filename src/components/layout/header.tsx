@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Shield, Binary, Radio } from 'lucide-react';
+import { Shield, Binary, Radio, Terminal } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export function Header() {
@@ -20,6 +20,12 @@ export function Header() {
               <Radio className="w-3 h-3 text-primary animate-pulse" />
               <span className="text-[10px] font-mono text-primary uppercase tracking-[0.2em]">Uplink: Active</span>
             </div>
+            
+            <Button variant="ghost" asChild className="font-mono text-[10px] uppercase tracking-[0.3em] hover:text-primary rounded-none">
+              <Link href="/protocol">
+                <Terminal className="w-3 h-3 mr-2" /> Protocol
+              </Link>
+            </Button>
             
             <Button variant="ghost" asChild className="font-mono text-[10px] uppercase tracking-[0.3em] hover:text-primary rounded-none">
               <Link href="/creators">
