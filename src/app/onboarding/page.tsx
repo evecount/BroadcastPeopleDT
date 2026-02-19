@@ -98,7 +98,7 @@ export default function OnboardingPage() {
               <div className="space-y-2">
                 <h4 className="text-[10px] font-black italic uppercase tracking-widest text-primary">Dataset Eligibility</h4>
                 <p className="text-xs font-mono text-zinc-400 leading-relaxed uppercase">
-                  Verified metrics quantify your "Proof of Work," qualifying your profile for high-frequency synchronization with specialized expert training protocols.
+                  Verified metrics quantify your professional proof-of-work, qualifying your profile as a primary node for specialized expert training datasets.
                 </p>
               </div>
             </div>
@@ -109,7 +109,7 @@ export default function OnboardingPage() {
               <div className="space-y-2">
                 <h4 className="text-[10px] font-black italic uppercase tracking-widest text-accent">Capitalize on Mastery</h4>
                 <p className="text-xs font-mono text-zinc-400 leading-relaxed uppercase">
-                  Turn your proprietary workflows and hardware mastery into commercial signals. Let the matrix identify the synthetic value of your brain data.
+                  Convert your proprietary workflows and domain-specific mastery into commercial signals. Let the matrix identify the synthetic value of your expertise.
                 </p>
               </div>
             </div>
@@ -138,17 +138,17 @@ export default function OnboardingPage() {
               <CardHeader className="p-10 pb-4">
                   <CardTitle className="text-xl font-black italic uppercase tracking-tight text-white">Cross-Matrix Deep Scan</CardTitle>
                   <CardDescription className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
-                      Uplink to public archives and professional indices to build a metric baseline from existing signals.
+                      Uplink to public archives and professional indices to build a metric baseline from existing digital footprints.
                   </CardDescription>
               </CardHeader>
               <CardContent className="p-10 pt-6">
                   <form onSubmit={(e) => { e.preventDefault(); handleAIExtraction('DETECTIVE', { name: detectiveQuery }); }} className="space-y-6">
                       <div className="space-y-3">
-                          <Label htmlFor="detective-query" className="text-[10px] uppercase tracking-[0.3em] text-primary">Identity Query / Name</Label>
+                          <Label htmlFor="detective-query" className="text-[10px] uppercase tracking-[0.3em] text-primary">Identity Query / Professional Name</Label>
                           <Input 
                               id="detective-query" 
                               name="detective-query"
-                              placeholder="e.g. Stephen Hawking or 'Gwen Lim Motion and Still'" 
+                              placeholder="Enter full name or professional entity signature..." 
                               className="bg-black border-zinc-800 rounded-none h-14 font-mono text-lg focus:border-primary"
                               value={detectiveQuery}
                               onChange={e => setDetectiveQuery(e.target.value)}
@@ -169,16 +169,16 @@ export default function OnboardingPage() {
               <CardHeader className="p-10 pb-4">
                 <CardTitle className="text-xl font-black italic uppercase tracking-tight text-white">Historical Signal Recovery</CardTitle>
                 <CardDescription className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
-                  Recover latent data from dead portfolio nodes, blogs, or archived repositories via the Internet Archive.
+                  Recover latent expertise metrics from inactive nodes, legacy repositories, or archived portfolio sites.
                 </CardDescription>
               </CardHeader>
               <CardContent className="p-10 pt-6 space-y-8">
                 <div className="space-y-4">
-                  <Label htmlFor="legacy-url" className="text-[10px] uppercase tracking-[0.3em] text-accent">Archived Node URL</Label>
+                  <Label htmlFor="legacy-url" className="text-[10px] uppercase tracking-[0.3em] text-accent">Inactive Node URL</Label>
                   <div className="flex gap-4">
                     <Input 
                       id="legacy-url" 
-                      placeholder="e.g., behance.net/your_old_profile" 
+                      placeholder="Enter URL of a historical or inactive professional node..." 
                       className="bg-black border-zinc-800 rounded-none h-14 font-mono focus:border-accent"
                       value={legacyUrl}
                       onChange={(e) => setLegacyUrl(e.target.value)}
@@ -205,7 +205,7 @@ export default function OnboardingPage() {
                         <div>
                           <h3 className="font-black italic uppercase text-accent tracking-tighter">Node Signal Located</h3>
                           <p className="text-[10px] font-mono uppercase text-zinc-400 mt-1">
-                            Baseline located at <strong>{legacyUrl}</strong> from <strong>{snapshotData.date}</strong>. Ready for quantification.
+                            Historical data baseline identified at <strong>{legacyUrl}</strong>. Node is ready for quantification.
                           </p>
                         </div>
                       </div>
@@ -229,7 +229,7 @@ export default function OnboardingPage() {
                       <div>
                         <h3 className="font-black italic uppercase text-red-500 tracking-tighter">Signal Dead</h3>
                         <p className="text-[10px] font-mono uppercase text-zinc-500 mt-1">
-                          The archive has no record of this node. Attempting pivot to AI Detective mode is recommended.
+                          The archive has no record of this node. Re-verify the URL or pivot to AI Detective scan mode.
                         </p>
                       </div>
                     </motion.div>
@@ -245,7 +245,7 @@ export default function OnboardingPage() {
               <CardHeader className="p-10 pb-4">
                 <CardTitle className="text-xl font-black italic uppercase tracking-tight text-white">Real-Time Transmission Scan</CardTitle>
                 <CardDescription className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
-                  Direct quantification of an active portfolio or project node to extract current software, hardware, and AI stacks.
+                  Direct quantification of an active portfolio, repository, or project node to extract current professional metrics.
                 </CardDescription>
               </CardHeader>
               <CardContent className="p-10 pt-6">
@@ -255,7 +255,7 @@ export default function OnboardingPage() {
                     <Input 
                       id="live-url" 
                       name="live-url"
-                      placeholder="e.g., vimeo.com/username or yoursite.com" 
+                      placeholder="Enter URL of an active project or portfolio node..." 
                       className="bg-black border-zinc-800 rounded-none h-14 font-mono focus:border-blue-600"
                       value={liveUrl}
                       onChange={e => setLiveUrl(e.target.value)}
