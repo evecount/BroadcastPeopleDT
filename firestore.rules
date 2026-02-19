@@ -1,28 +1,158 @@
-
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    /**
+     * LOCAL LENS SECURITY RULES - PROTOTYPING MODE
+     *
+     * CORE PHILOSOPHY:
+     * This ruleset enforces a strict user-ownership model for filmmaker profiles, films, 
+     * and comments while allowing public read access to most platform content. 
+     * It uses structural segregation to separate private draft content from public content.
+     *
+     * DATA STRUCTURE:
+     * - /filmmakers/{userId}: Public profiles owned by the filmmaker.
+     * - /films/{filmId}: Publicly viewable films owned by a filmmaker.
+     * - /filmmakers/{userId}/draft_films/{filmId}: Private draft films only accessible by the owner.
+     * - /genres, /collections, /screenings: Public metadata and curated content managed by administrators.
+     * - /app_roles/admin/{userId}: A system collection for defining administrative privileges.
+     *
+     * KEY SECURITY DECISIONS:
+     * - Denormalization: Documents like 'Film' and 'Comment' include 'filmmakerId' or 'userId' 
+     *   directly on the resource to avoid expensive get() calls for ownership verification.
+     * - Structural Segregation: Draft films are kept in a subcollection under the filmmaker's 
+     *   private path to ensure they never appear in public list results.
+     * - RBAC: Administrative access is determined by checking for the existence of a 
+     *   document in the '/app_roles/admin' collection.
+     */
+
+    // --- HELPER FUNCTIONS ---
 
     function isSignedIn() {
       return request.auth != null;
     }
 
     function isOwner(userId) {
-      return request.auth.uid == userId;
+      return isSignedIn() && request.auth.uid == userId;
     }
 
-    // Model Registry: Publicly readable, owner-writable
-    match /models/{modelId} {
-      allow get, list: if true;
-      allow create: if isSignedIn() && request.resource.data.uid == request.auth.uid;
-      allow update, delete: if isSignedIn() && isOwner(resource.data.uid);
+    function isAdmin() {
+      return isSignedIn() && exists(/databases/$(database)/documents/app_roles/admin/$(request.auth.uid));
     }
-    
-    // Pulses: Publicly readable, authenticated users can broadcast
-    match /pulses/{pulseId} {
+
+    // Used for update/delete to ensure existence and ownership
+    function isExistingOwner(userId) {
+      return resource != null && isOwner(userId);
+    }
+
+    // Used for documents where ownership is stored in a field rather than the path
+    function isExistingOwnerField(ownerId) {
+      return resource != null && isSignedIn() && request.auth.uid == ownerId;
+    }
+
+    // --- COLLECTION RULES ---
+
+    /**
+     * @description Rules for Filmmaker profiles. Users can only create and manage their own profile.
+     * @path /filmmakers/{filmmakerId}
+     * @allow (create) if auth.uid matches path and 'id' field matches path.
+     * @deny (update) if the requester is not the owner of the filmmaker profile.
+     * @principle Enforces path-based document ownership and relational integrity.
+     */
+    match /filmmakers/{filmmakerId} {
       allow get, list: if true;
-      allow create: if isSignedIn();
-      allow update, delete: if isSignedIn() && isOwner(resource.data.origin.subjectId);
+      allow create: if isOwner(filmmakerId) && request.resource.data.id == filmmakerId;
+      allow update, delete: if isExistingOwner(filmmakerId);
+
+      /**
+       * @description Rules for private draft films. Only the parent filmmaker can access this subcollection.
+       * @path /filmmakers/{filmmakerId}/draft_films/{filmId}
+       * @allow (list) if auth.uid matches filmmakerId.
+       * @deny (get) if another filmmaker tries to view these drafts.
+       * @principle Structural segregation of private user data.
+       */
+      match /draft_films/{filmId} {
+        allow get, list: if isOwner(filmmakerId);
+        allow create: if isOwner(filmmakerId) && request.resource.data.filmmakerId == filmmakerId;
+        allow update, delete: if isExistingOwner(filmmakerId);
+      }
+    }
+
+    /**
+     * @description Rules for published films. Publicly readable; owner-only writes verified by 'filmmakerId' field.
+     * @path /films/{filmId}
+     * @allow (create) if filmmakerId field matches current auth.uid.
+     * @deny (delete) if requester is not the filmmaker credited on the film.
+     * @principle Owner-only writes using denormalized ownership fields.
+     */
+    match /films/{filmId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() && request.resource.data.filmmakerId == request.auth.uid;
+      allow update: if isExistingOwnerField(resource.data.filmmakerId) && request.resource.data.filmmakerId == resource.data.filmmakerId;
+      allow delete: if isExistingOwnerField(resource.data.filmmakerId);
+
+      /**
+       * @description Rules for comments on films. Publicly readable; owner-only writes via 'userId' field.
+       * @path /films/{filmId}/comments/{commentId}
+       * @allow (create) if userId in data matches auth.uid.
+       * @deny (update) if trying to change the userId of an existing comment.
+       * @principle Verifies identity for social interactions.
+       */
+      match /comments/{commentId} {
+        allow get, list: if true;
+        allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+        allow update: if isExistingOwnerField(resource.data.userId) && request.resource.data.userId == resource.data.userId;
+        allow delete: if isExistingOwnerField(resource.data.userId);
+      }
+
+      /**
+       * @description Rules for film screenings. Managed by platform administrators.
+       * @path /films/{filmId}/screenings/{screeningId}
+       * @allow (get) for all users.
+       * @deny (create) for non-admin users.
+       * @principle Restricts administrative content management to privileged roles.
+       */
+      match /screenings/{screeningId} {
+        allow get, list: if true;
+        allow create, update, delete: if isAdmin();
+      }
+    }
+
+    /**
+     * @description Rules for global genres. Publicly readable, admin-only writes.
+     * @path /genres/{genreId}
+     * @allow (list) for all users to browse categories.
+     * @deny (update) for filmmakers; only admins can edit genres.
+     * @principle Protects global taxonomy from unauthorized modification.
+     */
+    match /genres/{genreId} {
+      allow get, list: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    /**
+     * @description Rules for curated film collections. Publicly readable, admin-only writes.
+     * @path /collections/{collectionId}
+     * @allow (get) for all users to see curated lists.
+     * @deny (create) for standard users.
+     * @principle Centralized curation control via administrative roles.
+     */
+    match /collections/{collectionId} {
+      allow get, list: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    /**
+     * @description System-level role mapping. Determines administrative privileges.
+     * @path /app_roles/admin/{userId}
+     * @allow (get) if the user is checking their own status or is an admin.
+     * @deny (write) for all client-side requests; roles should be managed via backend/console.
+     * @principle Database Access Control (DBAC) using existence-based lookups.
+     */
+    match /app_roles/admin/{userId} {
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if isAdmin();
+      allow create, update, delete: if false; // Admin roles should be provisioned via Admin SDK or Console.
     }
   }
 }
