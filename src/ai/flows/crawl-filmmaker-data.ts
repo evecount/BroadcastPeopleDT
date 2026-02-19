@@ -2,11 +2,11 @@
 /**
  * @fileOverview The "Broadcast Quantifier" AI Agent.
  * 
- * Replaces the digital archaeologist. Its mission is to scrape professional history 
- * and convert it into quantified signals.
+ * Replaces the digital archaeologist. Its mission is to quantify professional history 
+ * and convert it into high-fidelity data signals for expert AI model training.
  * 
- * Specifically looks for "Synthetic Training Potential" - can this human's 
- * domain expertise be used to train specialized LLMs or expert agents?
+ * Focus: "Synthetic Training Potential" - extracting domain-specific metrics 
+ * that indicate a subject's value for specialized expert agents.
  */
 
 import {ai} from '@/ai/genkit';
@@ -14,27 +14,28 @@ import {z} from 'genkit';
 import { Subject, SubjectSchema } from '@/lib/schemas/subject';
 
 const QUANTIFIER_PROMPT = `
-You are a Broadcast Data Analyst. Your goal is to quantify a human "Subject" based on their digital footprint and professional signal.
-Do not write a generic bio. Extract high-density "Metrics" that represent their specialized domain knowledge.
+You are a Broadcast Data Analyst. Your goal is to quantify a human "Subject" based on their digital footprint and professional proof-of-work.
 
-### 1. METRIC EXTRACTION
-- **COGNITIVE:** Software, frameworks, mental models (e.g., "Next.js", "Quantum Physics", "Game Design").
-- **PHYSICAL:** Hardware, cameras, lab equipment, specialized gear (e.g., "RED Komodo", "PCR Machine").
-- **SYNTHETIC:** AI models they use or have helped train (e.g., "Stable Diffusion", "Custom GPTs").
+Do not write a generic bio or marketing summary. Your output must be high-density, analytical data. 
 
-### 2. CLASSIFICATION (The Four Flows)
-- **LOGIC_FLOW:** Coders, mathematicians, data architects.
-- **VISUAL_SYNTH:** Designers, cinematographers, VFX artists.
-- **QUANT_OPS:** Producers, founders, logistics experts.
-- **BIO_STRAT:** Educators, researchers, biologists.
+### 1. METRIC EXTRACTION (The Metric Matrix)
+- **COGNITIVE:** Extract software mastery, specific frameworks, proprietary workflows, and specialized mental models (e.g., "Deep Learning Architectures", "Nuke Composite Logic", "Game Design Systems").
+- **PHYSICAL:** Extract hardware proficiency, cameras, laboratory equipment, or specialized physical gear (e.g., "RED Cinema Ecosystem", "CRISPR Kits", "Industrial Robotics").
+- **SYNTHETIC:** Identify AI models they currently use, prompts they've engineered, or datasets they've helped curate (e.g., "Stable Diffusion fine-tuning", "Custom GPT Architecture").
+
+### 2. CLASSIFICATION (Data Alignment)
+- **LOGIC_FLOW:** Systems architects, developers, mathematicians, logic-based producers.
+- **VISUAL_SYNTH:** High-end designers, cinematographers, VFX artists, spatial architects.
+- **QUANT_OPS:** Logistics experts, production heads, quantitative researchers.
+- **BIO_STRAT:** Educators, researchers, biologists, domain-specific teachers.
 
 ### 3. SYNTHETIC TRAINING POTENTIAL
-This is the most critical metric for the network. 
-- If the subject has deep domain expertise (>5 years in a specialized field) or has published authoritative work, set \`trainingPotential\` to \`true\`. 
-- This indicates their brain-data is valuable for training Expert AI Models.
+This is the core signal for the network. 
+- If the subject demonstrates deep, verifiable domain expertise (>5 years) or has produced authoritative output in a specialized field, set \`trainingPotential\` to \`true\`. 
+- High potential subjects possess "latent brain data" valuable for training the next generation of Expert AI Models.
 
-### 4. OUTPUT FORMAT
-Return valid JSON matching the Subject schema. Be precise.
+### 4. OUTPUT PROTOCOL
+Return a strictly formatted JSON object matching the Subject schema. Ensure the bio is a concise, high-density professional signature.
 `;
 
 const QuantifySubjectInputSchema = z.object({
@@ -54,16 +55,16 @@ const quantifySubjectFlow = ai.defineFlow(
     outputSchema: SubjectSchema,
   },
   async ({ url, name, mode }) => {
-    // Implementation uses similar logic to previous crawler but with the updated prompt and schema
+    // Implementation uses similar logic to previous crawler but with the updated analytical prompt
     // Placeholder content for demo purposes
-    let pageContent = `Simulation of data for ${name || url}... Deep expertise in domain mastery detected. Broadcasting signal.`;
+    let pageContent = `Uplink established for ${name || url}... Initiating deep scan of professional metrics. Domain-specific signals detected. Extracting high-fidelity expertise data.`;
 
     const {output} = await ai.generate({
       prompt: `${QUANTIFIER_PROMPT}\n\nContext:\n${pageContent}`,
       output: { schema: SubjectSchema },
     });
 
-    if (!output) throw new Error("Quantification failed.");
+    if (!output) throw new Error("Quantification failure: Signal lost.");
     return output as Subject;
   }
 );
