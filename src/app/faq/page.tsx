@@ -66,11 +66,11 @@ export default function FAQPage() {
 
         <Tabs defaultValue="models" className="w-full">
           <TabsList className="grid w-full grid-cols-2 bg-zinc-900/50 h-16 rounded-none p-1 border border-zinc-800">
-            <TabsTrigger value="models" className="rounded-none font-black italic uppercase text-[10px] tracking-widest data-[state=active]:bg-primary data-[state=active]:text-black">
+            <TabsTrigger value="models" className="rounded-none font-black italic uppercase text-xs tracking-widest data-[state=active]:bg-primary data-[state=active]:text-black">
               <UserCircle className="w-4 h-4 mr-2" />
               For Expert Models
             </TabsTrigger>
-            <TabsTrigger value="enterprise" className="rounded-none font-black italic uppercase text-[10px] tracking-widest data-[state=active]:bg-accent data-[state=active]:text-black">
+            <TabsTrigger value="enterprise" className="rounded-none font-black italic uppercase text-xs tracking-widest data-[state=active]:bg-accent data-[state=active]:text-black">
               <Building2 className="w-4 h-4 mr-2" />
               For AI Enterprises
             </TabsTrigger>
@@ -115,7 +115,7 @@ export default function FAQPage() {
           <p className="text-xs font-mono uppercase text-zinc-600 mb-6">Still have architectural questions?</p>
           <div className="flex justify-center gap-4">
              <Zap className="w-4 h-4 text-primary" />
-             <span className="text-[10px] font-black italic uppercase tracking-[0.2em] text-primary">Direct Uplink Available for Elite Nodes</span>
+             <span className="text-xs font-black italic uppercase tracking-[0.2em] text-primary">Direct Uplink Available for Elite Nodes</span>
           </div>
         </div>
       </div>

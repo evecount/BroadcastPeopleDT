@@ -110,7 +110,7 @@ export default function ProtocolPage() {
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-10 mb-16">
             <div className="space-y-6">
                <h2 className="text-5xl font-black italic uppercase tracking-tighter text-white">The <span className="text-primary">Signal</span> Edge</h2>
-               <p className="text-sm font-mono text-zinc-500 uppercase tracking-widest">Comparative analysis vs. Horizontal Labeling Pools (Scale/Appen)</p>
+               <p className="text-xs font-mono text-zinc-500 uppercase tracking-widest">Comparative analysis vs. Horizontal Labeling Pools (Scale/Appen)</p>
             </div>
             <Badge className="bg-primary/10 text-primary border-primary/20 rounded-none px-6 py-2 uppercase font-black italic tracking-widest text-sm">Precision Over Volume</Badge>
           </div>
@@ -169,7 +169,7 @@ export default function ProtocolPage() {
               <div className="space-y-6 pt-6">
                 <div className="p-6 bg-black border border-zinc-800 space-y-3">
                   <span className="text-xs font-mono text-primary uppercase tracking-widest">Target Vertical</span>
-                  <div className="text-zinc-400 text-sm font-mono">e.g. VISUAL_SYNTH / Nuke Workflow Data</div>
+                  <div className="text-zinc-400 text-sm font-mono text-xs uppercase">e.g. VISUAL_SYNTH / Nuke Workflow Data</div>
                 </div>
                 <Button className="w-full bg-primary text-black hover:bg-white h-16 text-xl font-black italic uppercase tracking-widest rounded-none transition-all">
                   INITIATE PROTOCOL SYNC

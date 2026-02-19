@@ -23,7 +23,7 @@ export function Footer() {
                 <Radio className="w-4 h-4 animate-pulse" />
                 <span>Matrix Node: 0x01</span>
               </div>
-              <div className="text-[11px] font-mono text-muted-foreground uppercase tracking-[0.3em] opacity-60">
+              <div className="text-xs font-mono text-muted-foreground uppercase tracking-[0.3em] opacity-60">
                 Latent Logic Protocol v2.5
               </div>
             </div>
@@ -33,10 +33,10 @@ export function Footer() {
           <div className="space-y-8">
             <h4 className="font-black italic uppercase text-xs tracking-[0.4em] text-primary/60">Matrix // Paths</h4>
             <nav className="flex flex-col gap-6">
-              <Link href="/protocol" className="text-xs font-mono uppercase tracking-widest text-zinc-400 hover:text-primary transition-colors">Data Protocol</Link>
-              <Link href="/creators" className="text-xs font-mono uppercase tracking-widest text-zinc-400 hover:text-primary transition-colors">Model Directory</Link>
-              <Link href="/onboarding" className="text-xs font-mono uppercase tracking-widest text-zinc-400 hover:text-primary transition-colors">Initialize Signal</Link>
-              <Link href="/faq" className="text-xs font-mono uppercase tracking-widest text-zinc-400 hover:text-primary transition-colors">Protocol FAQ</Link>
+              <Link href="/protocol" className="text-sm font-mono uppercase tracking-widest text-zinc-400 hover:text-primary transition-colors">Data Protocol</Link>
+              <Link href="/creators" className="text-sm font-mono uppercase tracking-widest text-zinc-400 hover:text-primary transition-colors">Model Directory</Link>
+              <Link href="/onboarding" className="text-sm font-mono uppercase tracking-widest text-zinc-400 hover:text-primary transition-colors">Initialize Signal</Link>
+              <Link href="/faq" className="text-sm font-mono uppercase tracking-widest text-zinc-400 hover:text-primary transition-colors">Protocol FAQ</Link>
             </nav>
           </div>
 
@@ -44,16 +44,16 @@ export function Footer() {
           <div className="space-y-8">
             <h4 className="font-black italic uppercase text-xs tracking-[0.4em] text-primary/60">Security // Sync</h4>
             <nav className="flex flex-col gap-6">
-              <Link href="/partnerships" className="text-xs font-mono uppercase tracking-widest text-zinc-400 hover:text-primary transition-colors">Partnerships</Link>
-              <Link href="#" className="text-xs font-mono uppercase tracking-widest text-zinc-400 hover:text-primary transition-colors">Privacy Protocol</Link>
-              <Link href="#" className="text-xs font-mono uppercase tracking-widest text-zinc-400 hover:text-primary transition-colors">Terms of Sync</Link>
+              <Link href="/partnerships" className="text-sm font-mono uppercase tracking-widest text-zinc-400 hover:text-primary transition-colors">Partnerships</Link>
+              <Link href="#" className="text-sm font-mono uppercase tracking-widest text-zinc-400 hover:text-primary transition-colors">Privacy Protocol</Link>
+              <Link href="#" className="text-sm font-mono uppercase tracking-widest text-zinc-400 hover:text-primary transition-colors">Terms of Sync</Link>
             </nav>
           </div>
         </div>
 
         {/* Bottom Bar */}
         <div className="mt-24 pt-10 border-t border-primary/5 flex flex-col md:flex-row justify-between items-center gap-8">
-          <p className="text-[11px] font-mono text-muted-foreground uppercase tracking-[0.4em]">
+          <p className="text-xs font-mono text-muted-foreground uppercase tracking-[0.4em]">
             &copy; 2026 Broadcast People // Human-AI Data Alignment // Node-Matrix-72
           </p>
           <div className="flex items-center gap-10 opacity-30 group">
