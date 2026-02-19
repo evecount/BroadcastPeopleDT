@@ -1,179 +1,187 @@
-
 'use client';
 
-import { doc, collection } from 'firebase/firestore';
+import { doc } from 'firebase/firestore';
 import { useDoc, useFirestore, useMemoFirebase } from '@/firebase';
-import type { Creator } from '@/lib/schemas/creator';
+import type { Subject } from '@/lib/schemas/subject';
 import Image from 'next/image';
 import { notFound, useParams } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { 
     MapPin, 
-    Loader2, 
     ServerCrash, 
     Cpu, 
     Wrench,
     Bot,
-    Briefcase,
-    GraduationCap,
-    Lightbulb
+    Activity,
+    Binary,
+    ShieldCheck,
+    Radio
 } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 
-function ProfileSkeleton() {
+function NodeSkeleton() {
     return (
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
-            <Card className="mb-12 p-8">
-                <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
-                    <Skeleton className="w-40 h-40 rounded-full shrink-0" />
-                    <div className="text-center md:text-left w-full">
-                        <Skeleton className="h-10 w-3/4 mb-4" />
-                        <Skeleton className="h-6 w-1/4 mb-6" />
-                        <Skeleton className="h-5 w-full mb-2" />
-                        <Skeleton className="h-5 w-5/6" />
-                    </div>
-                </div>
-            </Card>
-            <Skeleton className="h-8 w-1/3 mb-6" />
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <Skeleton className="h-48 rounded-lg" />
-                <Skeleton className="h-48 rounded-lg" />
-                <Skeleton className="h-48 rounded-lg" />
+        <div className="container mx-auto px-6 py-20 space-y-12">
+            <Skeleton className="h-64 w-full bg-zinc-900 rounded-none" />
+            <div className="grid lg:grid-cols-3 gap-8">
+                <Skeleton className="h-96 bg-zinc-900 rounded-none" />
+                <Skeleton className="h-96 lg:col-span-2 bg-zinc-900 rounded-none" />
             </div>
         </div>
     );
 }
 
-export default function CreatorPage() {
+export default function SubjectPage() {
     const params = useParams();
     const id = params.id as string;
     const firestore = useFirestore();
 
-    const creatorRef = useMemoFirebase(
-      () => (firestore && id ? doc(firestore, 'creators', id) : null),
+    const subjectRef = useMemoFirebase(
+      () => (firestore && id ? doc(firestore, 'subjects', id) : null),
       [firestore, id]
     );
 
-    const { data: creator, isLoading, error } = useDoc<Creator>(creatorRef);
+    const { data: subject, isLoading, error } = useDoc<Subject>(subjectRef);
 
-    if (isLoading) {
-        return <ProfileSkeleton />;
-    }
+    if (isLoading) return <NodeSkeleton />;
 
     if (error) {
         return (
-             <div className="container mx-auto text-center py-16">
-                <ServerCrash className="w-16 h-16 mx-auto text-destructive" />
-                <h3 className="mt-4 text-2xl font-bold text-destructive-foreground">Profile Not Found</h3>
-                <p className="text-muted-foreground mt-2">Could not load the creator's profile due to an error or invalid ID.</p>
-                <p className="text-xs text-muted-foreground mt-4 font-mono">{error.message}</p>
+             <div className="min-h-screen bg-black flex items-center justify-center p-6 text-center">
+                <div className="space-y-6">
+                    <ServerCrash className="w-16 h-16 mx-auto text-destructive" />
+                    <h3 className="text-4xl font-black italic uppercase text-destructive">Node Offline</h3>
+                    <p className="text-zinc-500 font-mono uppercase text-xs">Uplink failure. Identity signal could not be located.</p>
+                </div>
             </div>
         );
     }
     
-    if (!creator) {
-        notFound();
-    }
+    if (!subject) notFound();
     
-    const { identity, professional, stack, portfolio, intent } = creator;
+    const { identity, professional, metrics, intent, legacyData } = subject;
 
     return (
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
-            <Card className="mb-12 p-6 md:p-8 border-zinc-800 bg-zinc-900/50">
-                <div className="grid md:grid-cols-[160px_1fr] items-start gap-8">
-                    <div className="relative w-40 h-40 rounded-full overflow-hidden shrink-0 shadow-lg border-4 border-card mx-auto">
-                        <Image
-                            src={identity.avatarUrl || `https://i.pravatar.cc/160?u=${id}`}
-                            alt={`Portrait of ${identity.displayName}`}
-                            fill
-                            className="object-cover"
-                            sizes="160px"
-                        />
-                    </div>
-                    <div className="text-center md:text-left">
-                        <h1 className="text-4xl font-bold tracking-tighter mb-2 font-headline">{identity.displayName}</h1>
-                        <div className="flex items-center justify-center md:justify-start gap-2 text-muted-foreground mb-4">
-                            <MapPin className="w-4 h-4" />
-                            <span>{identity.location}</span>
+        <div className="min-h-screen bg-background matrix-grid py-20 px-6">
+            <div className="max-w-6xl mx-auto space-y-12">
+                
+                {/* HERO: Subject Identity */}
+                <Card className="bg-zinc-900/50 border-zinc-800 rounded-none p-10 relative overflow-hidden">
+                    <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 -rotate-45 translate-x-16 -translate-y-16" />
+                    <div className="flex flex-col md:flex-row items-start gap-10">
+                        <div className="relative w-48 h-48 border-2 border-primary/20 p-2 bg-black shrink-0 overflow-hidden shadow-2xl">
+                            <Image
+                                src={identity.avatarUrl || `https://i.pravatar.cc/200?u=${id}`}
+                                alt=""
+                                fill
+                                className="object-cover grayscale"
+                                sizes="192px"
+                            />
                         </div>
-                        <p className="text-lg text-foreground/80 max-w-2xl">{identity.bio}</p>
+                        <div className="space-y-4">
+                            <div className="flex items-center gap-4">
+                                <span className="text-[10px] font-mono text-primary/60 tracking-[0.4em] uppercase">Status: Streaming</span>
+                                <Badge className="bg-primary/10 text-primary border-primary/20 text-[10px] rounded-none px-3 uppercase tracking-widest font-black italic">
+                                    {professional.category}
+                                </Badge>
+                            </div>
+                            <h1 className="text-5xl md:text-7xl font-black italic uppercase tracking-tighter text-white">{identity.displayName}</h1>
+                            <div className="flex items-center gap-2 text-zinc-500 font-mono uppercase text-xs tracking-tight">
+                                <MapPin className="w-4 h-4 text-primary" /> {identity.location}
+                            </div>
+                            <p className="text-lg text-zinc-400 font-mono uppercase leading-relaxed max-w-2xl">{identity.bio}</p>
+                            
+                            {intent?.isActive && (
+                                <div className="mt-8 p-4 bg-primary/5 border border-primary/20 inline-flex items-center gap-4 group">
+                                    <Radio className="w-5 h-5 text-primary animate-pulse" />
+                                    <div className="space-y-1">
+                                        <p className="text-[10px] font-black italic uppercase tracking-widest text-primary">Live Intent Pulse</p>
+                                        <p className="text-xs font-mono uppercase text-white">{intent.message}</p>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                </Card>
+
+                <div className="grid lg:grid-cols-3 gap-10">
+                    {/* LEFT: Metrics */}
+                    <div className="space-y-10">
+                        <Card className="bg-zinc-900/40 border-zinc-800 rounded-none p-8">
+                            <CardHeader className="p-0 mb-6">
+                                <CardTitle className="text-xs font-black italic uppercase tracking-[0.3em] text-zinc-300 flex items-center gap-3">
+                                    <Binary className="w-4 h-4 text-primary" /> The Metric Matrix
+                                </CardTitle>
+                            </CardHeader>
+                            <CardContent className="p-0 space-y-8">
+                                <div>
+                                    <h4 className="text-[10px] font-bold uppercase tracking-widest text-primary mb-4 flex items-center gap-2">
+                                        <Wrench className="w-3 h-3"/> Cognitive Metrics
+                                    </h4>
+                                    <div className="flex flex-wrap gap-2">
+                                        {metrics.cognitive.map(m => <Badge key={m} variant="outline" className="rounded-none border-zinc-800 bg-black text-zinc-500 text-[10px] uppercase font-mono py-1 px-3">{m}</Badge>)}
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4 className="text-[10px] font-bold uppercase tracking-widest text-accent mb-4 flex items-center gap-2">
+                                        <Cpu className="w-3 h-3"/> Physical Metrics
+                                    </h4>
+                                    <div className="flex flex-wrap gap-2">
+                                        {metrics.physical.map(m => <Badge key={m} variant="outline" className="rounded-none border-zinc-800 bg-black text-zinc-500 text-[10px] uppercase font-mono py-1 px-3">{m}</Badge>)}
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4 className="text-[10px] font-bold uppercase tracking-widest text-blue-500 mb-4 flex items-center gap-2">
+                                        <Bot className="w-3 h-3"/> Synthetic Metrics
+                                    </h4>
+                                    <div className="flex flex-wrap gap-2">
+                                        {metrics.synthetic.map(m => <Badge key={m} variant="outline" className="rounded-none border-zinc-800 bg-black text-zinc-500 text-[10px] uppercase font-mono py-1 px-3">{m}</Badge>)}
+                                    </div>
+                                </div>
+                            </CardContent>
+                        </Card>
+
+                        <Card className="bg-zinc-900/40 border-zinc-800 rounded-none p-8 border-l-4 border-l-primary">
+                            <h4 className="text-[10px] font-black italic uppercase tracking-widest text-primary mb-2 flex items-center gap-2">
+                                <ShieldCheck className="w-4 h-4" /> Training Potential
+                            </h4>
+                            <p className="text-[11px] font-mono uppercase text-zinc-500 leading-relaxed">
+                                This subject is qualified for high-dimensional sync. Data signals indicate priority alignment for {professional.category} training protocols.
+                            </p>
+                        </Card>
+                    </div>
+
+                    {/* RIGHT: Data Fragments (Legacy) */}
+                    <div className="lg:col-span-2 space-y-10">
+                        <div className="flex items-center gap-4 border-b border-primary/10 pb-6">
+                            <Activity className="w-6 h-6 text-primary" />
+                            <h2 className="text-4xl font-black italic uppercase tracking-tighter text-white">Recovered <span className="text-primary">Signals</span></h2>
+                        </div>
                         
-                         {intent?.isActive && (
-                            <div className="mt-4 inline-block bg-primary/10 text-primary border border-primary/20 rounded-lg px-4 py-2">
-                               <p className="font-bold flex items-center gap-2"><Lightbulb className="w-4 h-4" /> Current Intent:</p>
-                               <p className="text-sm">{intent.message}</p>
+                        {legacyData && legacyData.length > 0 ? (
+                            <div className="grid md:grid-cols-2 gap-6">
+                                {legacyData.map((item, i) => (
+                                    <Card key={i} className="bg-zinc-900/30 border-zinc-800 rounded-none p-6 group hover:border-primary/50 transition-all duration-300">
+                                        <div className="flex items-center justify-between mb-4">
+                                            <span className="text-[9px] font-mono text-primary/40 uppercase tracking-[0.2em]">{item.metricType || 'Historical Data'}</span>
+                                            {item.verified && <Badge className="bg-green-500/10 text-green-500 border-green-500/20 text-[8px] rounded-none">VERIFIED</Badge>}
+                                        </div>
+                                        <h4 className="text-xl font-black italic uppercase text-white group-hover:text-primary transition-colors">{item.title}</h4>
+                                        {item.linkUrl && (
+                                            <a href={item.linkUrl} target="_blank" rel="noopener noreferrer" className="text-[10px] font-mono text-zinc-500 hover:text-primary mt-2 block truncate">
+                                                {item.linkUrl}
+                                            </a>
+                                        )}
+                                    </Card>
+                                ))}
+                            </div>
+                        ) : (
+                            <div className="p-20 border border-zinc-800 bg-zinc-900/20 text-center">
+                                <p className="text-zinc-600 font-mono text-xs uppercase tracking-widest">No historical fragments recovered for this node.</p>
                             </div>
                         )}
                     </div>
-                </div>
-            </Card>
-
-            <div className="grid lg:grid-cols-3 gap-8">
-                {/* Left Column: Stack */}
-                <div className="lg:col-span-1 space-y-6">
-                    <Card>
-                        <CardHeader><CardTitle className="flex items-center gap-2"><Briefcase/>Professional</CardTitle></CardHeader>
-                        <CardContent className="space-y-2">
-                             <p><span className="font-semibold text-muted-foreground">Primary Role:</span> {professional?.primaryRole || 'N/A'}</p>
-                            <p><span className="font-semibold text-muted-foreground">Category:</span> {professional?.category || 'N/A'}</p>
-                             {professional?.isOpenToMentoring && (
-                                <p className="flex items-center gap-2 text-purple-400">
-                                    <GraduationCap className="w-4 h-4" /> Open to Mentoring
-                                </p>
-                            )}
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader><CardTitle className="flex items-center gap-2"><Cpu/>The Stack</CardTitle></CardHeader>
-                        <CardContent className="space-y-4">
-                            <div>
-                                <h4 className="font-semibold mb-2 flex items-center gap-2 text-muted-foreground"><Wrench className="w-4"/>Hardware</h4>
-                                <div className="flex flex-wrap gap-2">
-                                {stack?.hardware?.length ? stack.hardware.map(s => <Badge key={s} variant="secondary">{s}</Badge>) : <p className="text-sm text-muted-foreground">N/A</p>}
-                                </div>
-                            </div>
-                             <div>
-                                <h4 className="font-semibold mb-2 flex items-center gap-2 text-muted-foreground"><Cpu className="w-4"/>Software</h4>
-                                <div className="flex flex-wrap gap-2">
-                                {stack?.software?.length ? stack.software.map(s => <Badge key={s} variant="secondary">{s}</Badge>) : <p className="text-sm text-muted-foreground">N/A</p>}
-                                </div>
-                            </div>
-                            <div>
-                                <h4 className="font-semibold mb-2 flex items-center gap-2 text-muted-foreground"><Bot className="w-4"/>AI Models</h4>
-                                <div className="flex flex-wrap gap-2">
-                                {stack?.aiModels?.length ? stack.aiModels.map(s => <Badge key={s} variant="secondary">{s}</Badge>) : <p className="text-sm text-muted-foreground">N/A</p>}
-                                </div>
-                            </div>
-                        </CardContent>
-                    </Card>
-                </div>
-
-                {/* Right Column: Portfolio */}
-                <div className="lg:col-span-2">
-                    <h2 className="text-3xl font-bold mb-6 font-headline">Projects & Credits</h2>
-                     {portfolio && portfolio.length > 0 ? (
-                        <div className="space-y-6">
-                            {portfolio.map((item, i) => (
-                                <Card key={i} className="hover:border-primary/50 transition-colors">
-                                    <CardHeader>
-                                        <CardTitle>{item.title}</CardTitle>
-                                        {item.linkUrl && <a href={item.linkUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline truncate">{item.linkUrl}</a>}
-                                    </CardHeader>
-                                    <CardContent>
-                                        <h4 className="font-semibold text-muted-foreground mb-2">Roles Performed</h4>
-                                        <div className="flex flex-wrap gap-2">
-                                            {item.rolesPerformed?.map(role => <Badge key={role}>{role}</Badge>)}
-                                        </div>
-                                    </CardContent>
-                                </Card>
-                            ))}
-                        </div>
-                     ) : (
-                        <div className="text-center py-16 bg-muted/30 rounded-lg">
-                            <p className="text-muted-foreground text-lg">This creator hasn't added any projects yet.</p>
-                        </div>
-                     )}
                 </div>
             </div>
         </div>

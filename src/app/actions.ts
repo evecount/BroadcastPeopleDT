@@ -1,4 +1,3 @@
-
 'use server';
 
 import { quantifySubject } from '@/ai/flows/crawl-filmmaker-data';
@@ -30,7 +29,10 @@ export async function checkWaybackAction(input: { url: string }) {
   }
 }
 
-export async function quantifySubjectAction(
+/**
+ * Standardized AI Extraction Action
+ */
+export async function extractProfileAction(
     input: { url?: string, name?: string }, 
     mode: 'LIVE' | 'LEGACY' | 'DETECTIVE'
 ): Promise<{ success: boolean; data?: Subject; error?: string; }> {
@@ -57,6 +59,9 @@ export async function quantifySubjectAction(
   }
 }
 
+/**
+ * Persists a Subject to the Matrix (Firestore)
+ */
 export async function saveSubjectAction(subjectData: Subject, userId: string): Promise<{ success: boolean; subjectId?: string; error?: string; }> {
     try {
         if (!userId) throw new Error("Authentication required.");
