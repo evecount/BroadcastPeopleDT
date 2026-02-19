@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 import { Shield, Binary, Cpu, Radio } from 'lucide-react';
 
