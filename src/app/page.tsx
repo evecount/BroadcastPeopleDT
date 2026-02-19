@@ -6,14 +6,15 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { 
-  Activity, 
+  Radio, 
   Zap, 
   Cpu, 
   Fingerprint, 
   ArrowUpRight,
   Binary,
   BrainCircuit,
-  TrendingUp
+  TrendingUp,
+  Signal
 } from 'lucide-react';
 
 const MOCK_PULSES = [
@@ -37,10 +38,10 @@ export default function BroadcastHome() {
       <section className="pt-24 pb-16 px-6 text-center border-b border-primary/10">
         <div className="max-w-4xl mx-auto space-y-6">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-xs font-mono animate-pulse uppercase tracking-widest">
-            <Activity className="w-3 h-3" /> Broadcast Uplink: Stable
+            <Radio className="w-3 h-3" /> Broadcast Uplink: Stable
           </div>
-          <h1 className="text-6xl md:text-8xl font-black italic uppercase tracking-tighter text-primary">
-            Broadcast <span className="text-white">People</span>
+          <h1 className="text-6xl md:text-8xl font-black italic uppercase tracking-tighter">
+            <span className="text-primary">Broadcast</span> <span className="text-white">People</span>
           </h1>
           <p className="text-xl text-muted-foreground font-mono uppercase max-w-2xl mx-auto">
             Broadcasting human domain expertise as high-fidelity data. Train expert AI. Capitalize on your specialized skills.
@@ -76,7 +77,7 @@ export default function BroadcastHome() {
 
       <main className="max-w-6xl mx-auto px-6 py-12">
         <h2 className="text-2xl font-black italic uppercase mb-8 tracking-widest text-primary/80 flex items-center gap-4">
-          <Activity className="w-6 h-6" /> Live Intent Streams
+          <Signal className="w-6 h-6" /> Live Intent Streams
         </h2>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {MOCK_PULSES.map((pulse) => (

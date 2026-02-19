@@ -1,6 +1,5 @@
-
 import Link from 'next/link';
-import { Activity, Shield, Binary } from 'lucide-react';
+import { Shield, Binary } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export function Header() {
@@ -8,12 +7,9 @@ export function Header() {
     <header className="bg-background/80 border-b border-primary/10 backdrop-blur-md sticky top-0 z-50">
       <div className="container mx-auto px-6">
         <div className="flex items-center justify-between h-20">
-          <Link href="/" className="flex items-center gap-3">
-            <div className="p-2 bg-primary text-background">
-              <Activity className="w-6 h-6" />
-            </div>
+          <Link href="/" className="flex items-center gap-3 group">
             <span className="font-headline text-2xl font-black italic tracking-tighter uppercase hidden sm:block">
-              Broadcast <span className="text-primary">People</span>
+              <span className="text-primary group-hover:text-white transition-colors">Broadcast</span> <span className="text-white group-hover:text-primary transition-colors">People</span>
             </span>
           </Link>
           

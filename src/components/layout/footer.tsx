@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Activity, Shield, Binary, Cpu } from 'lucide-react';
+import { Shield, Binary, Cpu, Radio } from 'lucide-react';
 
 export function Footer() {
   return (
@@ -8,12 +8,9 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
           {/* Brand and Description */}
           <div className="md:col-span-2 space-y-4">
-            <Link href="/" className="flex items-center gap-3">
-              <div className="p-1.5 bg-primary text-background">
-                <Activity className="w-5 h-5" />
-              </div>
+            <Link href="/" className="flex items-center gap-3 group">
               <span className="font-headline text-xl font-black italic tracking-tighter uppercase">
-                Broadcast <span className="text-primary">People</span>
+                <span className="text-primary group-hover:text-white transition-colors">Broadcast</span> <span className="text-white group-hover:text-primary transition-colors">People</span>
               </span>
             </Link>
             <p className="text-sm font-mono uppercase tracking-tight text-muted-foreground max-w-sm">
@@ -21,6 +18,7 @@ export function Footer() {
             </p>
             <div className="flex items-center gap-4 pt-4">
               <div className="flex items-center gap-2 px-2 py-1 rounded-none border border-primary/20 bg-primary/5 text-[10px] font-mono text-primary uppercase animate-pulse">
+                <Radio className="w-3 h-3" />
                 <span className="w-1.5 h-1.5 rounded-full bg-primary" /> System: Online
               </div>
               <div className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest">
