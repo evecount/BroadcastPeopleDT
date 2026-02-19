@@ -23,7 +23,7 @@ export function Header() {
             
             <Button variant="ghost" asChild className="font-mono text-[10px] uppercase tracking-[0.3em] hover:text-primary rounded-none">
               <Link href="/creators">
-                <Binary className="w-3 h-3 mr-2" /> Subjects
+                <Binary className="w-3 h-3 mr-2" /> Models
               </Link>
             </Button>
             

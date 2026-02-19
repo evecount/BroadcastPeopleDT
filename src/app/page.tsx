@@ -14,7 +14,6 @@ import {
   BrainCircuit,
   TrendingUp,
   Signal,
-  Info,
   Layers
 } from 'lucide-react';
 
@@ -22,14 +21,14 @@ const MOCK_PULSES = [
   {
     id: 'p1',
     status: 'ACTIVE',
-    origin: { name: 'Subject-72', avatarUrl: 'https://i.pravatar.cc/150?u=72' },
+    origin: { name: 'Model-72', avatarUrl: 'https://i.pravatar.cc/150?u=72' },
     intent: { title: 'Neural Compute Request', payload: 'Seeking distributed GPU clusters for synthetic soul generation. Alignment with expert motion metrics required.', value: 'COMMERCIAL' }
   },
   {
     id: 'p2',
     status: 'ACTIVE',
     origin: { name: 'Node-Alpha', avatarUrl: 'https://i.pravatar.cc/150?u=alpha' },
-    intent: { title: 'Bio-Sync Collab', payload: 'Establishing a visual synthesis collective. Requires subjects with Nuke and Unreal Engine 5 metrics.', value: 'EXPERIMENTAL' }
+    intent: { title: 'Bio-Sync Collab', payload: 'Establishing a visual synthesis collective. Requires models with Nuke and Unreal Engine 5 metrics.', value: 'EXPERIMENTAL' }
   }
 ];
 

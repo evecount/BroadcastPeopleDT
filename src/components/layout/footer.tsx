@@ -33,7 +33,7 @@ export function Footer() {
           <div className="space-y-6">
             <h4 className="font-black italic uppercase text-[10px] tracking-[0.4em] text-primary/60">Matrix // Paths</h4>
             <nav className="flex flex-col gap-4">
-              <Link href="/creators" className="text-[10px] font-mono uppercase tracking-widest text-zinc-400 hover:text-primary transition-colors">Scan Subjects</Link>
+              <Link href="/creators" className="text-[10px] font-mono uppercase tracking-widest text-zinc-400 hover:text-primary transition-colors">Scan Models</Link>
               <Link href="/onboarding" className="text-[10px] font-mono uppercase tracking-widest text-zinc-400 hover:text-primary transition-colors">Initialize Signal</Link>
               <Link href="/" className="text-[10px] font-mono uppercase tracking-widest text-zinc-400 hover:text-primary transition-colors">Active Pulses</Link>
             </nav>

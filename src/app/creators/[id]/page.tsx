@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 
-function NodeSkeleton() {
+function ModelSkeleton() {
     return (
         <div className="container mx-auto px-6 py-20 space-y-12">
             <Skeleton className="h-64 w-full bg-zinc-900 rounded-none" />
@@ -32,19 +32,19 @@ function NodeSkeleton() {
     );
 }
 
-export default function SubjectPage() {
+export default function ModelPage() {
     const params = useParams();
     const id = params.id as string;
     const firestore = useFirestore();
 
-    const subjectRef = useMemoFirebase(
+    const modelRef = useMemoFirebase(
       () => (firestore && id ? doc(firestore, 'subjects', id) : null),
       [firestore, id]
     );
 
-    const { data: subject, isLoading, error } = useDoc<Subject>(subjectRef);
+    const { data: model, isLoading, error } = useDoc<Subject>(modelRef);
 
-    if (isLoading) return <NodeSkeleton />;
+    if (isLoading) return <ModelSkeleton />;
 
     if (error) {
         return (
@@ -58,15 +58,15 @@ export default function SubjectPage() {
         );
     }
     
-    if (!subject) notFound();
+    if (!model) notFound();
     
-    const { identity, professional, metrics, intent, legacyData } = subject;
+    const { identity, professional, metrics, intent, legacyData } = model;
 
     return (
         <div className="min-h-screen bg-background matrix-grid py-20 px-6">
             <div className="max-w-6xl mx-auto space-y-12">
                 
-                {/* HERO: Subject Identity */}
+                {/* HERO: Model Identity */}
                 <Card className="bg-zinc-900/50 border-zinc-800 rounded-none p-10 relative overflow-hidden">
                     <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 -rotate-45 translate-x-16 -translate-y-16" />
                     <div className="flex flex-col md:flex-row items-start gap-10">
@@ -147,7 +147,7 @@ export default function SubjectPage() {
                                 <ShieldCheck className="w-4 h-4" /> Training Potential
                             </h4>
                             <p className="text-[11px] font-mono uppercase text-zinc-500 leading-relaxed">
-                                This subject is qualified for high-dimensional sync. Data signals indicate priority alignment for {professional.category} training protocols.
+                                This model is qualified for high-dimensional sync. Data signals indicate priority alignment for {professional.category} training protocols.
                             </p>
                         </Card>
                     </div>
