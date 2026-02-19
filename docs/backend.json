@@ -1,8 +1,8 @@
 
 {
   "entities": {
-    "Subject": {
-      "title": "Subject",
+    "Model": {
+      "title": "Model",
       "description": "A quantified human node within the matrix, defined by bio-metrics and professional capacity.",
       "type": "object",
       "properties": {
@@ -72,9 +72,9 @@
     ]
   },
   "firestore": {
-    "subjects/{subjectId}": {
-      "schema": { "$ref": "#/entities/Subject" },
-      "description": "Stores quantified human profiles."
+    "models/{modelId}": {
+      "schema": { "$ref": "#/entities/Model" },
+      "description": "Stores quantified human model profiles."
     },
     "pulses/{pulseId}": {
       "schema": { "$ref": "#/entities/Pulse" },

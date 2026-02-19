@@ -1,9 +1,10 @@
+
 'use server';
 
-import { quantifySubject } from '@/ai/flows/crawl-filmmaker-data';
+import { quantifyModel } from '@/ai/flows/quantify-model-flow';
 import { getWaybackSnapshot } from '@/lib/utils/wayback';
 import { z } from 'zod';
-import type { Subject } from '@/lib/schemas/subject';
+import type { Model } from '@/lib/schemas/model';
 import { doc, setDoc } from 'firebase/firestore';
 import { getFirebaseAdmin } from '@/lib/firebase/admin';
 
@@ -35,14 +36,14 @@ export async function checkWaybackAction(input: { url: string }) {
 export async function extractProfileAction(
     input: { url?: string, name?: string }, 
     mode: 'LIVE' | 'LEGACY' | 'DETECTIVE'
-): Promise<{ success: boolean; data?: Subject; error?: string; }> {
+): Promise<{ success: boolean; data?: Model; error?: string; }> {
   try {
     const { url, name } = input;
     if (!url && !name) throw new Error("A URL or Name is required");
 
-    console.log(`🚀 Quantifying Subject. Mode: ${mode}`);
+    console.log(`🚀 Quantifying Model. Mode: ${mode}`);
 
-    const extractedData = await quantifySubject({
+    const extractedData = await quantifyModel({
       url: url,
       name: name,
       mode: mode, 
@@ -55,27 +56,27 @@ export async function extractProfileAction(
 
   } catch (error) {
     console.error("❌ Quantification Failed:", error);
-    return { success: false, error: "AI failed to quantify subject data." };
+    return { success: false, error: "AI failed to quantify model data." };
   }
 }
 
 /**
- * Persists a Subject to the Matrix (Firestore)
+ * Persists a Model to the Matrix (Firestore)
  */
-export async function saveSubjectAction(subjectData: Subject, userId: string): Promise<{ success: boolean; subjectId?: string; error?: string; }> {
+export async function saveModelAction(modelData: Model, userId: string): Promise<{ success: boolean; modelId?: string; error?: string; }> {
     try {
         if (!userId) throw new Error("Authentication required.");
         
         const { db } = getFirebaseAdmin();
-        const subjectRef = doc(db, 'subjects', userId);
+        const modelRef = db.collection('models').doc(userId);
         
-        const finalData: Subject = {
-            ...subjectData,
+        const finalData: Model = {
+            ...modelData,
             uid: userId,
         };
 
-        await setDoc(subjectRef, finalData);
-        return { success: true, subjectId: userId };
+        await modelRef.set(finalData, { merge: true });
+        return { success: true, modelId: userId };
     } catch (error) {
         console.error("❌ Firestore Save Failed:", error);
         return { success: false, error: "Failed to sync metrics with Matrix." };
