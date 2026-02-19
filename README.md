@@ -1,24 +1,39 @@
-# Broadcast People: The Intent-Based Network
+# Broadcast People: The Intent-Based Matrix
 
-> "Turning the ancient term 'Broadcast' on its head."
+> **"Quantifying human domain expertise as high-fidelity data signals for the next generation of expert AI."**
 
-**Broadcast People** is a next-generation professional network for the creative industries. We are moving away from the static "Directory" model (a museum of past work) to build a **Creator Signal Tower** (a network of active intent).
-
-This repository contains the full source code for the platform. For a deep dive into the project's philosophy, architecture, and data models, please see [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md).
+**Broadcast People** is a professional data portal focused on quantifying human domain expertise as a raw resource for training specialized expert AI models. We move away from the static "Resume" model to build a **Creator Signal Tower** of active intent and verifiable metrics.
 
 ---
 
-## The Core Philosophy
+## The Core Philosophy (Deep Tech Focus)
 
-The traditional industry connects people based on *who they worked for*. We connect people based on **what they use** (their "Stack") and **what they are building now** (their "Intent").
+In Machine Learning, **broadcasting** is the mechanism used to make arrays with different shapes compatible for operations. We apply the same logic: We broadcast *your* unique human "data shape"—your specialized skills and domain history—to make it compatible with the high-dimensional training requirements of specialized Expert AI models.
 
-1.  **Intent Over History:** We connect collaborators based on what they want to build *tomorrow*, not just what they did *yesterday*.
-2.  **The "Stack" as Identity:** Your tools define you. A "Prompt Engineer using Midjourney" is distinct from a "VFX Artist using Nuke." We treat tools as primary search terms.
-3.  **Legacy Recovery ("The Time Machine"):** We acknowledge that creators lose their digital history. Our AI agent uses the Internet Archive to restore past credits and skills from defunct portfolio sites.
+1.  **Expertise as Signal:** We treat specialized human skills as high-fidelity data points ("Metrics") for expert model training.
+2.  **Synthetic Potential:** We identify "Models" whose expertise is valuable for training specialized LLMs or expert AI agents.
+3.  **Digital Archaeology:** Using AI and the Wayback Machine to restore dead portfolio sites into verified data signals, ensuring no "Proof of Work" is ever lost to bit rot.
+
+---
 
 ## Key Features
 
-- **🕰️ The Time Machine:** An AI-powered recovery engine that scrapes archived versions of dead websites to automatically reconstruct a creator's profile.
-- **📡 Project Beacons:** A live feed where creators broadcast temporary signals for collaboration (e.g., *"Need Sound Designer for Cyberpunk Short"*), ensuring urgency and relevance.
-- **🛠️ The Stack Search:** A structured search engine allowing producers to find talent by the *exact* hardware, software, and AI models required for a project.
+- **📡 The Quantifier (Modality Ingestion):** Ingest professional signals across Text, Audio, and Video feeds to extract high-density domain metrics.
+- **📡 Intent Pulses:** A live stream of signals allowing models to broadcast intent into the matrix for synchronization with commercial projects.
+- **🛠️ The Metric Matrix:** A structured database of Hardware, Software, and AI Models. Producers filter talent by the *exact* metrics required for training or production tasks.
+- **📜 Data Protocol:** A technical specification for the ingestion and alignment of human domain expertise into expert AI training pipelines.
 
+---
+
+## Tech Stack
+
+- **Frontend:** Next.js 15 (App Router), Tailwind CSS.
+- **UI Aesthetic:** "Cyber-Quantified" - Electric Cyan primary, Deep Orange accents, Brutalist dark background.
+- **Backend:** Firebase (Firestore, Auth, Analytics).
+- **AI Engine:** Google Genkit (for analytical scraping and metric quantification).
+
+---
+
+## Getting Started
+
+Visit the [Data Protocol](/protocol) to understand the taxonomy of signals we collect, or [Initialize your Signal](/onboarding) to begin the quantification process.
