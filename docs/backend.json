@@ -1,102 +1,67 @@
+
 {
   "entities": {
-    "Creator": {
-      "title": "Creator",
-      "description": "A user's professional profile, including their identity, skills, and projects.",
+    "Subject": {
+      "title": "Subject",
+      "description": "A quantified human node within the matrix, defined by bio-metrics and professional capacity.",
       "type": "object",
       "properties": {
         "identity": {
           "type": "object",
           "properties": {
             "displayName": { "type": "string" },
-            "handle": { "type": "string" },
+            "signature": { "type": "string", "description": "Unique matrix identifier/handle." },
             "bio": { "type": "string" },
             "location": { "type": "string" },
             "avatarUrl": { "type": "string", "format": "uri" }
           },
           "required": ["displayName"]
         },
+        "metrics": {
+          "type": "object",
+          "properties": {
+            "cognitive": { "type": "array", "items": { "type": "string" }, "description": "Software/Mental tools." },
+            "physical": { "type": "array", "items": { "type": "string" }, "description": "Hardware/Physical gear." },
+            "synthetic": { "type": "array", "items": { "type": "string" }, "description": "AI/Agentic models used." }
+          }
+        },
         "professional": {
           "type": "object",
           "properties": {
-            "primaryRole": { "type": "string" },
-            "secondaryRoles": { "type": "array", "items": { "type": "string" } },
-            "category": { "type": "string", "enum": ["VIDEO_AUDIO", "INTERACTIVE_TECH", "DESIGN_VISUAL", "STRATEGY_OPS"] },
-            "yearsExperience": { "type": "number" },
-            "workStatus": { "type": "string", "enum": ["COMMERCIAL_ONLY", "OPEN_TO_COLLAB", "HYBRID", "UNAVAILABLE"] },
-            "isOpenToMentoring": { "type": "boolean" }
+            "role": { "type": "string" },
+            "category": { "type": "string", "enum": ["LOGIC_FLOW", "VISUAL_SYNTH", "QUANT_OPS", "BIO_STRAT"] },
+            "status": { "type": "string", "enum": ["STREAMING", "DORMANT", "OVERLOADED"] }
           }
-        },
-        "stack": {
-          "type": "object",
-          "properties": {
-            "hardware": { "type": "array", "items": { "type": "string" } },
-            "software": { "type": "array", "items": { "type": "string" } },
-            "aiModels": { "type": "array", "items": { "type": "string" } }
-          }
-        },
-        "intent": {
-          "type": "object",
-          "properties": {
-            "isActive": { "type": "boolean" },
-            "message": { "type": "string" },
-            "lookingForRoles": { "type": "array", "items": { "type": "string" } }
-          }
-        },
-        "portfolio": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "title": { "type": "string" },
-              "linkUrl": { "type": "string", "format": "uri" },
-              "rolesPerformed": { "type": "array", "items": { "type": "string" } },
-              "verifiedByOwner": { "type": "boolean" }
-            }
-          }
-        },
-        "portfolioLinks": {
-          "type": "array",
-          "items": { "type": "string", "format": "uri" }
         },
         "uid": { "type": "string", "description": "Firebase Auth user ID."}
       },
       "required": ["identity", "uid"]
     },
-    "Beacon": {
-      "title": "Beacon",
-      "description": "A temporary signal for collaboration or work.",
+    "Pulse": {
+      "title": "Pulse",
+      "description": "A live intent signal broadcasted into the matrix.",
       "type": "object",
       "properties": {
-        "status": { "type": "string", "enum": ["ACTIVE", "EXPIRED"] },
-        "createdAt": { "type": "string", "format": "date-time" },
-        "expiresAt": { "type": "string", "format": "date-time" },
-        "broadcaster": {
+        "status": { "type": "string", "enum": ["ACTIVE", "DECAYED"] },
+        "origin": {
           "type": "object",
           "properties": {
-            "id": { "type": "string" },
+            "subjectId": { "type": "string" },
             "name": { "type": "string" },
-            "role": { "type": "string" },
             "avatarUrl": { "type": "string", "format": "uri" }
           }
         },
-        "project": {
+        "intent": {
           "type": "object",
           "properties": {
             "title": { "type": "string" },
-            "description": { "type": "string" },
-            "compensation": { "type": "string", "enum": ["COMMERCIAL", "COLLAB", "HYBRID"] }
+            "payload": { "type": "string", "description": "The core request or message." },
+            "value": { "type": "string", "enum": ["COMMERCIAL", "MUTUAL_GAIN", "EXPERIMENTAL"] }
           }
         },
-        "requirements": {
-          "type": "object",
-          "properties": {
-            "roles": { "type": "array", "items": { "type": "string" } },
-            "stack": { "type": "array", "items": { "type": "string" } }
-          }
-        }
+        "timestamp": { "type": "string", "format": "date-time" }
       },
-      "required": ["status", "createdAt", "broadcaster", "project", "requirements"]
+      "required": ["status", "origin", "intent", "timestamp"]
     }
   },
   "auth": {
@@ -106,13 +71,13 @@
     ]
   },
   "firestore": {
-    "creators/{creatorId}": {
-      "schema": { "$ref": "#/entities/Creator" },
-      "description": "Stores individual creator profiles. The document ID is the user's Firebase Auth UID."
+    "subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Stores quantified human profiles."
     },
-    "beacons/{beaconId}": {
-      "schema": { "$ref": "#/entities/Beacon" },
-      "description": "Stores project beacons for the live feed."
+    "pulses/{pulseId}": {
+      "schema": { "$ref": "#/entities/Pulse" },
+      "description": "Live intent streams."
     }
   }
 }

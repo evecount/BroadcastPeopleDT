@@ -1,200 +1,94 @@
+
 'use client';
 
 import { useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Input } from '@/components/ui/input';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { 
-  Radio, 
-  Search, 
-  ArrowUpRight, 
+  Activity, 
   Zap, 
-  Globe,
-  Hourglass
+  Cpu, 
+  Fingerprint, 
+  ShieldAlert,
+  ArrowUpRight,
+  Loader2
 } from 'lucide-react';
-import { BeaconCard } from '@/components/feed/beacon-card';
-import type { Beacon } from '@/lib/schemas/beacon';
 
-// --- DUMMY DATA (The "Live" Simulation) ---
-const DEMO_BEACONS: Beacon[] = [
+const MOCK_PULSES = [
   {
-    id: 'b_001',
-    status: 'ACTIVE' as const,
-    createdAt: new Date().toISOString(), // Just now
-    broadcaster: {
-      id: 'user_1',
-      name: 'Alex Chen',
-      role: 'Creative Technologist',
-      avatarUrl: 'https://i.pravatar.cc/150?u=alex', // random avatar
-    },
-    project: {
-      title: 'Neon Horizon (UE5 Short)',
-      description: 'Prototyping a high-speed cyberpunk chase sequence using Luma Dream Machine for textures and Unreal Engine 5.4 for physics. Need a sound designer who understands "glitch" aesthetics.',
-      compensation: 'COLLAB' as const,
-    },
-    requirements: {
-      roles: ['Sound Designer', 'Foley Artist'],
-      stack: ['Unreal Engine 5', 'FMOD', 'Ableton'],
-    },
+    id: 'p1',
+    status: 'ACTIVE',
+    origin: { name: 'Subject-72', avatarUrl: 'https://i.pravatar.cc/150?u=72' },
+    intent: { title: 'Neural Compute Request', payload: 'Seeking distributed GPU clusters for synthetic soul generation.', value: 'COMMERCIAL' }
   },
   {
-    id: 'b_002',
-    status: 'ACTIVE' as const,
-    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 2).toISOString(), // 2 hours ago
-    broadcaster: {
-      id: 'user_2',
-      name: 'Sarah Jenkins',
-      role: 'Virtual Production Supervisor',
-      avatarUrl: 'https://i.pravatar.cc/150?u=sarah',
-    },
-    project: {
-      title: 'Fintech Commercial - Virtual Set',
-      description: 'Looking for a frantic operator for a paid commercial shoot next Tuesday. We are shooting on an LED volume. Need someone familiar with Disguise servers.',
-      compensation: 'COMMERCIAL' as const,
-    },
-    requirements: {
-      roles: ['Volume Operator', 'Media Server Tech'],
-      stack: ['Disguise', 'Notch', 'TouchDesigner'],
-    },
-  },
-  {
-    id: 'b_003',
-    status: 'ACTIVE' as const,
-    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 5).toISOString(), // 5 hours ago
-    broadcaster: {
-      id: 'user_3',
-      name: 'Davide Russo',
-      role: 'Documentary Director',
-      avatarUrl: 'https://i.pravatar.cc/150?u=davide',
-    },
-    project: {
-      title: 'The Last Hawker (Color Grade)',
-      description: 'Feature doc needs a final color grade. We shot on Red Komodo in low light. Seeking a stylized, gritty look, not clean commercial.',
-      compensation: 'HYBRID' as const,
-    },
-    requirements: {
-      roles: ['Colorist'],
-      stack: ['DaVinci Resolve', 'Dehancer'],
-    },
-  },
+    id: 'p2',
+    status: 'ACTIVE',
+    origin: { name: 'Node-Alpha', avatarUrl: 'https://i.pravatar.cc/150?u=alpha' },
+    intent: { title: 'Bio-Sync Collab', payload: 'Establishing a visual synthesis collective. Requires subjects with Nuke and Unreal metrics.', value: 'EXPERIMENTAL' }
+  }
 ];
 
-export default function HomePage() {
-  const [filter, setFilter] = useState<'ALL' | 'COMMERCIAL' | 'COLLAB'>('ALL');
-
-  const filteredBeacons = DEMO_BEACONS.filter(beacon => {
-    if (filter === 'ALL') return true;
-    return beacon.project.compensation === filter;
-  });
-
+export default function MatrixFeed() {
   return (
-    <div className="min-h-screen bg-black text-zinc-100 font-sans selection:bg-amber-500/30">
-      
-      {/* 1. HERO SECTION: The "Legacy Rediscovered" Message */}
-      <section className="relative border-b border-zinc-800 bg-zinc-950/50 pt-20 pb-24 px-4 md:px-6 text-center">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-amber-500/5 rounded-full blur-[100px] pointer-events-none" />
-        
-        <div className="max-w-4xl mx-auto space-y-6 relative z-10">
-          
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tighter text-amber-500">
-            Your Legacy, Rediscovered.
+    <div className="min-h-screen bg-background matrix-grid">
+      <section className="pt-24 pb-16 px-6 text-center border-b border-primary/10">
+        <div className="max-w-4xl mx-auto space-y-6">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-xs font-mono animate-pulse">
+            <Activity className="w-3 h-3" /> MATRIX UPLINK: STABLE
+          </div>
+          <h1 className="text-6xl md:text-8xl font-black italic uppercase tracking-tighter text-primary">
+            Human <span className="text-white">Matrix</span>
           </h1>
-          
-          <p className="text-xl text-zinc-300 max-w-3xl mx-auto leading-relaxed">
-            Stop posting resumes. Start broadcasting signals. <br />
-            Connect with creators based on what they are building <em>right now</em>.
+          <p className="text-xl text-muted-foreground font-mono uppercase">
+            Quantifying human potential. Broadcasting intent. Monetizing existence.
           </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-            <Button asChild size="lg" className="h-14 px-8 text-lg bg-amber-500 hover:bg-amber-600 text-black font-bold shadow-[0_0_20px_rgba(245,158,11,0.3)]">
-              <Link href="/onboarding"> 
-                <Radio className="w-5 h-5 mr-2" />
-                Broadcast Signal
-              </Link>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center pt-8">
+            <Button asChild size="lg" className="h-16 px-10 text-xl font-black italic rounded-none bg-primary hover:bg-white hover:text-black transition-all">
+              <Link href="/onboarding">INITIALIZE UPLINK</Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="h-14 px-8 text-lg border-zinc-700 hover:bg-zinc-800 hover:text-white">
-                <Link href="/onboarding?tab=legacy"> 
-                <Hourglass className="w-5 h-5 mr-2" />
-                Recover Legacy Site
-              </Link>
+            <Button asChild variant="outline" size="lg" className="h-16 px-10 text-xl font-black italic rounded-none border-primary text-primary hover:bg-primary/10 transition-all">
+              <Link href="/creators">SCAN SUBJECTS</Link>
             </Button>
           </div>
         </div>
       </section>
 
-      {/* 2. THE CONTROL BAR & LIVE FEED */}
-      <div className="sticky top-16 z-30 bg-black/80 backdrop-blur-md border-b border-zinc-800 px-4 py-4">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
-                <Badge variant="outline" className="border-green-500/50 text-green-400 bg-green-950/10 px-3 py-1">
-                    <Radio className="w-3 h-3 mr-2 animate-pulse" /> Signal Tower Online
-                </Badge>
-            </div>
-          
-          {/* Status Filters */}
-          <div className="flex items-center gap-2 bg-zinc-900/50 p-1 rounded-lg border border-zinc-800">
-            <Button 
-              variant={filter === 'ALL' ? 'secondary' : 'ghost'} 
-              size="sm" onClick={() => setFilter('ALL')}
-              className="text-xs"
-            >
-              All Signals
-            </Button>
-            <Button 
-              variant={filter === 'COMMERCIAL' ? 'secondary' : 'ghost'} 
-              size="sm" onClick={() => setFilter('COMMERCIAL')}
-              className="text-xs text-green-400 hover:text-green-300"
-            >
-              <Zap className="w-3 h-3 mr-1" /> Commercial
-            </Button>
-            <Button 
-              variant={filter === 'COLLAB' ? 'secondary' : 'ghost'} 
-              size="sm" onClick={() => setFilter('COLLAB')}
-              className="text-xs text-purple-400 hover:text-purple-300"
-            >
-              <Zap className="w-3 h-3 mr-1" /> Collab
-            </Button>
-          </div>
-
-          {/* Stack Search */}
-          <div className="relative w-full md:w-80">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
-            <Input 
-              placeholder="Filter by Stack (e.g. 'Unreal Engine')" 
-              className="pl-9 bg-zinc-900 border-zinc-800 focus:border-amber-500 transition-colors"
-            />
-          </div>
-        </div>
-      </div>
-
-      <main className="max-w-6xl mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          
-          {filteredBeacons.map((beacon) => (
-            <BeaconCard key={beacon.id} beacon={beacon} />
-          ))}
-
-          <div className="border border-dashed border-zinc-800 rounded-xl p-8 flex flex-col items-center justify-center text-center space-y-4 hover:bg-zinc-900/30 transition-colors">
-            <div className="w-12 h-12 rounded-full bg-zinc-900 flex items-center justify-center">
-              <Radio className="w-6 h-6 text-zinc-500" />
-            </div>
-            <div>
-              <h3 className="text-xl font-bold text-white">Your Turn?</h3>
-              <p className="text-zinc-500 text-sm max-w-xs mx-auto mt-2">
-                Broadcast a signal to find collaborators for your next project.
+      <main className="max-w-6xl mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-2 gap-8">
+        {MOCK_PULSES.map((pulse) => (
+          <Card key={pulse.id} className="bg-card/50 border-primary/20 hover:border-primary/50 transition-all rounded-none group overflow-hidden relative">
+            <div className="absolute top-0 right-0 w-16 h-16 bg-primary/5 -rotate-45 translate-x-8 -translate-y-8" />
+            <CardHeader className="flex flex-row items-center gap-4">
+              <div className="w-12 h-12 border-2 border-primary rounded-none p-0.5 overflow-hidden">
+                <img src={pulse.origin.avatarUrl} alt="" className="w-full h-full object-cover grayscale contrast-125" />
+              </div>
+              <div className="flex-1">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs text-primary/50 tracking-widest uppercase">{pulse.origin.name}</span>
+                  <Badge className="bg-accent text-accent-foreground text-[10px] rounded-none px-2">{pulse.intent.value}</Badge>
+                </div>
+                <CardTitle className="text-2xl italic uppercase mt-1">{pulse.intent.title}</CardTitle>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <p className="font-mono text-sm leading-relaxed opacity-80 border-l-2 border-primary/20 pl-4">
+                {pulse.intent.payload}
               </p>
-            </div>
-             <Button asChild variant="link" className="text-amber-500">
-                <Link href="/onboarding">
-                    Create a Beacon <ArrowUpRight className="w-4 h-4 ml-1" />
-                </Link>
-            </Button>
-          </div>
-
-        </div>
+            </CardContent>
+            <CardFooter className="bg-primary/5 border-t border-primary/10 flex justify-between items-center py-4">
+               <div className="flex items-center gap-4">
+                  <Fingerprint className="w-4 h-4 text-primary/40" />
+                  <Cpu className="w-4 h-4 text-primary/40" />
+               </div>
+               <Button variant="ghost" className="text-primary hover:text-white uppercase font-black italic text-xs tracking-widest gap-2">
+                 ESTABLISH SYNC <ArrowUpRight className="w-4 h-4" />
+               </Button>
+            </CardFooter>
+          </Card>
+        ))}
       </main>
-
     </div>
   );
 }

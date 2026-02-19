@@ -5,26 +5,26 @@
 
 @layer base {
   :root {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 34.9 98.6% 63.5%;
-    --primary-foreground: 35.5 91.7% 6.9%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 34.9 98.6% 63.5%;
-    --accent-foreground: 35.5 91.7% 6.9%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 34.9 98.6% 63.5%;
-    --radius: 0.5rem;
+    --background: 240 10% 2%;
+    --foreground: 180 100% 50%; /* Electric Cyan */
+    --card: 240 10% 4%;
+    --card-foreground: 180 100% 50%;
+    --popover: 240 10% 2%;
+    --popover-foreground: 180 100% 50%;
+    --primary: 180 100% 50%; /* Electric Cyan */
+    --primary-foreground: 240 10% 2%;
+    --secondary: 240 3.7% 10%;
+    --secondary-foreground: 180 100% 50%;
+    --muted: 240 3.7% 10%;
+    --muted-foreground: 180 30% 60%;
+    --accent: 35 100% 50%; /* Deep Orange */
+    --accent-foreground: 240 10% 2%;
+    --destructive: 0 100% 50%;
+    --destructive-foreground: 240 10% 2%;
+    --border: 240 10% 12%;
+    --input: 240 10% 12%;
+    --ring: 180 100% 50%;
+    --radius: 0.25rem;
   }
 }
 
@@ -33,8 +33,15 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-body antialiased selection:bg-primary/30;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline tracking-tight;
   }
 }
 
-    
+.matrix-grid {
+  background-image: linear-gradient(rgba(0, 242, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 242, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
